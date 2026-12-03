@@ -42,6 +42,11 @@ header p{margin:10px auto 0;max-width:620px;line-height:1.5}
 .frase .fcn{font-size:1.6rem;line-height:1.5}
 .frase .fit{color:var(--grigio)}
 .frase button{margin-left:6px;border:none;background:var(--oro-chiaro);border-radius:50%;width:34px;height:34px;cursor:pointer;vertical-align:middle}
+/* mostra/nascondi pinyin e traduzione */
+.toggles{position:sticky;top:0;z-index:10;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:10px 0;background:var(--fondo)}
+.tg{border:3px solid var(--ink);border-radius:999px;padding:7px 16px;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 4px 0 var(--ink);font-family:inherit;background:var(--verde-chiaro);color:var(--ink)}
+.tg.off{background:#ddd;color:var(--grigio)}
+body.noPy .pinyin:not(.show),body.noPy .fpy:not(.show),body.noIt .trad:not(.show),body.noIt .fit:not(.show),body.noIt header .it:not(.show){color:transparent!important;background:repeating-linear-gradient(45deg,var(--oro-chiaro) 0 8px,#fff 8px 16px);border-radius:8px;cursor:pointer;user-select:none}
 /* quiz */
 .quiz{background:var(--carta);border:4px solid var(--ink);border-radius:22px;margin-top:30px;padding:20px;box-shadow:0 6px 0 var(--ink);text-align:center}
 .quiz h2{margin:0 0 6px;color:var(--rosso)}
@@ -59,6 +64,7 @@ footer{text-align:center;color:var(--grigio);margin-top:30px;font-weight:600}
 </head>
 <body>
 <div class="wrap">
+<div class="toggles"><button class="tg" id="tgPy" onclick="tog('noPy',this,'Pinyin')">👁 Pinyin: sì</button><button class="tg" id="tgIt" onclick="tog('noIt',this,'Traduzione')">👁 Traduzione: sì</button></div>
 <header>
   <div class="lez">HSK 4 · LEZIONE 4 · PAROLE NUOVE 1–10</div>
   <h1 class="cn">不要太着急赚钱</h1>
@@ -136,6 +142,9 @@ function showQ(){$("qFb").textContent="";
   if(b.textContent===ok){qs++;$("qFb").textContent="对了！ ✅"}else{b.classList.add("no");$("qFb").textContent=`${p.h} = ${p.py} · ${p.it}`}
   say(p.h);setTimeout(()=>{qi++;showQ()},1700)})}
 startQuiz();
+function tog(c,b,n){const off=document.body.classList.toggle(c);b.classList.toggle("off",off);b.textContent=(off?"🙈 ":"👁 ")+n+(off?": no":": sì");document.querySelectorAll(".show").forEach(e=>e.classList.remove("show"))}
+document.addEventListener("click",e=>{const el=e.target.closest(".pinyin,.fpy,.trad,.fit,header .it");if(!el)return;const b=document.body;
+ if((el.matches(".pinyin,.fpy")&&b.classList.contains("noPy"))||(el.matches(".trad,.fit,header .it")&&b.classList.contains("noIt")))el.classList.toggle("show")});
 </script>
 </body>
 </html>
