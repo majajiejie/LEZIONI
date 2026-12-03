@@ -49,6 +49,7 @@ footer{text-align:center;color:var(--tenue);font-size:13px;margin-top:34px}
 .compito small{display:block;color:var(--tenue);font-weight:600;font-size:13px;margin-bottom:4px}
 .btn.wa{background:#25d366;color:#fff}
 .btn.cr{background:#1e8e3e;color:#fff}
+.btn.meet{background:#1a73e8;color:#fff;margin:14px 0 4px}
 .btn.wa.chiaro{background:#fff;color:#128c4a;border:2px solid #25d366}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
 ul.diario{list-style:none;margin:0;padding:0}
@@ -134,6 +135,7 @@ ul.sofare li:before{content:"✓";position:absolute;left:4px;top:6px;width:20px;
     </div>
     <div class="agg" id="agg"></div>
   </div>
+  <a class="btn meet" id="meet" target="_blank" rel="noopener" hidden>🎥 Entra in lezione (Google Meet)</a>
   <div id="avviso"></div>
 
   <div class="box" style="margin-top:18px">
@@ -209,6 +211,7 @@ const DATI_APERTI = {
   "whatsapp": "393398768166",
   "gruppo_compiti": "https://chat.whatsapp.com/GIjd8ThkzdVD7cmGmRcoNH"
  },
+ "meet": "https://meet.google.com/mrp-gezj-hst",
  "durata": null,
  "compiti_fisso": null,
  "classroom": null,
@@ -254,6 +257,7 @@ $("num").textContent = r;
 $("sub").textContent = (r === 1 ? "lezione" : "lezioni") + (DATI.durata ? " da " + DATI.durata + " minuti" : "");
 $("lanterne").innerHTML = "<span></span>".repeat(Math.max(0, Math.min(r, 20)));
 $("agg").textContent = "Aggiornata il " + DATI.aggiornata;
+if (DATI.meet) { $("meet").href = DATI.meet; $("meet").hidden = false; }
 if (r <= 0) { $("avviso").innerHTML = '<div class="avviso zero">Le lezioni del pacchetto sono finite: se vuoi continuare, in fondo alla pagina trovi come rinnovare 🧧</div>'; }
 else if (r === 1) { $("avviso").innerHTML = '<div class="avviso">Resta solo 1 lezione: se vuoi continuare, in fondo alla pagina trovi come rinnovare 🏮</div>'; }
 const P = DATI.pagamento;
