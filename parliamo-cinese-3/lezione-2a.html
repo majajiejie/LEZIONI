@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parliamo cinese 3 · Lezione 2A – Maja Jiejie</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blu:#6ec3f4;--bordeaux:#922b3e;--arancio:#fb7d24;--giallo:#f4f420;--blu-scuro:#2f5aa8;--marrone:#4a3517;--crema:#fdf6ec;--verde:#3fae5a;--rosso:#e04848}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;background:var(--blu);color:#222;min-height:100vh}
+.cn{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
+header{text-align:center;padding:26px 16px 14px}
+header .lez{color:#fff;font-size:1.5rem;font-weight:300;letter-spacing:1px}
+header h1{display:inline-block;background:var(--blu-scuro);color:#fff;font-size:2.6rem;padding:8px 26px;margin:8px 0;transform:rotate(-1deg)}
+header .it{display:block;color:var(--blu-scuro);background:var(--crema);font-weight:800;font-size:1.1rem;padding:6px 18px;margin:4px auto 0;max-width:520px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px 18px}
+nav button{border:none;border-radius:30px;padding:10px 16px;font-weight:700;font-size:.92rem;cursor:pointer;background:#fff;color:var(--bordeaux);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+nav button.on{background:var(--giallo);color:#222}
+.stars{position:fixed;top:12px;right:14px;background:var(--giallo);border-radius:30px;padding:6px 14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:5}
+section{display:none;max-width:920px;margin:0 auto 40px;padding:22px 18px 28px;border-radius:22px}
+section.on{display:block}
+section:nth-of-type(odd){background:var(--bordeaux)}section:nth-of-type(even){background:var(--arancio)}
+h2{color:#fff;text-align:center;font-size:1.4rem;margin-bottom:4px}
+.istr{color:#fff;text-align:center;margin-bottom:18px;opacity:.95}
+.btn{border:none;border-radius:30px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--marrone);color:#fff;font-size:.92rem;margin:3px}
+.btn.light{background:#fff;color:var(--marrone)}
+.btn.on{background:var(--giallo);color:#222}
+.center{text-align:center}
+.fb{min-height:28px;text-align:center;color:#fff;font-weight:700;margin-top:12px;font-size:1.15rem}
+.audio{border:none;background:var(--blu);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;vertical-align:middle;flex:none}
+.py{display:none;color:var(--bordeaux);font-size:1.05rem;line-height:1.5;margin-top:4px}
+.tr{display:none;color:var(--blu-scuro);font-weight:600;font-size:1.02rem;line-height:1.5;margin-top:4px}
+.showpy .py,.py.vis{display:block}.showtr .tr,.tr.vis{display:block}
+/* testo */
+.testo{background:var(--crema);border-radius:20px;padding:18px}
+.titolo{text-align:center;color:var(--bordeaux);font-size:1.9rem;font-weight:700;margin-bottom:6px}
+.frase{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-bottom:1px dashed #e3cfb5}
+.frase:last-child{border-bottom:none}
+.frase .zh{font-size:1.55rem;line-height:1.7;cursor:pointer}
+.parola{color:var(--verde);font-weight:700}
+.nota{background:#fff;border-radius:14px;padding:12px 16px;margin-top:14px;font-size:.98rem;line-height:1.5}
+/* parole */
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.w{background:#fff;border-radius:16px;padding:12px;text-align:center}
+.w .c{font-size:1.9rem}.w .p{color:var(--bordeaux);font-weight:600}.w .i{font-size:.9rem;color:#555}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{aspect-ratio:1.6;border-radius:14px;background:var(--blu);display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-weight:700;padding:6px;font-size:1rem;user-select:none}
+.card .back{font-size:1.6rem;color:#fff}
+.card.open{background:#fff}.card.open.cnc{font-size:1.9rem}
+.card.done{background:var(--giallo);cursor:default}
+.wrong{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* domande */
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:none;border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer;background:var(--marrone);color:#fff}
+.tabs button.on{background:var(--giallo);color:#222}
+.q{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.q .zh{font-size:1.45rem;line-height:1.6}
+.q .num{display:inline-block;background:var(--bordeaux);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;font-weight:800;margin-right:8px;font-size:.9rem}
+.q .tools{margin-top:8px}
+.q .tools button{border:none;border-radius:16px;padding:5px 12px;margin:2px;cursor:pointer;font-weight:700;background:var(--crema);color:var(--marrone);font-size:.85rem}
+.ans{display:none;margin-top:8px;background:#eaf7ee;border-radius:12px;padding:10px 12px}
+.ans .zh{font-size:1.3rem;color:var(--verde)}
+.ans.vis{display:block}
+.vf{display:flex;gap:8px;margin-top:8px}
+.vf button{border:none;border-radius:14px;padding:8px 22px;font-size:1.3rem;cursor:pointer;background:var(--giallo);font-weight:700}
+.vf button.ok{background:var(--verde);color:#fff}.vf button.no{background:var(--rosso);color:#fff}
+/* completa */
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.chip{background:#fff;border-radius:22px;padding:8px 16px;font-size:1.6rem;cursor:pointer;border:3px solid transparent}
+.chip.sel{border-color:var(--marrone);background:var(--giallo)}
+.chip.used{opacity:.35;cursor:default}
+.fr{background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:12px}
+.fr .zh{font-size:1.5rem;line-height:2}
+.slot{display:inline-block;min-width:90px;border-bottom:3px dashed var(--bordeaux);text-align:center;cursor:pointer;padding:0 6px;margin:0 3px;font-weight:700;color:var(--blu-scuro)}
+.slot.ok{border-bottom:3px solid var(--verde);color:var(--verde);cursor:default}
+/* ordine */
+.ord{background:#fff;border-radius:18px;padding:18px;text-align:center}
+.ord .hint{color:var(--blu-scuro);font-weight:700;margin-bottom:12px}
+.line{min-height:66px;border:3px dashed var(--arancio);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-bottom:12px}
+.pz{background:var(--giallo);border-radius:12px;padding:8px 14px;font-size:1.5rem;cursor:pointer}
+.line .pz{background:var(--blu);color:#fff}
+.line.ok{border-color:var(--verde);background:#eaf7ee}
+/* grammatica */
+.rule{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:12px;line-height:1.55}
+.rule h3{color:var(--bordeaux);font-size:1.15rem;margin-bottom:4px}
+.rule .es{font-size:1.3rem;margin-top:6px}
+.qbox{background:#fff;border-radius:20px;padding:20px;text-align:center}
+.qtxt{font-size:1.6rem;margin:6px 0 4px}
+.qtxt.it{font-size:1.2rem;font-weight:700;color:var(--blu-scuro)}
+.opts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.opt{border:none;border-radius:14px;background:var(--giallo);padding:11px;font-size:1.15rem;cursor:pointer;font-weight:600}
+.opt.ok{background:var(--verde);color:#fff}.opt.no{background:var(--rosso);color:#fff}
+.spieg{margin-top:12px;color:var(--marrone);font-size:.98rem;min-height:22px}
+.prog{color:#fff;text-align:center;margin-bottom:10px;font-weight:700}
+.aiuti{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 14px}
+.aiuti span{background:var(--crema);border-radius:14px;padding:6px 12px;font-size:1.1rem}
+footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
+</style>
+<style>
+.voc{background:var(--crema);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.voc .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px dashed #e3cfb5;padding-bottom:8px;margin-bottom:8px}
+.voc .top .c{font-size:2rem;color:var(--bordeaux);font-weight:700}
+.voc .top .p{color:var(--bordeaux);font-weight:600}
+.voc .top .i{color:var(--blu-scuro);font-weight:700}
+.voc .top .n{background:var(--bordeaux);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;font-weight:800;font-size:.85rem}
+.voc .ex{display:flex;gap:10px;align-items:flex-start}
+.voc .ex .zh{font-size:1.45rem;line-height:1.7;cursor:pointer}
+.ans .it{color:var(--blu-scuro);font-weight:600;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="stars">⭐ <span id="stars">0</span></div>
+<header>
+  <div class="lez">Parliamo cinese 3 · Lezione 2A</div>
+  <h1 class="cn">互相学习 共同进步</h1>
+  <span class="it">Imparare gli uni dagli altri, progredire insieme</span>
+</header>
+<nav id="nav">
+  <button data-s="s1" class="on">📖 Parole ed esempi</button>
+  <button data-s="s2">🃏 Memory</button>
+  <button data-s="s3">📐 Grammatica e note</button>
+  <button data-s="s4">✍️ Completa le frasi</button>
+  <button data-s="s5">🧩 Metti in ordine</button>
+  <button data-s="s6">❓ Comprensione</button>
+  <button data-s="s7">🗣️ Parliamo</button>
+</nav>
+
+<section id="s1" class="on">
+  <h2>生词 · Parole nuove della lezione 2A</h2>
+  <p class="istr">Leggete a turno la frase d'esempio e traducetela. Clic sulla frase = pinyin e traduzione solo di quella.</p>
+  <div class="center" style="margin-bottom:14px">
+    <button class="btn light" id="bPy">Mostra tutto il pinyin</button>
+    <button class="btn light" id="bTr">Mostra tutta la traduzione</button>
+  </div>
+  <div id="voc"></div>
+</section>
+
+<section id="s2">
+  <h2>🃏 Memory delle parole nuove</h2>
+  <p class="istr">Trovate le coppie carattere ↔ significato. Ogni partita pesca 8 parole diverse.</p>
+  <div class="grid" id="mem"></div>
+  <div class="fb" id="memFb"></div>
+  <div class="center" style="margin-top:10px"><button class="btn light" onclick="initMem()">🔄 Nuova partita</button></div>
+</section>
+
+<section id="s3">
+  <h2>Grammatica e note della lezione 2A</h2>
+  <p class="istr">Prima rivediamo le regole (🔊 per ascoltare gli esempi), poi il quiz.</p>
+  <div id="rules"></div>
+  <div class="prog" id="gProg" style="margin-top:18px"></div>
+  <div class="qbox">
+    <div class="qtxt" id="gQ"></div>
+    <div class="opts" id="gOpts"></div>
+    <div class="spieg" id="gSp"></div>
+    <button class="btn" style="margin-top:10px" onclick="nextG()">Avanti ➜</button>
+  </div>
+</section>
+
+<section id="s4">
+  <h2>Completa le frasi</h2>
+  <p class="istr">Scegli una parola, poi clicca sullo spazio giusto. Il pinyin e la traduzione aiutano (ma provate prima senza!).</p>
+  <div class="tabs" id="tabsF"></div>
+  <div class="center" style="margin-bottom:12px"><button class="btn light" id="fPy">Pinyin</button><button class="btn light" id="fTr">Traduzione</button></div>
+  <div class="bank cn" id="bank"></div>
+  <div id="frasi"></div>
+  <div class="fb" id="fillFb"></div>
+</section>
+
+<section id="s5">
+  <h2>Metti in ordine la frase</h2>
+  <p class="istr">Clicca sui pezzi nell'ordine giusto. Clic su un pezzo già messo per toglierlo.</p>
+  <div class="prog" id="ordProg"></div>
+  <div class="ord">
+    <div class="hint" id="ordHint"></div>
+    <div class="line cn" id="ordLine"></div>
+    <div class="bank cn" id="ordBank"></div>
+    <button class="btn" onclick="checkOrd()">Controlla</button>
+    <button class="btn light" onclick="solOrd()">Soluzione</button>
+    <button class="btn light" onclick="nextOrd()">Avanti ➜</button>
+    <div class="spieg" id="ordFb"></div>
+  </div>
+</section>
+
+<section id="s6">
+  <h2>Comprensione</h2>
+  <p class="istr">Rispondete in cinese con frasi complete. "Risposta" mostra una risposta possibile.</p>
+  <div class="tabs" id="tabsC"><button class="on" data-t="dial">Il dialogo di 保罗</button><button data-t="vf">对 o 错?</button><button data-t="testo">课文 · Il testo</button></div>
+  <div id="cDial"></div>
+  <div id="cVf" style="display:none"></div>
+  <div id="cTesto" style="display:none"></div>
+</section>
+
+<section id="s7">
+  <h2>你的经历 · Parliamo!</h2>
+  <p class="istr">Ognuno risponde con almeno 3–4 frasi. Usate le parole della lezione!</p>
+  <div class="aiuti cn" id="aiuti"></div>
+  <div id="parl"></div>
+</section>
+
+<footer>三人行，必有我师。互相学习，共同进步！<br>Maja Jiejie · Chinese Academy</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let stars=0;const addStar=()=>{stars++;$("stars").textContent=stars};
+const bravo=["太好了！","很好！","对了！","真棒！","不错！"];const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let zhVoice=null;
+function loadVoice(){const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
+if("speechSynthesis" in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function say(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";if(zhVoice)u.voice=zhVoice;u.rate=.8;speechSynthesis.speak(u)}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));$(b.dataset.s).classList.add("on");window.scrollTo({top:0,behavior:"smooth"})});
+function toggleBtn(btn,box,cls,on,off){btn.onclick=()=>{const v=box.classList.toggle(cls);btn.classList.toggle("on",v);btn.textContent=v?off:on}}
+function tg(b,sel){b.closest(".q").querySelector(sel).classList.toggle("vis")}
+
+/* ---------- 1. PAROLE ED ESEMPI ---------- */
+const PAROLE=[
+["推介会","tuījièhuì","incontro di presentazione","明天学校有一个留学中国推介会。","Míngtiān xuéxiào yǒu yí ge liúxué Zhōngguó tuījièhuì.","Domani a scuola c'è un incontro di presentazione per studiare in Cina."],
+["于","yú","in, a (lingua scritta)","我校于1988年开始招收留学生。","Wǒ xiào yú 1988 nián kāishǐ zhāoshōu liúxuéshēng.","La nostra scuola ha cominciato ad ammettere studenti stranieri nel 1988."],
+["招收","zhāoshōu","reclutare, ammettere","这所大学每年招收很多外国学生。","Zhè suǒ dàxué měi nián zhāoshōu hěn duō wàiguó xuésheng.","Questa università ogni anno ammette molti studenti stranieri."],
+["名","míng","classificatore per persone","我们班有二十名学生。","Wǒmen bān yǒu èrshí míng xuésheng.","Nella nostra classe ci sono venti studenti."],
+["来自","láizì","provenire da","我的同学来自世界各地。","Wǒ de tóngxué láizì shìjiè gèdì.","I miei compagni vengono da tutto il mondo."],
+["其中","qízhōng","di cui, fra cui","班里有十个学生，其中三个是意大利人。","Bān li yǒu shí ge xuésheng, qízhōng sān ge shì Yìdàlìrén.","In classe ci sono dieci studenti, di cui tre italiani."],
+["接受","jiēshòu","ricevere, accettare","他在北京接受了大学教育。","Tā zài Běijīng jiēshòule dàxué jiàoyù.","Ha ricevuto l'istruzione universitaria a Pechino."],
+["学历","xuélì","titolo di studio","这个工作对学历有什么要求？","Zhège gōngzuò duì xuélì yǒu shénme yāoqiú?","Che titolo di studio richiede questo lavoro?"],
+["教育","jiàoyù","istruzione, istruire","中国人非常重视孩子的教育。","Zhōngguórén fēicháng zhòngshì háizi de jiàoyù.","I cinesi danno moltissima importanza all'istruzione dei figli."],
+["所有","suǒyǒu","tutto, tutti","所有的学生都要参加考试。","Suǒyǒu de xuésheng dōu yào cānjiā kǎoshì.","Tutti gli studenti devono sostenere l'esame."],
+["门","mén","classificatore per le materie","这个学期我有五门课。","Zhège xuéqī wǒ yǒu wǔ mén kè.","Questo semestre ho cinque materie."],
+["课程","kèchéng","corso, materia","这门课程很有意思。","Zhè mén kèchéng hěn yǒu yìsi.","Questo corso è molto interessante."],
+["管理","guǎnlǐ","gestione, gestire","我想在大学学习经济管理。","Wǒ xiǎng zài dàxué xuéxí jīngjì guǎnlǐ.","All'università vorrei studiare economia e gestione aziendale."],
+["长期","chángqī","lungo termine","我想参加长期班，学习一年汉语。","Wǒ xiǎng cānjiā chángqī bān, xuéxí yì nián Hànyǔ.","Vorrei frequentare un corso lungo e studiare cinese per un anno."],
+["短期","duǎnqī","breve termine","暑假我参加了一个汉语短期班。","Shǔjià wǒ cānjiāle yí ge Hànyǔ duǎnqī bān.","Durante le vacanze estive ho frequentato un corso breve di cinese."],
+["全","quán","tutto, intero","我校的汉语班全年招生。","Wǒ xiào de Hànyǔ bān quánnián zhāoshēng.","I corsi di cinese della nostra scuola accettano iscrizioni tutto l'anno."],
+["招生","zhāoshēng","ammettere nuovi studenti","这所大学什么时候招生？","Zhè suǒ dàxué shénme shíhou zhāoshēng?","Quando apre le iscrizioni questa università?"],
+["语言","yǔyán","lingua","汉语是一门很有意思的语言。","Hànyǔ shì yì mén hěn yǒu yìsi de yǔyán.","Il cinese è una lingua molto interessante."],
+["丰富","fēngfù","ricco, vario","学校的文化活动非常丰富。","Xuéxiào de wénhuà huódòng fēicháng fēngfù.","La scuola offre tantissime attività culturali."],
+["另外","lìngwài","inoltre","我要买书，另外还要买一本词典。","Wǒ yào mǎi shū, lìngwài hái yào mǎi yì běn cídiǎn.","Devo comprare dei libri e, in più, anche un dizionario."],
+["条件","tiáojiàn","condizione","新宿舍楼的条件非常好。","Xīn sùshè lóu de tiáojiàn fēicháng hǎo.","Il nuovo dormitorio è attrezzatissimo (le condizioni sono ottime)."],
+["食堂","shítáng","mensa","我们中午在食堂吃饭。","Wǒmen zhōngwǔ zài shítáng chīfàn.","A pranzo mangiamo in mensa."],
+["进修","jìnxiū","perfezionare (gli studi)","我打算去北京进修汉语。","Wǒ dǎsuàn qù Běijīng jìnxiū Hànyǔ.","Ho intenzione di andare a Pechino a perfezionare il cinese."],
+["报名","bàomíng","iscriversi, fare domanda","我已经在网上报名了。","Wǒ yǐjīng zài wǎng shang bàomíng le.","Mi sono già iscritto online."],
+["只是","zhǐshì","solamente, solo che","我很想去，只是没有时间。","Wǒ hěn xiǎng qù, zhǐshì méiyǒu shíjiān.","Mi piacerebbe molto andarci, solo che non ho tempo."],
+["录取","lùqǔ","ammettere (a una scuola)","他被北京大学录取了！","Tā bèi Běijīng Dàxué lùqǔ le!","È stato ammesso all'Università di Pechino!"],
+["通知","tōngzhī","comunicazione, comunicare","我收到了大学的录取通知。","Wǒ shōudàole dàxué de lùqǔ tōngzhī.","Ho ricevuto la lettera di ammissione dell'università."],
+["收到","shōudào","ricevere","你收到我的邮件了吗？","Nǐ shōudào wǒ de yóujiàn le ma?","Hai ricevuto la mia e-mail?"],
+["注册","zhùcè","iscriversi, registrarsi","到了大学，先要去注册。","Dàole dàxué, xiān yào qù zhùcè.","Una volta arrivati all'università, per prima cosa bisogna registrarsi."],
+["现金","xiànjīn","contanti","可以刷卡吗？我没有现金。","Kěyǐ shuā kǎ ma? Wǒ méiyǒu xiànjīn.","Posso pagare con la carta? Non ho contanti."]
+];
+(function(){
+ const v=$("voc");
+ v.innerHTML=PAROLE.map((w,i)=>`<div class="voc"><div class="top"><span class="n">${i+1}</span><span class="c cn">${w[0]}</span><button class="audio" onclick="say(PAROLE[${i}][0])">🔊</button><span class="p">${w[1]}</span><span class="i">${w[2]}</span></div>
+ <div class="ex"><button class="audio" onclick="say(PAROLE[${i}][3])">🔊</button><div><div class="zh cn" onclick="this.parentNode.querySelectorAll('.py,.tr').forEach(e=>e.classList.toggle('vis'))">${w[3].split(w[0]).join('<span class="parola">'+w[0]+'</span>')}</div><div class="py">${w[4]}</div><div class="tr">${w[5]}</div></div></div></div>`).join("");
+ toggleBtn($("bPy"),v,"showpy","Mostra tutto il pinyin","Nascondi il pinyin");
+ toggleBtn($("bTr"),v,"showtr","Mostra tutta la traduzione","Nascondi la traduzione");
+})();
+
+/* ---------- 2. MEMORY ---------- */
+let memOpen=[],memDone=0,memLock=false;
+function initMem(){
+ const pick=shuffle(PAROLE).slice(0,8);memOpen=[];memDone=0;memLock=false;$("memFb").textContent="";
+ const cards=shuffle(pick.flatMap((w,i)=>[{id:i,t:w[0],cn:true},{id:i,t:w[2].split(",")[0]}]));
+ const g=$("mem");g.innerHTML="";
+ cards.forEach(c=>{const d=document.createElement("div");d.className="card";d.innerHTML='<span class="back">？</span>';
+  d.onclick=()=>{if(memLock||d.classList.contains("open")||d.classList.contains("done"))return;
+   d.classList.add("open");if(c.cn){d.classList.add("cnc","cn");say(c.t)}d.textContent=c.t;memOpen.push({d,c});
+   if(memOpen.length===2){memLock=true;const[a,b]=memOpen;
+    if(a.c.id===b.c.id){setTimeout(()=>{a.d.classList.add("done");b.d.classList.add("done");memOpen=[];memLock=false;memDone++;addStar();$("memFb").textContent=rnd(bravo);if(memDone===8)$("memFb").textContent="🎉 完成了！Tutte le coppie trovate!"},350)}
+    else{setTimeout(()=>{[a,b].forEach(x=>{x.d.classList.add("wrong");setTimeout(()=>{x.d.className="card";x.d.innerHTML='<span class="back">？</span>'},350)});memOpen=[];setTimeout(()=>memLock=false,400)},800)}}};
+  g.appendChild(d)});
+}
+initMem();
+
+/* ---------- 3. GRAMMATICA E NOTE ---------- */
+const RULES=[
+["不但……而且…… · Non solo… ma anche","Struttura: <b>不但 + A，而且 + (还 / 也) + B</b>. Il secondo elemento aggiunge qualcosa in più al primo; dopo 而且 spesso si usa 还 o 也.<br><b>Stesso soggetto</b> → 不但 va DOPO il soggetto.",[
+ ["我们不但要上课，而且还要参加活动。","Wǒmen búdàn yào shàngkè, érqiě hái yào cānjiā huódòng. · Non solo dobbiamo andare a lezione, ma dobbiamo anche partecipare alle attività."],
+ ["食堂不但有中餐，而且有西餐。","Shítáng búdàn yǒu zhōngcān, érqiě yǒu xīcān. · La mensa non ha solo cibo cinese, ma anche occidentale."],
+ ["他不但会说汉语，而且说得很好。","Tā búdàn huì shuō Hànyǔ, érqiě shuō de hěn hǎo. · Non solo parla cinese, ma lo parla anche bene."]]],
+["不但……而且…… · soggetti diversi","<b>Soggetti diversi</b> → 不但 va PRIMA del soggetto.",[
+ ["不但老师来了，而且同学们也来了。","Búdàn lǎoshī lái le, érqiě tóngxuémen yě lái le. · Non è venuto solo l'insegnante, sono venuti anche i compagni."],
+ ["不但他去，而且我们也都去。","Búdàn tā qù, érqiě wǒmen yě dōu qù. · Non va solo lui, andiamo anche tutti noi."],
+ ["不但我喜欢，而且我妈妈也喜欢。","Búdàn wǒ xǐhuan, érqiě wǒ māma yě xǐhuan. · Non piace solo a me, piace anche a mia madre."]]],
+["Dalla lezione","Due frasi del testo con 不但……而且…….",[
+ ["食堂不但有中餐，而且有地道的西餐。","Shítáng búdàn yǒu zhōngcān, érqiě yǒu dìdao de xīcān. · La mensa non ha solo cibo cinese, ma anche autentico cibo occidentale."],
+ ["新宿舍不但有空调，而且有Wifi。","Xīn sùshè búdàn yǒu kōngtiáo, érqiě yǒu Wifi. · Il nuovo dormitorio non ha solo l'aria condizionata, ma anche il Wi-Fi."]]],
+["……会","Suffisso che sta per “riunione, incontro”: 推介会, 研讨会 (convegno), 校会, 班会.",[
+ ["明天有一个留学推介会。","Míngtiān yǒu yí ge liúxué tuījièhuì. · Domani c'è un incontro di presentazione sugli studi all'estero."]]],
+["我校 / 我市","我 = “nostro” in espressioni formali (我校 la nostra scuola, 我市 la nostra città).<br><b>Attenzione:</b> 我国 indica solo la Cina.",[
+ ["我校于1988年开始招生。","Wǒ xiào yú 1988 nián kāishǐ zhāoshēng. · La nostra scuola ha cominciato ad accettare iscrizioni nel 1988."]]],
+["于","Preposizione della lingua scritta: indica luogo, tempo o provenienza.",[
+ ["我出生于1990年。","Wǒ chūshēng yú 1990 nián. · Sono nato nel 1990."]]],
+["……来","Dopo un'espressione di tempo: il periodo dal passato fino ad adesso (“da… a questa parte”).",[
+ ["三十年来，他一直在这儿工作。","Sānshí nián lái, tā yìzhí zài zhèr gōngzuò. · Da trent'anni lavora sempre qui."]]],
+["……点","Suffisso per un luogo specifico: 考点 (sede d'esame), 约会点, 报名点, 地点.",[
+ ["我校也是HSK的考点。","Wǒ xiào yě shì HSK de kǎodiǎn. · La nostra scuola è anche sede d'esame HSK."]]],
+["只是 / 但是","只是 = “solo che”: limita quello che si è detto; 但是 = “ma”, è avversativo.",[
+ ["我报名了，只是不知道什么时候能录取。","Wǒ bàomíng le, zhǐshì bù zhīdào shénme shíhou néng lùqǔ. · Mi sono iscritto, solo che non so quando sarò ammesso."]]]
+];
+$("rules").innerHTML=RULES.map((r,i)=>`<div class="rule"><h3 class="cn">${r[0]}</h3>${r[1]}${r[2].map((e,j)=>`<div class="es cn">${e[0]} <button class="audio" onclick="say(RULES[${i}][2][${j}][0])">🔊</button></div><div style="color:var(--bordeaux);font-size:.95rem">${e[1]}</div>`).join("")}</div>`).join("");
+const GQ=[
+["我们不但要上课，＿还要参加活动。",["而且","但是","所以"],0,"不但……而且……: il secondo elemento aggiunge qualcosa in più al primo."],
+["Soggetti diversi: quale frase è giusta?",["不但我喜欢，而且我妈妈也喜欢。","我不但喜欢，而且我妈妈也喜欢。","我喜欢不但，而且我妈妈也喜欢。"],0,"Con soggetti diversi 不但 va PRIMA del soggetto."],
+["Stesso soggetto: quale frase è giusta?",["他不但会说汉语，而且说得很好。","不但他会说汉语，而且说得很好。","他会说汉语不但，而且说得很好。"],0,"Con lo stesso soggetto 不但 va DOPO il soggetto."],
+["食堂不但有中餐，而且＿有西餐。",["还","不","都是"],0,"Dopo 而且 si usa spesso 还 o 也."],
+["我出生＿1990年。",["于","对","给"],0,"于 = preposizione scritta di tempo e luogo."],
+["Che cosa vuol dire 我校?",["la nostra scuola","la mia scuola privata","io e la scuola"],0,"In espressioni formali 我 = nostro: 我校, 我市."],
+["In un testo cinese, 我国 indica…",["la Cina","il paese di chi parla, qualunque sia","l'Italia"],0,"Attenzione: 我国 indica solo la Cina."],
+["三十年＿，他一直在这儿工作。",["来","去","后"],0,"Tempo + 来 = dal passato fino ad adesso."],
+["我校也是HSK的考＿。",["点","会","门"],0,"……点 = luogo specifico: 考点 sede d'esame."],
+["明天有一个留学推介＿。",["会","点","名"],0,"……会 = riunione, incontro: 推介会."],
+["我报名了，＿不知道什么时候能录取。",["只是","而且","其中"],0,"只是 = solo che: limita quello che si è detto prima."],
+["我们班有二十＿学生。",["名","门","本"],0,"名: classificatore (formale) per le persone."],
+["这个学期我有五＿课。",["门","名","所"],0,"门: classificatore per le materie e i corsi."],
+["班里有十个学生，＿三个是意大利人。",["其中","另外","所有"],0,"其中 = di cui, fra questi."]
+];
+let gi=0,gOrder=[],gFirst=true;
+function drawG(){if(!gOrder.length||gi>=gOrder.length){gOrder=shuffle(GQ.map((_,i)=>i));gi=0}
+ const q=GQ[gOrder[gi]];gFirst=true;$("gProg").textContent=`Domanda ${gi+1} di ${GQ.length}`;
+ const isIt=/^[A-Za-zÀ-ú“]/.test(q[0]);$("gQ").className="qtxt "+(isIt?"it":"cn");
+ $("gQ").innerHTML=q[0].replace("＿","<u>　　</u>");$("gSp").textContent="";
+ const opts=shuffle(q[1].map((t,i)=>({t,ok:i===q[2]})));
+ $("gOpts").innerHTML="";opts.forEach(o=>{const b=document.createElement("button");b.className="opt cn";b.textContent=o.t;
+  b.onclick=()=>{if(b.disabled)return;if(o.ok){b.classList.add("ok");if(gFirst)addStar();$("gSp").textContent="✅ "+q[3];$("gOpts").querySelectorAll("button").forEach(x=>x.disabled=true)}
+   else{gFirst=false;b.classList.add("no");b.disabled=true}};$("gOpts").appendChild(b)})}
+function nextG(){gi++;drawG()}
+drawG();
+
+/* ---------- 4. COMPLETA ---------- */
+const FILL={
+"Parole 1":[
+["明天学校有一个留学中国＿。","推介会","Míngtiān xuéxiào yǒu yí ge liúxué Zhōngguó ___.","Domani a scuola c'è un incontro di presentazione per studiare in Cina."],
+["我校＿1988年开始招收留学生。","于","Wǒ xiào ___ 1988 nián kāishǐ zhāoshōu liúxuéshēng.","La nostra scuola ha cominciato ad ammettere studenti stranieri nel 1988."],
+["这所大学每年＿很多外国学生。","招收","Zhè suǒ dàxué měi nián ___ hěn duō wàiguó xuésheng.","Questa università ogni anno ammette molti studenti stranieri."],
+["我的同学＿世界各地。","来自","Wǒ de tóngxué ___ shìjiè gèdì.","I miei compagni vengono da tutto il mondo."],
+["班里有十个学生，＿三个是意大利人。","其中","Bān li yǒu shí ge xuésheng, ___ sān ge shì Yìdàlìrén.","In classe ci sono dieci studenti, di cui tre italiani."],
+["他在北京＿了大学教育。","接受","Tā zài Běijīng ___le dàxué jiàoyù.","Ha ricevuto l'istruzione universitaria a Pechino."],
+["这个工作对＿有什么要求？","学历","Zhège gōngzuò duì ___ yǒu shénme yāoqiú?","Che titolo di studio richiede questo lavoro?"],
+["中国人非常重视孩子的＿。","教育","Zhōngguórén fēicháng zhòngshì háizi de ___.","I cinesi danno moltissima importanza all'istruzione dei figli."]],
+"Parole 2":[
+["＿的学生都要参加考试。","所有","___ de xuésheng dōu yào cānjiā kǎoshì.","Tutti gli studenti devono sostenere l'esame."],
+["这个学期我有五＿课。","门","Zhège xuéqī wǒ yǒu wǔ ___ kè.","Questo semestre ho cinque materie."],
+["我想在大学学习经济＿。","管理","Wǒ xiǎng zài dàxué xuéxí jīngjì ___.","All'università vorrei studiare economia e gestione aziendale."],
+["暑假我参加了一个汉语＿班。","短期","Shǔjià wǒ cānjiāle yí ge Hànyǔ ___ bān.","Durante le vacanze estive ho frequentato un corso breve di cinese."],
+["学校的文化活动非常＿。","丰富","Xuéxiào de wénhuà huódòng fēicháng ___.","La scuola offre tantissime attività culturali."],
+["新宿舍楼的＿非常好。","条件","Xīn sùshè lóu de ___ fēicháng hǎo.","Il nuovo dormitorio è attrezzatissimo."],
+["我们中午在＿吃饭。","食堂","Wǒmen zhōngwǔ zài ___ chīfàn.","A pranzo mangiamo in mensa."],
+["我打算去北京＿汉语。","进修","Wǒ dǎsuàn qù Běijīng ___ Hànyǔ.","Ho intenzione di andare a Pechino a perfezionare il cinese."]],
+"Parole 3":[
+["我已经在网上＿了。","报名","Wǒ yǐjīng zài wǎng shang ___ le.","Mi sono già iscritto online."],
+["我很想去，＿没有时间。","只是","Wǒ hěn xiǎng qù, ___ méiyǒu shíjiān.","Mi piacerebbe molto andarci, solo che non ho tempo."],
+["他被北京大学＿了！","录取","Tā bèi Běijīng Dàxué ___ le!","È stato ammesso all'Università di Pechino!"],
+["我收到了大学的录取＿。","通知","Wǒ shōudàole dàxué de lùqǔ ___.","Ho ricevuto la lettera di ammissione dell'università."],
+["你＿我的邮件了吗？","收到","Nǐ ___ wǒ de yóujiàn le ma?","Hai ricevuto la mia e-mail?"],
+["到了大学，先要去＿。","注册","Dàole dàxué, xiān yào qù ___.","Una volta arrivati all'università, per prima cosa bisogna registrarsi."],
+["可以刷卡吗？我没有＿。","现金","Kěyǐ shuā kǎ ma? Wǒ méiyǒu ___.","Posso pagare con la carta? Non ho contanti."],
+["我要买书，＿还要买一本词典。","另外","Wǒ yào mǎi shū, ___ hái yào mǎi yì běn cídiǎn.","Devo comprare dei libri e, in più, anche un dizionario."]]
+};
+let fSel=null,fSet="Parole 1",fOk=0;
+$("tabsF").innerHTML=Object.keys(FILL).map((k,i)=>`<button class="${i?'':'on'}" data-k="${k}">${k}</button>`).join("");
+document.querySelectorAll("#tabsF button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabsF button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fSet=b.dataset.k;initFill()});
+toggleBtn($("fPy"),$("frasi"),"showpy","Pinyin","Nascondi pinyin");
+toggleBtn($("fTr"),$("frasi"),"showtr","Traduzione","Nascondi traduzione");
+function initFill(){
+ const L=FILL[fSet];fSel=null;fOk=0;$("fillFb").textContent="";
+ $("bank").innerHTML=shuffle(L.map(f=>f[1])).map(w=>`<span class="chip" data-w="${w}">${w}</span>`).join("");
+ $("frasi").innerHTML=L.map((f,i)=>`<div class="fr"><div class="zh cn">${f[0].replace("＿",`<span class="slot" data-i="${i}">　</span>`)}</div><div class="py">${f[2]}</div><div class="tr">${f[3]}</div></div>`).join("");
+ document.querySelectorAll("#bank .chip").forEach(c=>c.onclick=()=>{if(c.classList.contains("used"))return;document.querySelectorAll("#bank .chip").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");fSel=c});
+ document.querySelectorAll("#frasi .slot").forEach(s=>s.onclick=()=>{
+  if(s.classList.contains("ok"))return;if(!fSel){$("fillFb").textContent="Prima scegli una parola in alto 👆";return}
+  const f=L[s.dataset.i];
+  if(fSel.dataset.w===f[1]){s.textContent=f[1];s.classList.add("ok");fSel.classList.remove("sel");fSel.classList.add("used");fSel=null;fOk++;addStar();say(f[0].replace("＿",f[1]));
+   $("fillFb").textContent=fOk===L.length?"🎉 全对了！Tutte giuste!":rnd(bravo)}
+  else{s.classList.add("wrong");setTimeout(()=>s.classList.remove("wrong"),400);$("fillFb").textContent="再试试！Riprova."}});
+}
+initFill();
+
+/* ---------- 5. METTI IN ORDINE ---------- */
+const ORD=[
+[["我的同学","来自","世界","各地。"],"I miei compagni vengono da tutto il mondo."],
+[["我校","于1988年","开始","招收","留学生。"],"La nostra scuola ha cominciato ad ammettere studenti stranieri nel 1988."],
+[["班里有十个学生，","其中","三个","是意大利人。"],"In classe ci sono dieci studenti, di cui tre italiani."],
+[["中国人","非常","重视","孩子的","教育。"],"I cinesi danno moltissima importanza all'istruzione dei figli."],
+[["我","打算","去北京","进修","汉语。"],"Ho intenzione di andare a Pechino a perfezionare il cinese."],
+[["食堂","不但","有中餐，","而且","有西餐。"],"La mensa non ha solo cibo cinese, ma anche occidentale."],
+[["不但","老师","来了，","而且","同学们","也来了。"],"Non è venuto solo l'insegnante, sono venuti anche i compagni."],
+[["他","被","北京大学","录取了！"],"È stato ammesso all'Università di Pechino!"],
+[["我","收到了","大学的","录取通知。"],"Ho ricevuto la lettera di ammissione dell'università."],
+[["我","很想去，","只是","没有时间。"],"Mi piacerebbe molto andarci, solo che non ho tempo."]
+];
+let oi=0,oDone=false;
+function drawOrd(){const o=ORD[oi];oDone=false;$("ordProg").textContent=`Frase ${oi+1} di ${ORD.length}`;$("ordHint").textContent="🇮🇹 "+o[1];$("ordFb").textContent="";
+ $("ordLine").innerHTML="";$("ordLine").classList.remove("ok");$("ordBank").innerHTML="";
+ let pezzi=shuffle(o[0]);while(o[0].length>2&&pezzi.join("")===o[0].join(""))pezzi=shuffle(o[0]);
+ pezzi.forEach(p=>{const s=document.createElement("span");s.className="pz";s.textContent=p;
+  s.onclick=()=>{if(oDone)return;(s.parentNode.id==="ordBank"?$("ordLine"):$("ordBank")).appendChild(s)};$("ordBank").appendChild(s)})}
+function checkOrd(){if(oDone)return;const o=ORD[oi];const t=[...$("ordLine").children].map(x=>x.textContent).join("");
+ if($("ordBank").children.length){$("ordFb").textContent="Mancano ancora dei pezzi!";return}
+ if(t===o[0].join("")||(o[2]||[]).includes(t)){oDone=true;$("ordLine").classList.add("ok");$("ordFb").textContent=rnd(bravo);addStar();say(t)}
+ else{$("ordLine").classList.add("wrong");setTimeout(()=>$("ordLine").classList.remove("wrong"),400);$("ordFb").textContent="Non ancora… riprova!"}}
+function solOrd(){const o=ORD[oi];oDone=true;$("ordBank").innerHTML="";$("ordLine").innerHTML=o[0].map(p=>`<span class="pz">${p}</span>`).join("");$("ordLine").classList.add("ok");say(o[0].join(""))}
+function nextOrd(){oi=(oi+1)%ORD.length;drawOrd()}
+drawOrd();
+
+/* ---------- 6. COMPRENSIONE ---------- */
+function domande(arr,name){return arr.map((q,i)=>`<div class="q"><div class="zh cn"><span class="num">${i+1}</span>${q[0]} <button class="audio" onclick="say(${name}[${i}][0])">🔊</button></div><div class="py">${q[1]}</div><div class="tr">${q[2]}</div>${q[3]?`<div class="ans"><div class="zh cn">${q[3]}</div><div class="it">${q[4]}</div></div>`:""}
+<div class="tools"><button onclick="tg(this,'.py')">Pinyin</button><button onclick="tg(this,'.tr')">Traduzione</button>${q[3]?`<button onclick="tg(this,'.ans')">✅ Risposta</button>`:`<span style="font-size:.85rem;color:var(--marrone)">🔎 Cercate la risposta nel testo del libro</span>`}</div></div>`).join("")}
+const DIAL=[
+["保罗打算去北京做什么？","Bǎoluó dǎsuàn qù Běijīng zuò shénme?","Che cosa ha intenzione di fare Paolo a Pechino?","他打算去北京的大学进修六个星期汉语。","Ha intenzione di andare in un'università di Pechino a perfezionare il cinese per sei settimane."],
+["保罗给谁打电话？他是什么时候报的名？","Bǎoluó gěi shéi dǎ diànhuà? Tā shì shénme shíhou bào de míng?","A chi telefona Paolo? Quando si è iscritto?","他给大学留学生办公室打电话。他四月三号在网上报的名。","Telefona all'ufficio studenti stranieri dell'università. Si è iscritto online il 3 aprile."],
+["保罗不知道什么？","Bǎoluó bù zhīdào shénme?","Che cosa non sa Paolo?","他不知道什么时候能得到录取通知。","Non sa quando riceverà la comunicazione di ammissione."],
+["如果填的表有问题，保罗什么时候会收到通知？","Rúguǒ tián de biǎo yǒu wèntí, Bǎoluó shénme shíhou huì shōudào tōngzhī?","Se nel modulo compilato ci sono problemi, quando riceverà una comunicazione Paolo?","四月二十号左右会收到通知。","Riceverà una comunicazione verso il 20 aprile."],
+["学费应该什么时候付？可以刷卡吗？","Xuéfèi yīnggāi shénme shíhou fù? Kěyǐ shuā kǎ ma?","Quando si devono pagare le tasse universitarie? Si può pagare con la carta?","不用提前付，到大学注册的时候付。可以刷卡。","Non serve pagare in anticipo: si paga al momento della registrazione all'università. Si può pagare con la carta."],
+["这所大学有什么吸引留学生的条件？","Zhè suǒ dàxué yǒu shénme xīyǐn liúxuéshēng de tiáojiàn?","Che cosa offre questa università per attirare gli studenti stranieri?","专业多，文化活动丰富，宿舍条件好，食堂有中餐和西餐。","Ci sono molti corsi di laurea e tante attività culturali, i dormitori sono ben attrezzati e in mensa c'è cibo cinese e occidentale."]
+];
+$("cDial").innerHTML=domande(DIAL,"DIAL");
+const VF=[
+["保罗打算去北京进修六个月汉语。","Bǎoluó dǎsuàn qù Běijīng jìnxiū liù ge yuè Hànyǔ.",false],
+["保罗是在网上报的名。","Bǎoluó shì zài wǎng shang bào de míng.",true],
+["保罗已经收到了录取通知。","Bǎoluó yǐjīng shōudàole lùqǔ tōngzhī.",false],
+["学费一定要提前付。","Xuéfèi yídìng yào tíqián fù.",false],
+["在大学注册的时候可以刷卡。","Zài dàxué zhùcè de shíhou kěyǐ shuā kǎ.",true],
+["这所大学的食堂只有中餐。","Zhè suǒ dàxué de shítáng zhǐ yǒu zhōngcān.",false],
+["这所大学的文化活动很丰富。","Zhè suǒ dàxué de wénhuà huódòng hěn fēngfù.",true]
+];
+$("cVf").innerHTML=VF.map((q,i)=>`<div class="q"><div class="zh cn"><span class="num">${i+1}</span>${q[0]}</div><div class="py">${q[1]}</div><div class="vf cn"><button onclick="vf(this,${i},true)">对</button><button onclick="vf(this,${i},false)">错</button><button style="background:var(--crema);font-size:.85rem" onclick="tg(this,'.py')">Pinyin</button></div></div>`).join("");
+function vf(b,i,v){const box=b.parentNode;if(box.dataset.done)return;if(VF[i][2]===v){b.classList.add("ok");box.dataset.done=1;addStar()}else{b.classList.add("no","wrong");setTimeout(()=>b.classList.remove("no","wrong"),600)}}
+const TQ=[
+["这所大学从哪一年开始招收外国留学生？","Zhè suǒ dàxué cóng nǎ yì nián kāishǐ zhāoshōu wàiguó liúxuéshēng?","Da che anno questa università ha cominciato ad ammettere studenti stranieri?","从1988年开始。","Dal 1988."],
+["三十多年来，有多少名留学生在这里学习？","Sānshí duō nián lái, yǒu duōshao míng liúxuéshēng zài zhèlǐ xuéxí?","In oltre trent'anni, quanti studenti stranieri hanno studiato qui?"],
+["这所大学一共有几个专业？去年开了哪两门新课程？","Zhè suǒ dàxué yígòng yǒu jǐ ge zhuānyè? Qùnián kāile nǎ liǎng mén xīn kèchéng?","Quanti corsi di laurea ha in tutto questa università? Quali due nuovi corsi ha aperto l'anno scorso?"],
+["除了学习语言以外，学生还可以做什么？","Chúle xuéxí yǔyán yǐwài, xuésheng hái kěyǐ zuò shénme?","Oltre a studiare la lingua, che cosa possono fare gli studenti?"],
+["新宿舍楼的条件怎么样？","Xīn sùshè lóu de tiáojiàn zěnmeyàng?","Com'è il nuovo dormitorio?","新宿舍楼的条件非常好，不但有空调，而且有Wifi。","Il nuovo dormitorio è attrezzatissimo: non ha solo l'aria condizionata, ma anche il Wi-Fi."],
+["食堂有什么？","Shítáng yǒu shénme?","Che cosa c'è in mensa?","食堂不但有中餐，而且有地道的西餐。","La mensa non ha solo cibo cinese, ma anche autentico cibo occidentale."]
+];
+$("cTesto").innerHTML=domande(TQ,"TQ");
+document.querySelectorAll("#tabsC button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabsC button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("cDial").style.display=b.dataset.t==="dial"?"":"none";$("cVf").style.display=b.dataset.t==="vf"?"":"none";$("cTesto").style.display=b.dataset.t==="testo"?"":"none"});
+
+/* ---------- 7. PARLIAMO ---------- */
+$("aiuti").innerHTML=["不但……而且……","只是……","另外……","其中……","我打算……","因为……所以……","报名","进修","课程","条件","丰富","刷卡 / 付现金"].map(w=>`<span>${w}</span>`).join("");
+const PARL=[
+["你想去哪儿留学？为什么？","Nǐ xiǎng qù nǎr liúxué? Wèishénme?","Dove vorresti andare a studiare all'estero? Perché?"],
+["如果去中国留学，你想选择什么课程？","Rúguǒ qù Zhōngguó liúxué, nǐ xiǎng xuǎnzé shénme kèchéng?","Se andassi a studiare in Cina, che corsi sceglieresti?"],
+["你想住什么样的宿舍？双人间还是单人间？","Nǐ xiǎng zhù shénmeyàng de sùshè? Shuāngrénjiān háishi dānrénjiān?","In che tipo di dormitorio vorresti stare? Camera doppia o singola?"],
+["你在网上报过名吗？是报名参加什么？","Nǐ zài wǎng shang bàoguo míng ma? Shì bàomíng cānjiā shénme?","Ti sei mai iscritto a qualcosa online? A che cosa?"],
+["买东西的时候，你喜欢刷卡还是付现金？","Mǎi dōngxi de shíhou, nǐ xǐhuan shuā kǎ háishi fù xiànjīn?","Quando fai acquisti preferisci pagare con la carta o in contanti?"],
+["你觉得长期班好还是短期班好？为什么？","Nǐ juéde chángqī bān hǎo háishi duǎnqī bān hǎo? Wèishénme?","Secondo te è meglio un corso lungo o un corso breve? Perché?"]
+];
+$("parl").innerHTML=PARL.map((q,i)=>`<div class="q"><div class="zh cn"><span class="num">${i+1}</span>${q[0]} <button class="audio" onclick="say(PARL[${i}][0])">🔊</button></div><div class="py">${q[1]}</div><div class="tr">${q[2]}</div><div class="tools"><button onclick="tg(this,'.py')">Pinyin</button><button onclick="tg(this,'.tr')">Traduzione</button></div></div>`).join("");
+</script>
+<script src="../voce.js"></script>
+</body>
+</html>
