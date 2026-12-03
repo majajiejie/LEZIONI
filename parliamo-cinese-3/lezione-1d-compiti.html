@@ -52,6 +52,11 @@ h2{color:#fff;text-align:center;font-size:1.4rem;margin-bottom:4px}
 .wrong{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .fine{display:none;background:var(--crema);border-radius:20px;padding:22px;text-align:center;font-size:1.2rem;line-height:1.6}
+.invia{max-width:760px;margin:0 auto 26px;background:#fff;border-radius:20px;padding:20px;text-align:center}
+.invia h2{margin:0 0 6px}.invia p{margin:6px 0 12px}
+.invia input{font-size:1rem;padding:10px 14px;border-radius:30px;border:2px solid #ddd;width:min(320px,90%);text-align:center;margin-bottom:8px}
+.invia .stato{font-weight:700;margin:8px 0}.btn.wa{background:#25d366}
+.invia .mini{background:none;border:none;color:#888;text-decoration:underline;cursor:pointer;font-size:.85rem;margin-top:10px}
 footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
 </style>
 </head>
@@ -100,6 +105,16 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
   <div class="fine" id="oFine"></div>
 </section>
 
+<div class="invia" id="invia">
+  <h2>📤 Manda i compiti a Maja</h2>
+  <p>Le tue risposte restano salvate su questo telefono o computer: puoi chiudere la pagina e riprendere quando vuoi.<br>Quando hai finito, scrivi il tuo nome e premi il pulsante verde: scegli il gruppo <b>Compiti</b> (o la chat con Maja) e invia.</p>
+  <input id="nome" placeholder="Il tuo nome" autocomplete="name">
+  <div class="stato" id="stato"></div>
+  <button class="btn wa" onclick="mandaWA()">📤 Manda a Maja su WhatsApp</button>
+  <button class="btn light" onclick="copiaRisp()">📋 Copia le risposte</button>
+  <div><button class="mini" onclick="azzera()">Cancella tutto e ricomincia da capo</button></div>
+</div>
+
 <footer>Maja Jiejie · Chinese Academy</footer>
 
 <script>
@@ -145,15 +160,13 @@ function drawC(){
  $("cPy").textContent=q[2];$("cTr").textContent=q[3];$("cFb").textContent="";
  $("cOpts").innerHTML="";
  shuffle(q[1].map((t,i)=>({t,ok:i===0}))).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;
-  b.onclick=()=>{if(cDone||b.disabled)return;
+  b.onclick=()=>{if(cDone||b.disabled)return;if(!R.c[ci]){R.c[ci]={d:o.t,ok:o.ok};salva()}
    if(o.ok){b.classList.add("ok");$("cBl").textContent=o.t;cDone=true;if(cFirst){addPt();cOk++}$("cFb").textContent=rnd(bravo);say(cFull())}
    else{cFirst=false;b.classList.add("no","wrong");b.disabled=true;$("cFb").textContent="再试试！Riprova."}};
   $("cOpts").appendChild(b)});
 }
-function nextC(){if(ci<CH.length-1){ci++;drawC()}else{$("cBox").style.display="none";$("cFine").style.display="block";
- $("cFine").innerHTML=`🎉 <b>完成了！</b><br>Giuste al primo tentativo: <b>${cOk} su ${CH.length}</b><br><br><button class="btn" onclick="ci=0;cOk=0;$('cFine').style.display='none';$('cBox').style.display='block';drawC()">🔄 Ricomincia</button> <button class="btn light" onclick="document.querySelector('[data-s=s2]').click()">Vai all'esercizio 2 ➜</button>`}}
-drawC();
-
+function nextC(){if(ci<CH.length-1){ci++;drawC();salva()}else{R.cFin=1;salva();$("cBox").style.display="none";$("cFine").style.display="block";
+ $("cFine").innerHTML=`🎉 <b>完成了！</b><br>Giuste al primo tentativo: <b>${cOk} su ${CH.length}</b><br><br><button class="btn" onclick="ci=0;cOk=0;R.cFin=0;salva();$('cFine').style.display='none';$('cBox').style.display='block';drawC()">🔄 Ricomincia</button> <button class="btn light" onclick="document.querySelector('[data-s=s2]').click()">Vai all'esercizio 2 ➜</button>`}}
 /* ---------- 2. RICOSTRUISCI ---------- */
 const OR=[
 [[["对他来说，","Duì tā lái shuō,"],["最理想的","zuì lǐxiǎng de"],["度假地方","dùjià dìfang"],["是","shì"],["海边。","hǎibiān."]],"Per lui il posto ideale per le vacanze è il mare."],
@@ -181,12 +194,39 @@ function drawO(){const o=OR[oi];oDone=false;oFirst=true;
 function checkO(){if(oDone)return;const o=OR[oi];
  if($("oBank").children.length){$("oFb").textContent="Mancano ancora dei pezzi!";return}
  const t=clean([...$("oLine").children].map(x=>x.dataset.t).join(""));
+ if(!R.o[oi]){const g=t===clean(o[0].map(x=>x[0]).join(""))||(o[2]||[]).map(clean).includes(t);R.o[oi]={d:[...$("oLine").children].map(x=>x.dataset.t).join(" "),ok:g};salva()}
  if(t===clean(o[0].map(x=>x[0]).join(""))||(o[2]||[]).map(clean).includes(t)){oDone=true;$("oLine").classList.add("ok");if(oFirst){addPt();oOk++}$("oFb").textContent=rnd(bravo);say(t)}
  else{oFirst=false;$("oLine").classList.add("wrong");setTimeout(()=>$("oLine").classList.remove("wrong"),400);$("oFb").textContent="Non ancora… riprova!"}}
-function solO(){const o=OR[oi];oDone=true;oFirst=false;$("oBank").innerHTML="";$("oLine").innerHTML="";o[0].forEach(c=>$("oLine").appendChild(pz(c)));$("oLine").classList.add("ok");$("oFb").textContent="Ecco la soluzione: leggila ad alta voce!";say(o[0].map(x=>x[0]).join(""))}
-function nextO(){if(oi<OR.length-1){oi++;drawO()}else{$("oBox").style.display="none";$("oFine").style.display="block";
- $("oFine").innerHTML=`🎉 <b>完成了！</b><br>Frasi giuste al primo tentativo: <b>${oOk} su ${OR.length}</b><br><br><button class="btn" onclick="oi=0;oOk=0;$('oFine').style.display='none';$('oBox').style.display='block';drawO()">🔄 Ricomincia</button>`}}
-drawO();
+function solO(){const o=OR[oi];if(!R.o[oi]){R.o[oi]={d:"(ha guardato la soluzione)",ok:false};salva()}oDone=true;oFirst=false;$("oBank").innerHTML="";$("oLine").innerHTML="";o[0].forEach(c=>$("oLine").appendChild(pz(c)));$("oLine").classList.add("ok");$("oFb").textContent="Ecco la soluzione: leggila ad alta voce!";say(o[0].map(x=>x[0]).join(""))}
+function nextO(){if(oi<OR.length-1){oi++;drawO();salva()}else{R.oFin=1;salva();$("oBox").style.display="none";$("oFine").style.display="block";
+ $("oFine").innerHTML=`🎉 <b>完成了！</b><br>Frasi giuste al primo tentativo: <b>${oOk} su ${OR.length}</b><br><br><button class="btn" onclick="oi=0;oOk=0;R.oFin=0;salva();$('oFine').style.display='none';$('oBox').style.display='block';drawO()">🔄 Ricomincia</button>`}}
+
+/* ---------- SALVATAGGIO E INVIO ---------- */
+function salva(){R.ci=ci;R.oi=oi;R.cOk=cOk;R.oOk=oOk;try{localStorage.setItem(CHIAVE,JSON.stringify(R))}catch(e){}aggStato()}
+function aggStato(){const nc=R.c.filter(Boolean).length,no=R.o.filter(Boolean).length;
+ $("stato").textContent=`Esercizio 1: ${nc} di ${CH.length} · Esercizio 2: ${no} di ${OR.length}`+(nc===CH.length&&no===OR.length?" ✅ tutto fatto!":"")}
+function testoRisp(){const nome=$("nome").value.trim()||"(nome?)";let s=[`📚 Compiti ${TITOLO} — ${nome}`,""];
+ const c1=R.c.filter(x=>x&&x.ok).length,n1=R.c.filter(Boolean).length;
+ s.push(`1️⃣ Scegli la parola giusta: ${c1} giuste al primo tentativo su ${n1} fatte (totale ${CH.length})`);
+ CH.forEach((q,i)=>{const r=R.c[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${q[0].replace("＿","["+r.d+"]")}  → giusta: ${q[1][0]}`);});nonF(CH,R.c,s);
+ const c2=R.o.filter(x=>x&&x.ok).length,n2=R.o.filter(Boolean).length;
+ s.push("",`2️⃣ Ricostruisci la frase: ${c2} giuste al primo tentativo su ${n2} fatte (totale ${OR.length})`);
+ OR.forEach((q,i)=>{const r=R.o[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${r.d}  → giusta: ${q[0].map(x=>x[0]).join("")}`);});nonF(OR,R.o,s);
+ return s.join("\n")}
+function nonF(A,r,s){const n=A.map((_,i)=>i+1).filter(i=>!r[i-1]);if(n.length)s.push("⬜ Non fatte: "+n.join(", "))}
+function mandaWA(){if(!$("nome").value.trim()){$("nome").focus();$("stato").textContent="Scrivi prima il tuo nome 🙂";return}
+ window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(testoRisp()),"_blank")}
+function copiaRisp(){const t=testoRisp();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("stato").textContent="Copiato! Incollalo nel gruppo Compiti su WhatsApp.").catch(()=>prompt("Copia questo testo:",t))}
+function azzera(){if(!confirm("Vuoi cancellare tutte le risposte e ricominciare?"))return;try{localStorage.removeItem(CHIAVE)}catch(e){}location.reload()}
+const CHIAVE="maja-compiti-"+location.pathname,TITOLO="Parliamo cinese 3 · Lezione 1D";
+let R={c:[],o:[]};
+try{const x=JSON.parse(localStorage.getItem(CHIAVE)||"null");if(x&&x.c)R=x}catch(e){}
+try{$("nome").value=localStorage.getItem("maja-nome")||""}catch(e){}
+$("nome").addEventListener("input",()=>{try{localStorage.setItem("maja-nome",$("nome").value)}catch(e){}});
+ci=Math.min(R.ci||0,CH.length-1);cOk=R.cOk||0;oi=Math.min(R.oi||0,OR.length-1);oOk=R.oOk||0;
+drawC();if(R.cFin)nextC();
+drawO();if(R.oFin)nextO();
+aggStato();
 </script>
 <script src="../voce.js"></script>
 </body>
