@@ -107,6 +107,7 @@ a.mat:after{content:"→";color:var(--rosso)}
     </div>
     <div class="agg" id="agg"></div>
   </div>
+  <a class="btn meet" id="meet" target="_blank" rel="noopener" hidden>🎥 Entra in lezione (Google Meet)</a>
   <div id="avviso"></div>
 
   <h2 id="h-comp">Compiti da fare</h2>
@@ -192,7 +193,8 @@ const DATI_APERTI = {
     "prezzo": 602
    }
   ]
- }
+ },
+ "meet": "https://meet.google.com/vps-thqr-rzr"
 };
 /*DATI-FINE*/
 const $ = id => document.getElementById(id);
@@ -263,6 +265,7 @@ $("extra").innerHTML = (DATI.corsi_extra || []).map(k => {
     (M.length ? '<h2>Materiali · ' + XE(k.titolo.split(' · ')[0]) + '</h2>' + M.map(m => '<a class="mat" target="_blank" rel="noopener" href="' + XE(m.url) + '">' + XE(m.titolo) + '</a>').join("") : '') + rin +
     '</div>';
 }).join("");
+if (DATI.meet) { $("meet").href = DATI.meet; $("meet").hidden = false; }
 if (DATI.rate) { const R = DATI.rate, pag = R.scadenze.filter(x => x.pagata).length;
   $("rate").innerHTML = '<p class="nota" style="margin-top:0">Pacchetto da ' + esc(R.lezioni) + ' lezioni a € ' + esc(R.totale) + ', pagato a rate di € ' + esc(R.importo) + ' il ' + esc(R.giorno) + ' di ogni mese.</p><ul class="diario">' +
     R.scadenze.map(x => '<li><div class="d">' + esc(x.data) + '</div><div>€ ' + esc(R.importo) + (x.pagata ? ' · ✅ pagata' : ' · da pagare') + '</div></li>').join("") +
