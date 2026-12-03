@@ -109,6 +109,10 @@ a.mat:after{content:"→";color:var(--rosso)}
   </div>
   <div id="avviso"></div>
 
+  <div id="secvideo" hidden><h2>Lezione online</h2>
+  <div class="box"><div class="compito" id="videoquando"></div>
+    <a class="btn cr" id="videochiamata" target="_blank" rel="noopener">🎥 Entra nella videochiamata</a></div></div>
+
   <h2 id="h-comp">Compiti da fare</h2>
   <div class="box"><div id="compiti"></div>
     <a class="btn cr" id="classroom" target="_blank" rel="noopener" hidden>📚 Apri Classroom</a>
@@ -174,6 +178,10 @@ const DATI_APERTI = {
   "gruppo_compiti": null
  },
  "durata": 45,
+ "videochiamata": {
+  "url": "https://meet.google.com/mrp-gezj-hst",
+  "quando": "Ogni mercoledì alle 15:45"
+ },
  "compiti_fisso": null,
  "classroom": null,
  "pagamento": {
@@ -243,6 +251,8 @@ function disegna(){
 disegna();
 if (r > 2) $("secrin").hidden = true;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const V = DATI.videochiamata;
+if (V && V.url) { $("videochiamata").href = V.url; $("videoquando").textContent = V.quando || ""; $("videoquando").hidden = !V.quando; $("secvideo").hidden = false; }
 const C = DATI.contatti || {};
 const wa = (testo) => C.whatsapp ? "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(testo) : null;
 function link(el, url){ if (url) { el.href = url; el.removeAttribute("aria-disabled"); } else { el.removeAttribute("href"); el.setAttribute("aria-disabled","true"); } }
