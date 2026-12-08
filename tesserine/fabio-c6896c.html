@@ -185,7 +185,8 @@ const DATI_APERTI = {
   ]
  },
  "corso": "YCT 3 libro 4 · lezioni di gruppo",
- "corsi_extra": []
+ "corsi_extra": [],
+ "senza_rinnovo": true
 };
 /*DATI-FINE*/
 const $ = id => document.getElementById(id);
@@ -196,7 +197,8 @@ $("num").textContent = r;
 $("sub").textContent = (r === 1 ? "lezione" : "lezioni") + (DATI.durata ? " da " + DATI.durata + " minuti" : "");
 $("lanterne").innerHTML = "<span></span>".repeat(Math.max(0, Math.min(r, 20)));
 $("agg").textContent = "Aggiornata il " + DATI.aggiornata;
-if (r <= 0) { $("avviso").innerHTML = '<div class="avviso zero">Le lezioni del pacchetto sono finite: se vuoi continuare, in fondo alla pagina trovi come rinnovare 🧧</div>'; }
+if (DATI.senza_rinnovo) {}
+else if (r <= 0) { $("avviso").innerHTML = '<div class="avviso zero">Le lezioni del pacchetto sono finite: se vuoi continuare, in fondo alla pagina trovi come rinnovare 🧧</div>'; }
 else if (r === 1) { $("avviso").innerHTML = '<div class="avviso">Resta solo 1 lezione: se vuoi continuare, in fondo alla pagina trovi come rinnovare 🏮</div>'; }
 const P = DATI.pagamento;
 let scelto = 0;
@@ -217,7 +219,7 @@ function disegna(){
   document.querySelectorAll(".copia").forEach(b=>b.onclick=()=>{ try{navigator.clipboard.writeText(b.dataset.c); b.textContent="copiato!";}catch(e){} });
 }
 disegna();
-if (r > 2) $("secrin").hidden = true;
+if (r > 2 || DATI.senza_rinnovo) $("secrin").hidden = true;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const C = DATI.contatti || {};
 const wa = (testo) => C.whatsapp ? "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(testo) : null;
