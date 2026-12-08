@@ -1,23 +1,19 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>HSKK · HSK 2 lezione 3</title>
+<title>HSKK · HSK 2 lezione 3 · Pietro</title>
 <meta name="referrer" content="no-referrer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;600&family=Figtree:wght@400;600;700&display=swap">
 <style>
 /* Layout: un "foglio d'esame" centrale, schede per le 3 parti, ogni frase è una riga da ascoltare-ripetere-verificare */
 :root{
-  --bg:#F3F5F2; --surface:#FFFFFF; --fg:#1D2421; --muted:#5E6A64; --line:#DCE2DD;
-  --seal:#B8382A; --seal-soft:#F6E3DF; --jade:#2F7A63; --jade-soft:#DFF0E9;
+  --bg:#FFFDF8; --surface:#FFFFFF; --fg:#2A2F2C; --muted:#7A847F; --line:#EEE8DF;
+  --seal:#E07A5F; --seal-soft:#FDEEE8; --jade:#5BA88C; --jade-soft:#EAF6F1;
   --hanzi:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
   --brush:"Ma Shan Zheng","KaiTi","STKaiti",serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#151A18; --surface:#1E2522; --fg:#E8EDEA; --muted:#9AA8A1; --line:#2F3934;
-  --seal:#E2705F; --seal-soft:#3A2420; --jade:#6CC3A5; --jade-soft:#1C3329; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#151A18; --surface:#1E2522; --fg:#E8EDEA; --muted:#9AA8A1; --line:#2F3934;
-  --seal:#E2705F; --seal-soft:#3A2420; --jade:#6CC3A5; --jade-soft:#1C3329; color-scheme:dark}
+
+
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
 .wrap{max-width:860px;margin:0 auto;padding-inline:16px;padding-block:28px 64px}
@@ -87,6 +83,11 @@ th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu
 .res .tot{font-weight:800;font-size:1.15rem}
 .winner{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:var(--seal-soft);font-size:1.05rem}
 .winner b{color:var(--seal)}
+.meet{background:var(--jade-soft);border:2px solid var(--jade);border-radius:14px;padding:12px 16px;margin:20px 0 0}
+.meet summary{cursor:pointer;font-weight:700;color:var(--jade);font-size:1.05rem}
+.meet ol{margin:8px 0;padding-left:22px}.meet li{margin:3px 0}
+.meet .tab{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-weight:600}
+.chip.warnc{background:var(--seal-soft);color:var(--seal)}
 .grp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 </style>
 
@@ -96,9 +97,27 @@ th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu
     <div>
       <div class="eyebrow">HSKK · HSK 2 · Lezione 3 · 我想去西安旅游</div>
       <h1>HSKK con Maja Jiejie · In viaggio a Xi'an</h1>
-      <p>Ripeti, rispondi e parla con i 5 blocchi. Tutto con le parole e la grammatica della lezione 3 di HSK 2.</p>
+      <p>Pietro: ripeti, rispondi e parla con i 5 blocchi. Tutto con le parole e la grammatica della lezione 3 di HSK 2: V + 完 / 好 / 懂, i verbi ripetuti (看看, 想一想, 休息休息) e A了A.</p>
     </div>
   </header>
+
+  <details class="meet" id="meet" open>
+    <summary>🎧 Prima di iniziare: fai sentire l'audio su Meet</summary>
+    <ol>
+      <li>Apri <b>Meet e questa pagina in Chrome</b>, nella stessa finestra (non Safari, non l'app di Meet).</li>
+      <li>In Meet clicca <span class="tab">Presenta</span> e scegli <span class="tab">Scheda di Chrome</span> → questa pagina.<br>
+        <span class="note">⚠️ Non scegliere "Finestra" né "Schermo intero": sul Mac in quei casi l'audio non passa.</span></li>
+      <li>In basso attiva <span class="tab">Condividi anche l'audio della scheda</span> e clicca <span class="tab">Condividi</span>.</li>
+      <li>Premi <b>🔊 Prova audio</b> e chiedi a Pietro: "你听到了吗？"</li>
+    </ol>
+    <div class="ctrl" style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn play" id="testBtn2" type="button">🔊 Prova audio</button>
+      <button class="btn" id="copyBtn" type="button">📋 Copia il link (piano B)</button>
+      <button class="btn" type="button" onclick="document.getElementById('meet').open=false">✅ Si sente, chiudi</button>
+    </div>
+    <p class="note" id="checkLine" style="margin:10px 0 0">Controllo audio in corso…</p>
+    <p class="note" style="margin:6px 0 0">L'audio è un file che suona <b>dentro la pagina</b>, quindi passa nella condivisione della scheda. <b>Piano B</b>: copia il link nella chat di Meet, così ognuno preme 🔊 sul proprio dispositivo.</p>
+  </details>
 
   <nav role="tablist">
     <button role="tab" data-tab="p1" aria-selected="true">1 · Ripeti</button>
@@ -109,14 +128,13 @@ th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu
 
   <div class="toolbar">
     <label for="srcSel">Audio</label><select id="srcSel" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)">
-      <option value="net">🔊 Voce cinese online (consigliata)</option><option value="dev">Voce del dispositivo</option></select>
+      <option value="net">🔊 Voce cinese online (si sente su Meet)</option><option value="dev">Voce del dispositivo (su Meet non si sente)</option></select>
     <select id="voiceSel" hidden style="font:inherit;max-width:220px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)"></select>
     <button class="btn" id="testBtn" type="button">🔈 Prova audio</button>
     <label for="rate">Velocità</label>
     <input id="rate" type="range" min="0.6" max="1.1" step="0.1" value="0.9">
     <span id="rateLbl">0.9×</span>
-    <label for="grpSel">Gruppo</label><select id="grpSel" style="font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg)">
-      <option value="0">Pietro</option><option value="1">Pietro, Jacopo</option></select>
+    <span class="chip" id="audioStat" title="Da dove arriva l'audio">🎧 Audio in pagina</span>
     <span class="chip" id="score">0 / 18 completate</span>
   </div>
   <p class="warn" id="noVoice" hidden>L'audio non parte: controlla il volume e la connessione, oppure prova l'altra opzione nel menu "Audio". In videochiamata, condividi la scheda con "Condividi anche l'audio della scheda".</p>
@@ -156,14 +174,14 @@ th{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mu
         <button class="btn" id="stopBtn">Ferma</button>
       </div>
     </div>
-    <h2 style="margin-top:22px;font-size:1.05rem">Parole e frasi utili della lezione 3</h2>
+    <h2 style="margin-top:22px;font-size:1.05rem">Parole e strutture utili della lezione 3</h2>
     <p class="note">Tocca per ascoltare.</p>
     <div class="phr" id="phr"></div>
   </section>
 
   <section id="p4" role="tabpanel" hidden>
     <h2>🏆 Risultati della lezione</h2>
-    <p class="lead">Ogni risposta giusta vale 1 punto: nelle attività tocca il nome di chi ha risposto bene (scegli il gruppo in alto). Qui vedi i punti di tutte le attività insieme.</p>
+    <p class="lead">Ogni risposta giusta vale 1 punto: nelle attività tocca il nome di chi ha risposto bene. Qui vedi i punti di tutte le attività insieme.</p>
     <div class="grp">
       <button class="btn" id="resetPts">Azzera i punti</button></div>
     <div class="tbl card" style="padding:6px 10px"><table class="res"><thead><tr><th>Nome</th><th>1 · Ripeti</th><th>2 · Rispondi</th><th>3 · Parla</th><th>Totale</th></tr></thead><tbody id="resBody"></tbody></table></div>
@@ -212,13 +230,13 @@ const P3=[
 const LBL=["① Opinione","② Confronto","③ Perché","④ Esempio","⑤ Conclusione"];
 const PHR=[["做完","zuòwán","finire di fare (V + 完)"],["做好","zuòhǎo","fare e avere pronto (V + 好)"],["听懂","tīngdǒng","capire ascoltando (V + 懂)"],["没做完","méi zuòwán","non aver finito (senza 了)"],["想好","xiǎnghǎo","decidere"],["看看 · 想一想","kànkan · xiǎng yi xiǎng","dare un'occhiata · pensarci un po'"],["休息休息","xiūxi xiūxi","riposarsi un po' (ABAB)"],["看了看","kànle kàn","ho dato un'occhiata (A了A)"],["休息了一下","xiūxile yíxià","mi sono riposato un po' (AB了一下)"],["回来 · 回去","huílai · huíqu","tornare qui · tornare là"],["出去","chūqu","uscire"],["一起","yìqǐ","insieme"],["自己","zìjǐ","da solo, se stesso"],["送","sòng","accompagnare, regalare"],["每天","měi tiān","ogni giorno"],["累","lèi","stanco"],["为什么","wèishénme","perché"],["不错","búcuò","non male, bello"],["这么","zhème","così"],["西安","Xī'ān","Xi'an"]];
 
-let done={};try{done=JSON.parse(localStorage.getItem("hskk-h2l3-done")||"{}")}catch(e){}
-function save(){try{localStorage.setItem("hskk-h2l3-done",JSON.stringify(done))}catch(e){};updScore()}
-const GRUPPI=[["Pietro"],["Pietro","Jacopo"]];
-let grp=0;try{grp=parseInt(localStorage.getItem("hskk-h2l3-grp")||"0")||0}catch(e){}
-let pts={};try{pts=JSON.parse(localStorage.getItem("hskk-h2l3-pts")||"{}")}catch(e){}
+let done={};try{done=JSON.parse(localStorage.getItem("hskk-h2l3p-done")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("hskk-h2l3p-done",JSON.stringify(done))}catch(e){};updScore()}
+const GRUPPI=[["Pietro"]];
+let grp=0;
+let pts={};try{pts=JSON.parse(localStorage.getItem("hskk-h2l3p-pts")||"{}")}catch(e){}
 function nomi(){return GRUPPI[grp]||GRUPPI[0]}
-function savePts(){try{localStorage.setItem("hskk-h2l3-pts",JSON.stringify(pts));localStorage.setItem("hskk-h2l3-grp",grp)}catch(e){};renderRes()}
+function savePts(){try{localStorage.setItem("hskk-h2l3p-pts",JSON.stringify(pts))}catch(e){};renderRes()}
 function whoRow(key){const w=document.createElement("div");w.className="who";w.dataset.key=key;fillWho(w);return w}
 function fillWho(w){const key=w.dataset.key;w.innerHTML='<span class="wl">Risposta giusta:</span>';
   nomi().forEach(n=>{const b=document.createElement("button");b.textContent=n;const on=(pts[key]||[]).includes(n);b.setAttribute("aria-pressed",on);
@@ -234,7 +252,7 @@ function updScore(){const n=Object.values(done).filter(Boolean).length;document.
 
 /* Audio: di base usa un file audio con voce cinese online (si sente su ogni dispositivo e anche condividendo la scheda in videochiamata);
    se non si carica, passa da solo alla voce del dispositivo. */
-let zhVoice=null,src="net";try{src=localStorage.getItem("hskk-audio-src")||"net"}catch(e){}
+let zhVoice=null,src="net";
 const player=new Audio();player.preload="auto";let queue=[],playId=0;
 function rankV(x){const n=(x.name||"").toLowerCase();let s=0;if(/natural|online|neural/.test(n))s+=50;if(/xiaoxiao|xiaoyi|yunxi|yunjian|xiaohan|xiaomo/.test(n))s+=40;if(/google/.test(n))s+=35;if(/tingting|ting-ting|lili|meijia|yu-shu|shanshan/.test(n))s+=25;if(/huihui|kangkang|yaoyao/.test(n))s-=20;if(/zh[-_]cn/i.test(x.lang))s+=10;return s}
 function zhList(){if(!("speechSynthesis" in window))return[];return speechSynthesis.getVoices().filter(x=>/^zh|cmn/i.test(x.lang)&&!/hk|yue|cantonese/i.test(x.lang+x.name)).sort((a,b)=>rankV(b)-rankV(a))}
@@ -247,22 +265,36 @@ function rateVal(){return parseFloat(document.getElementById("rate").value)}
 function stopAll(){playId++;queue=[];try{player.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
 function chunks(t){const parts=t.match(/[^。！？；，,!?;]+[。！？；，,!?;]*/g)||[t];const out=[];let cur="";
   parts.forEach(p=>{if((cur+p).length>150&&cur){out.push(cur);cur=p}else cur+=p});if(cur)out.push(cur);return out}
-function ttsUrl(t){return "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q="+encodeURIComponent(t)}
+const FONTI=[t=>"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q="+encodeURIComponent(t),
+             t=>"https://fanyi.baidu.com/gettts?lan=zh&spd=4&source=web&text="+encodeURIComponent(t),
+             t=>"https://dict.youdao.com/dictvoice?le=zh&audio="+encodeURIComponent(t)];
+player.setAttribute("referrerpolicy","no-referrer");player.style.display="none";document.body.appendChild(player);
+let fonte=0;
+function stato(ok){const c=document.getElementById("audioStat");if(!c)return;
+  c.textContent=ok?"🎧 Audio in pagina: si sente su Meet":"⚠️ Voce del computer: su Meet NON si sente";c.classList.toggle("warnc",!ok);if(!ok){const n=document.getElementById("noVoice");n.hidden=false;n.textContent="⚠️ Sta parlando la voce del computer, che su Meet non si sente. Nel menu Audio scegli la voce online e riprova (serve internet), oppure leggi tu la frase."}}
 function speakDev(t){
   if(!("speechSynthesis" in window)){document.getElementById("noVoice").hidden=false;return}
-  pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";if(zhVoice)u.voice=zhVoice;
+  stato(false);pickVoice();speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";if(zhVoice)u.voice=zhVoice;
   u.rate=rateVal();u.onerror=()=>{document.getElementById("noVoice").hidden=false};speechSynthesis.speak(u)}
-function playNext(id){if(id!==playId)return;const t=queue.shift();if(!t)return;
-  player.src=ttsUrl(t);player.playbackRate=rateVal();try{player.preservesPitch=true}catch(e){}
-  player.onended=()=>playNext(id);
-  player.onerror=()=>{if(id!==playId)return;const rest=[t].concat(queue).join("");stopAll();speakDev(rest)};
-  const p=player.play();if(p&&p.catch)p.catch(()=>{if(id!==playId)return;const rest=[t].concat(queue).join("");stopAll();speakDev(rest)})}
+function playNext(id,f){if(id!==playId)return;const t=queue.shift();if(!t)return;playChunk(id,t,f==null?fonte:f)}
+function playChunk(id,t,f){
+  let failed=false;
+  const fail=()=>{if(failed||id!==playId)return;failed=true;
+    if(f+1<FONTI.length){playChunk(id,t,f+1);return}          // prova l'altra voce online
+    const rest=[t].concat(queue).join("");stopAll();speakDev(rest)};  // ultima possibilità: voce del dispositivo
+  player.onended=()=>{fonte=f;stato(true);playNext(id,f)};
+  player.onerror=fail;
+  player.src=FONTI[f](t);player.playbackRate=rateVal();try{player.preservesPitch=true}catch(e){}
+  const p=player.play();if(p&&p.then)p.then(()=>stato(true)).catch(e=>{if(e&&e.name==="AbortError")return;fail()})}
 function speak(t){stopAll();document.getElementById("noVoice").hidden=true;
   if(src==="dev"){speakDev(t);return}
-  queue=chunks(t);playNext(playId)}
+  queue=chunks(t);playNext(playId,fonte)}
 const srcSel=document.getElementById("srcSel");srcSel.value=src;document.getElementById("voiceSel").hidden=src!=="dev";
-srcSel.onchange=()=>{src=srcSel.value;try{localStorage.setItem("hskk-audio-src",src)}catch(e){};document.getElementById("voiceSel").hidden=src!=="dev";stopAll()};
+srcSel.onchange=()=>{src=srcSel.value;stato(src!=="dev");document.getElementById("voiceSel").hidden=src!=="dev";stopAll()};
 document.getElementById("testBtn").onclick=()=>speak("你好！我们开始吧。");
+document.getElementById("testBtn2").onclick=()=>speak("你们好！你们听到了吗？");
+document.getElementById("copyBtn").onclick=()=>{const u=location.href;const b=document.getElementById("copyBtn");
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{b.textContent="✅ Link copiato: incollalo nella chat di Meet"}).catch(()=>{prompt("Copia questo link:",u)})};
 const rate=document.getElementById("rate");rate.oninput=()=>{document.getElementById("rateLbl").textContent=rate.value+"×";player.playbackRate=rateVal()};
 
 function buildList(el,data,part){
@@ -311,10 +343,16 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));
   document.querySelectorAll("[role=tabpanel]").forEach(s=>s.hidden=s.id!==b.dataset.tab);
   stopAll()});
-const gs=document.getElementById("grpSel");gs.value=String(grp);
-gs.onchange=()=>{grp=parseInt(gs.value);document.querySelectorAll(".who").forEach(fillWho);savePts()};
 const rb=document.getElementById("resetPts");rb.onclick=()=>{if(rb.dataset.arm!=="1"){rb.dataset.arm="1";rb.textContent="Sicura? Tocca ancora";setTimeout(()=>{rb.dataset.arm="";rb.textContent="Azzera i punti"},3000);return}
   pts={};rb.dataset.arm="";rb.textContent="Azzera i punti";document.querySelectorAll(".who").forEach(fillWho);savePts()};
 renderRes();
+
+/* Controllo all'apertura: verifica che le voci online rispondano */
+(function(){const line=document.getElementById("checkLine");if(!line)return;
+  const prova=(u)=>new Promise(r=>{const a=new Audio();a.setAttribute("referrerpolicy","no-referrer");let d=0;const f=x=>{if(!d){d=1;r(x)}};
+    a.oncanplaythrough=()=>f(true);a.onerror=()=>f(false);setTimeout(()=>f(false),7000);a.src=u;a.load()});
+  (async()=>{for(let i=0;i<FONTI.length;i++){if(await prova(FONTI[i]("你好"))){fonte=i;
+      line.innerHTML="✅ Audio pronto. Ora condividi la scheda con l'audio e premi 🔊 Prova audio.";return}}
+    line.innerHTML="⚠️ Le voci online non rispondono: controlla la connessione e ricarica la pagina."})()})();
 </script>
 </body></html>
