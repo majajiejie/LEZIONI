@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redazione del giornalino · Chinese Academy – Maja Jiejie</title>
+<style>
+:root{--blu:#6ec3f4;--blu-scuro:#2f5aa8;--bordeaux:#922b3e;--arancio:#fb7d24;--giallo:#f4f420;--crema:#fdf6ec;--verde:#25a35a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;background:var(--blu);color:#222;min-height:100vh;padding:20px 14px 40px}
+.cn{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:620px;margin:0 auto}
+header{text-align:center;margin-bottom:18px}
+.logo{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+h1{display:inline-block;background:var(--bordeaux);color:#fff;font-size:1.7rem;padding:8px 20px;margin:12px 0 6px;transform:rotate(-1deg)}
+.sub{display:block;color:var(--blu-scuro);background:var(--crema);font-weight:800;padding:6px 14px;margin:4px auto 0;max-width:420px;border-radius:6px}
+.box{background:#fff;border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+h2{font-size:1.2rem;color:var(--bordeaux);margin-bottom:10px}
+.big{background:var(--arancio);color:#fff;text-align:center}
+.big h2{color:#fff}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:1.15rem;border-radius:40px;padding:16px 20px;margin-top:12px;background:var(--verde);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.lock{margin-top:12px;font-size:.95rem;background:rgba(255,255,255,.2);border-radius:12px;padding:10px}
+ol,ul{padding-left:22px;line-height:1.7}
+li b{color:var(--bordeaux)}
+.cal{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cal div{flex:1;min-width:150px;background:var(--crema);border-radius:14px;padding:12px;text-align:center}
+.cal .n{font-size:1.6rem;font-weight:800;color:var(--arancio)}
+.rub{display:flex;flex-wrap:wrap;gap:8px}
+.rub span{background:var(--giallo);border-radius:20px;padding:7px 14px;font-weight:700;font-size:.95rem}
+.rub span.cerca{background:var(--crema);border:2px dashed var(--arancio)}
+.nota{font-size:.9rem;color:#555;margin-top:8px}
+footer{text-align:center;color:#fff;font-weight:700;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img class="logo" src="maja-jiejie.jpg" alt="Maja Jiejie">
+  <br><h1>📰 Redazione del giornalino</h1>
+  <span class="sub">Chinese Academy · <span class="cn">我们的报纸</span></span>
+</header>
+
+<div class="box big">
+  <h2>✍️ Hai finito il tuo articolo?</h2>
+  <p>Mandalo ad Annalaura con il pulsante qui sotto: si apre la chat WhatsApp con lei, allega il file e invia.</p>
+  <a class="btn" id="invia" target="_blank" rel="noopener">📤 Manda il tuo lavoro ad Annalaura</a>
+  <p class="lock">🔒 Il tuo lavoro arriva <b>solo ad Annalaura</b>: gli altri ragazzi non lo vedono.</p>
+</div>
+
+<div class="box">
+  <h2>📎 Cosa mandare</h2>
+  <ol>
+    <li>Il <b>testo</b> dell'articolo (file Word, Google Docs o PDF)</li>
+    <li>Le <b>immagini</b>: una foto o un disegno tuo</li>
+    <li>Nel messaggio scrivi il tuo <b>nome</b> e la tua <b>rubrica</b></li>
+  </ol>
+  <p class="nota">Ricorda: un titolo, 5–10 righe in italiano e almeno una parola o frase in cinese con il pinyin.</p>
+</div>
+
+<div class="box">
+  <h2>🗓️ Il calendario</h2>
+  <div class="cal">
+    <div><div class="n">1 → 20</div>Scrivi il tuo articolo</div>
+    <div><div class="n">20</div>Mandalo ad Annalaura</div>
+    <div><div class="n">🎉</div>Il giornalino esce online</div>
+  </div>
+  <p class="nota" style="text-align:center">Prima consegna: <b>20 dicembre</b> · primo numero a <b>gennaio 2027</b></p>
+</div>
+
+<div class="box">
+  <h2>📚 Le rubriche</h2>
+  <div class="rub">
+    <span>Storia della Cina</span><span>Medicina cinese</span><span>Origine dei caratteri</span><span>Web cinese</span><span>Cultura cinese</span><span class="cerca">Cucina cinese · cercasi!</span>
+  </div>
+</div>
+
+<footer>Maja Jiejie · <span class="cn">加油！</span></footer>
+</div>
+<script>
+const NUM="393780936336";
+const TESTO="Ciao Annalaura! Ecco il mio lavoro per il giornalino 📰\nNome: \nRubrica: ";
+document.getElementById("invia").href="https://wa.me/"+NUM+"?text="+encodeURIComponent(TESTO);
+</script>
+</body>
+</html>
