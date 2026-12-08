@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK 2 · Lezione 3 · Esercizi – Maja Jiejie</title>
+<style>
+:root{--blu:#6ec3f4;--bordeaux:#922b3e;--arancio:#fb7d24;--giallo:#f4f420;--blu-scuro:#2f5aa8;--marrone:#4a3517;--crema:#fdf6ec;--verde:#3fae5a;--rosso:#e04848}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;background:var(--blu);color:#222;min-height:100vh}
+.cn{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
+header{text-align:center;padding:26px 16px 14px}
+header .lez{color:#fff;font-size:1.6rem;font-weight:300;letter-spacing:1px}
+header h1{display:inline-block;background:var(--blu-scuro);color:#fff;font-size:2.8rem;padding:8px 26px;margin:8px 0;transform:rotate(-1deg)}
+header .it{display:block;color:var(--blu-scuro);background:var(--crema);font-weight:800;font-size:1.15rem;padding:6px 18px;margin:4px auto 0;max-width:460px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px 18px}
+nav button{border:none;border-radius:30px;padding:10px 16px;font-weight:700;font-size:.92rem;cursor:pointer;background:#fff;color:var(--bordeaux);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+nav button.on{background:var(--giallo);color:#222}
+.stars{position:fixed;top:12px;right:14px;background:var(--giallo);border-radius:30px;padding:6px 14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:5}
+section{display:none;max-width:900px;margin:0 auto 40px;padding:22px 18px 28px;border-radius:22px}
+section.on{display:block}
+#s1{background:var(--bordeaux)}#s2{background:var(--arancio)}#s3{background:var(--bordeaux)}#s4{background:var(--arancio)}#s5{background:var(--bordeaux)}#s6{background:var(--arancio)}
+h2{color:#fff;text-align:center;font-size:1.4rem;margin-bottom:4px}
+.istr{color:#fff;text-align:center;margin-bottom:18px;opacity:.95}
+.pill{background:var(--giallo);border-radius:18px;padding:14px 18px;font-size:1.15rem}
+.btn{border:none;border-radius:30px;padding:10px 20px;font-weight:700;cursor:pointer;background:var(--marrone);color:#fff;font-size:.95rem}
+.btn.light{background:#fff;color:var(--marrone)}
+.center{text-align:center}
+.fb{min-height:28px;text-align:center;color:#fff;font-weight:700;margin-top:12px;font-size:1.2rem}
+.fb .cn{font-size:1.6rem}
+/* memory */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{aspect-ratio:1.7;border-radius:14px;background:var(--blu);display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-weight:700;padding:6px;font-size:1.05rem;user-select:none;transition:transform .15s}
+.card .back{font-size:1.8rem;color:#fff}
+.card.open{background:#fff}
+.card.open.cnc{font-size:3rem}
+.card.done{background:var(--giallo);cursor:default}
+.card.wrong{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* quiz */
+.qbox{background:#fff;border-radius:20px;padding:22px;text-align:center}
+.qtype{font-size:.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--bordeaux);font-weight:800}
+.qmain{font-size:4.2rem;margin:10px 0 4px}
+.qmain.it{font-size:1.5rem;font-weight:800;color:var(--blu-scuro)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opt{border:3px solid transparent;border-radius:16px;background:var(--giallo);padding:12px;font-size:1.3rem;cursor:pointer;font-weight:600}
+.opt.cnc{font-size:2.6rem}
+.opt.ok{background:var(--verde);color:#fff}
+.opt.no{background:var(--rosso);color:#fff}
+.opt:disabled{cursor:default}
+.prog{color:#fff;text-align:center;margin-bottom:10px;font-weight:700}
+.audio{border:none;background:var(--blu);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.1rem;vertical-align:middle}
+/* fill */
+.tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:none;border-radius:20px;padding:7px 14px;font-weight:700;cursor:pointer;background:var(--marrone);color:#fff}
+.tabs button.on{background:var(--giallo);color:#222}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.chip{background:#fff;border-radius:22px;padding:10px 18px;font-size:1.9rem;cursor:pointer;border:3px solid transparent}
+.chip.sel{border-color:var(--giallo);background:var(--giallo)}
+.chip.used{opacity:.35;cursor:default}
+.frase{background:#fff;border-radius:14px;padding:14px 18px;margin-bottom:12px;font-size:1.85rem;line-height:2}
+.slot{display:inline-block;min-width:100px;border-bottom:3px dashed var(--bordeaux);text-align:center;cursor:pointer;padding:0 6px;margin:0 3px;font-weight:700;color:var(--blu-scuro)}
+.slot.ok{border-bottom:3px solid var(--verde);color:var(--verde)}
+.slot.no{border-bottom:3px solid var(--rosso);color:var(--rosso)}
+.pyl{display:block;font-size:1.05rem;color:var(--bordeaux);line-height:1.4;margin-left:1.6rem}
+.pyslot{font-weight:700;color:var(--blu-scuro)}
+.nopy .pyl{display:none}
+.trad{display:block;font-size:.95rem;color:#666;line-height:1.3;font-family:inherit}
+/* grammar */
+.gq{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.gq .s{font-size:1.85rem;line-height:1.6;margin-bottom:10px}
+.gq .o{display:flex;gap:8px;flex-wrap:wrap}
+.gq .o button{border:none;border-radius:22px;padding:10px 24px;font-size:1.8rem;cursor:pointer;background:var(--giallo)}
+.gq .o button.ok{background:var(--verde);color:#fff}
+.gq .o button.no{background:var(--rosso);color:#fff}
+.gq .exp{display:none;margin-top:10px;background:var(--crema);border-left:5px solid var(--arancio);padding:8px 12px;font-size:.95rem;border-radius:6px}
+.gq .exp.show{display:block}
+.regola{background:var(--giallo);border-radius:16px;padding:16px 18px;margin-bottom:16px;font-size:1.1rem;line-height:1.8}
+.regola .cn{font-size:1.35rem}
+.regola b.cn{font-size:1.45rem}
+/* order */
+.ordbox{background:#fff;border-radius:18px;padding:18px}
+.target{min-height:80px;border:3px dashed var(--arancio);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+.tok{background:var(--giallo);border-radius:14px;padding:10px 18px;font-size:2rem;cursor:pointer;user-select:none}
+.target .tok{background:var(--blu)}
+.ordhint{font-size:1.1rem;color:#555}
+.ordok{background:#e7f7ea}
+.gq .o button.sol{border:2px solid var(--bordeaux);border-radius:20px;padding:6px 14px;font-weight:700;cursor:pointer;background:var(--crema);color:var(--bordeaux);font-size:.9rem;font-family:"Montserrat","Segoe UI",sans-serif;margin-left:auto}
+.gq .o{align-items:center}
+.btn.sol2{background:var(--giallo);color:#222;font-size:1.05rem;padding:11px 22px}
+.solbox{margin-top:10px;background:var(--crema);border-radius:12px;padding:10px 14px;font-size:1.7rem;display:none}
+.solbox.show{display:block}
+.solbox small{display:block;font-size:.9rem;color:#666;font-family:"Montserrat","Segoe UI",sans-serif}
+.ob{display:inline-block;text-align:center;line-height:1.15}
+.ob .tp{display:block;font-size:.85rem;color:var(--bordeaux);font-family:"Montserrat","Segoe UI",sans-serif}
+.gq .o button.ok .tp,.gq .o button.no .tp{color:#fff}
+.tok .tp{display:block;font-size:.9rem;color:var(--bordeaux);text-align:center;font-family:"Montserrat","Segoe UI",sans-serif;line-height:1.2}
+.nopy .tp{display:none}
+.regola2{line-height:1.5}
+.caso{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(0,0,0,.2)}
+.caso:last-child{border-bottom:none}
+.caso .num{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bordeaux);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.caso small{color:#555;font-size:.9rem}
+footer{text-align:center;color:#fff;padding:10px 0 30px;font-weight:600;opacity:.9}
+</style>
+</head>
+<body>
+<div class="stars">⭐ <span id="stars">0</span></div>
+<header>
+  <div class="lez">HSK 2 3.0 · Lezione 3</div>
+  <h1 class="cn">我想去西安旅游</h1>
+  <span class="it">Voglio fare un viaggio a Xi'an</span>
+</header>
+<nav id="nav">
+  <button data-s="s1" class="on">🃏 Memory</button>
+  <button data-s="s2">⚡ Quiz dei caratteri</button>
+  <button data-s="s3">✍️ Completa i dialoghi</button>
+  <button data-s="s4">📐 Grammatica</button>
+  <button data-s="s5">🧩 Metti in ordine</button>
+</nav>
+
+<!-- 1 MEMORY -->
+<section id="s1" class="on">
+  <h2>Memory delle parole</h2>
+  <p class="istr">Gira due carte: trova la coppia <b>carattere ↔ significato</b>.</p>
+  <p class="center" style="margin-bottom:14px"><button class="btn sol2" onclick="solveMemory()">👀 Soluzione</button> <button class="btn light" onclick="initMemory()">🔄 Nuova partita</button></p>
+  <div class="grid" id="memGrid"></div>
+  <div class="fb" id="memFb"></div>
+</section>
+
+<!-- 2 QUIZ -->
+<section id="s2">
+  <h2>Quiz dei caratteri</h2>
+  <p class="istr">Significato, carattere e toni giusti: 12 domande. Premi 🔊 per ascoltare.</p>
+  <div class="prog" id="qProg"></div>
+  <div class="qbox" id="qBox"></div>
+  <div class="fb" id="qFb"></div>
+</section>
+
+<!-- 3 COMPLETA -->
+<section id="s3">
+  <h2>Completa le frasi dei dialoghi</h2>
+  <p class="istr">Tocca una parola, poi tocca lo spazio vuoto. Poi premi «Controlla».</p>
+  <div class="tabs" id="fillTabs"></div>
+  <div class="bank cn" id="fillBank"></div>
+  <p class="center" style="margin-bottom:14px"><button class="btn" onclick="checkFill()">✔ Controlla</button> <button class="btn sol2" onclick="solveFill()">👀 Soluzione</button> <button class="btn light" id="pyBtn" onclick="togglePy()">🔤 Nascondi pinyin</button></p>
+  <div id="fillList"></div>
+  <p class="center"><button class="btn" onclick="checkFill()">✔ Controlla</button> <button class="btn sol2" onclick="solveFill()">👀 Soluzione</button> <button class="btn light" onclick="renderFill()">🔄 Ricomincia</button></p>
+  <div class="fb" id="fillFb"></div>
+</section>
+
+<!-- 4 GRAMMATICA -->
+<section id="s4">
+  <h2>Le regole della lezione</h2>
+  <p class="istr">Complemento di risultato e verbi ripetuti: scegli la forma giusta.</p>
+  <div class="regola regola2">
+    <div class="caso"><span class="num">1</span><div><b>Verbo + 完 / 好 / 懂</b> = il risultato dell'azione<br><b class="cn">完</b> finire · <b class="cn">好</b> fatto bene, pronto · <b class="cn">懂</b> capire<br><span class="cn">我吃完饭了。</span> <small>Wǒ chīwán fàn le · Ho finito di mangiare.</small><br>Negativo: <b class="cn">没 + verbo + 完</b> (senza 了) · <span class="cn">我没做完。</span> <small>Non ho finito.</small></div></div>
+    <div class="caso"><span class="num">2</span><div><b>Verbo ripetuto</b> = fare un po', provare (tono rilassato)<br>A → <b class="cn">AA / A一A</b> · AB → <b class="cn">ABAB</b><br><span class="cn">看看 · 想一想 · 休息休息</span> <small>Wǒ xiǎng xiūxi xiūxi · Vorrei riposarmi un po'.</small></div></div>
+    <div class="caso"><span class="num">3</span><div><b>Azione già fatta (un po')</b><br>A → <b class="cn">A了A</b> · AB → <b class="cn">AB了一下</b><br><span class="cn">我看了看网上的介绍。</span> <small>Wǒ kànle kàn wǎngshang de jièshào · Ho dato un'occhiata alle info online.</small></div></div>
+  </div>
+  <p class="center" style="margin-bottom:14px"><button class="btn sol2" onclick="solveAllL()">👀 Soluzione</button> <button class="btn light" id="pyBtnL" onclick="togglePyS('s4','pyBtnL')">🔤 Nascondi pinyin</button></p>
+  <div id="lingList"></div>
+  <p class="center"><button class="btn sol2" onclick="solveAllL()">👀 Soluzione</button> <button class="btn light" onclick="renderLing()">🔄 Ricomincia</button></p>
+</section>
+
+<!-- 5 ORDINE -->
+<section id="s5">
+  <h2>Metti in ordine la frase</h2>
+  <p class="istr">Tocca i blocchi nell'ordine giusto. Tocca un blocco in alto per toglierlo.</p>
+  <div class="prog" id="oProg"></div>
+  <div class="ordbox">
+    <div class="ordhint" id="oHint"></div>
+    <div class="target cn" id="oTarget"></div>
+    <div class="pool cn" id="oPool"></div>
+    <p class="center" style="margin-top:14px"><button class="btn" onclick="checkOrder()">✔ Controlla</button> <button class="btn sol2" onclick="solveOrder()">👀 Soluzione</button> <button class="btn light" id="pyBtnO" onclick="togglePyS('s5','pyBtnO')">🔤 Nascondi pinyin</button> <button class="btn light" id="oNext" onclick="nextOrder()">Avanti ➜</button></p>
+  </div>
+  <div class="fb" id="oFb"></div>
+</section>
+
+<footer>Maja Jiejie · 加油！</footer>
+
+<script>
+/* ---------- DATI ---------- */
+const W=[["回来", "huí lái", "tornare (qui)"], ["这么", "zhè me", "così"], ["完", "wán", "finire"], ["一起", "yì qǐ", "insieme"], ["出去", "chū qù", "uscire"], ["洗", "xǐ", "lavare"], ["自己", "zì jǐ", "se stesso, da solo"], ["拿", "ná", "prendere (in mano)"], ["手", "shǒu", "mano"], ["为什么", "wèi shén me", "perché"], ["不错", "bú cuò", "non male, bello"], ["送", "sòng", "accompagnare, regalare"], ["回去", "huí qù", "tornare (là)"], ["每", "měi", "ogni"], ["累", "lèi", "stanco"], ["西安", "Xī'ān", "Xi'an"], ["下班", "xià bān", "finire di lavorare"], ["上班", "shàng bān", "andare al lavoro"], ["休息", "xiū xi", "riposare"], ["菜", "cài", "piatto, verdura"], ["时间", "shí jiān", "tempo"], ["想好", "xiǎng hǎo", "decidere"], ["再", "zài", "di nuovo, poi"], ["票", "piào", "biglietto"], ["医院", "yī yuàn", "ospedale"]];
+const py=w=>w[1].replace(/ /g,"");
+
+/* ---------- UTIL ---------- */
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let stars=0;const addStar=(n=1)=>{stars+=n;$("stars").textContent=stars};
+let zhVoice=null;
+function loadVoice(){const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
+if("speechSynthesis" in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function say(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";if(zhVoice)u.voice=zhVoice;u.rate=.8;speechSynthesis.speak(u)}
+const bravo=["太好了！","很好！","对了！","真棒！","不错！"];
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));$(b.dataset.s).classList.add("on");
+ window.scrollTo({top:$("nav").offsetTop-10,behavior:"smooth"})});
+
+/* ---------- 1 MEMORY ---------- */
+let memOpen=[],memLock=false,memPairs=0,memPick=[];
+function initMemory(){
+ const pick=shuffle(W).slice(0,8);memPick=pick;memPairs=0;memOpen=[];
+ const cards=shuffle(pick.flatMap((w,i)=>[{id:i,t:w[0],cn:1,w},{id:i,t:w[2],cn:0,w}]));
+ $("memGrid").innerHTML="";$("memFb").textContent="";
+ cards.forEach(c=>{const d=document.createElement("div");d.className="card";d.innerHTML='<span class="back">?</span>';
+  d.onclick=()=>{if(memLock||d.classList.contains("open")||d.classList.contains("done"))return;
+   d.classList.add("open");if(c.cn){d.classList.add("cnc","cn");say(c.t)}d.textContent=c.t;memOpen.push({d,c});
+   if(memOpen.length===2){const[a,b]=memOpen;
+    if(a.c.id===b.c.id){a.d.classList.add("done");b.d.classList.add("done");memOpen=[];memPairs++;addStar();
+     $("memFb").innerHTML=`<span class="cn">${a.c.w[0]}</span> ${a.c.w[1]} = ${a.c.w[2]} ✅`;
+     if(memPairs===8)$("memFb").innerHTML='<span class="cn">太棒了！</span> Tutte le coppie trovate! 🎉'}
+    else{memLock=true;a.d.classList.add("wrong");b.d.classList.add("wrong");
+     setTimeout(()=>{[a,b].forEach(x=>{x.d.className="card";x.d.innerHTML='<span class="back">?</span>'});memOpen=[];memLock=false},900)}}};
+  $("memGrid").appendChild(d)})}
+initMemory();
+function solveMemory(){
+ $("memGrid").querySelectorAll(".card").forEach(d=>{if(!d.classList.contains("done")){d.className="card";d.innerHTML='<span class="back">?</span>'}});memOpen=[];
+ $("memFb").innerHTML=memPick.map(w=>`<span class="cn">${w[0]}</span> ${py(w)} = ${w[2]}`).join("<br>")}
+
+/* ---------- 2 QUIZ ---------- */
+const tones={a:"āáǎà",e:"ēéěè",i:"īíǐì",o:"ōóǒò",u:"ūúǔù",ü:"ǖǘǚǜ"};
+function wrongTone(p){
+ const syl=p.split(" ");
+ for(let k=0;k<20;k++){
+  const s=[...syl];const i=Math.floor(Math.random()*s.length);let x=s[i],done=false;
+  for(const [b,t] of Object.entries(tones)){const idx=[...t].findIndex(c=>x.includes(c));
+   if(idx>=0){const n=shuffle([0,1,2,3].filter(z=>z!==idx))[0];x=x.replace(t[idx],t[n]);done=true;break}}
+  if(!done)continue;s[i]=x;const r=s.join("");if(r!==p.replace(/ /g,""))return r}
+ return null}
+let qList=[],qi=0,qScore=0;
+function initQuiz(){qList=shuffle(W).slice(0,12).map((w,i)=>({w,type:i%3}));qi=0;qScore=0;showQ()}
+function showQ(){
+ $("qFb").textContent="";
+ if(qi>=qList.length){$("qProg").textContent="";$("qBox").innerHTML=`<div class="qmain cn">加油！</div><p style="font-size:1.2rem">Hai fatto <b>${qScore}/${qList.length}</b></p><p style="margin-top:14px"><button class="btn" onclick="initQuiz()">🔄 Gioca ancora</button></p>`;return}
+ const {w,type}=qList[qi];$("qProg").textContent=`Domanda ${qi+1} / ${qList.length}`;
+ let label,main,opts,correct,cnOpts;
+ if(type===0){label="Che cosa significa?";main=`<div class="qmain cn">${w[0]} <button class="audio" onclick="say('${w[0]}')">🔊</button></div>`;
+  correct=w[2];opts=shuffle([w[2],...shuffle(W.filter(x=>x!==w)).slice(0,3).map(x=>x[2])]);cnOpts=false}
+ else if(type===1){label="Qual è il carattere?";main=`<div class="qmain it">${w[2]}</div>`;
+  correct=w[0];opts=shuffle([w[0],...shuffle(W.filter(x=>x!==w)).slice(0,3).map(x=>x[0])]);cnOpts=true}
+ else{label="Qual è il pinyin giusto?";main=`<div class="qmain cn">${w[0]}</div>`;correct=py(w);
+  const s=new Set([correct]);let g=0;while(s.size<4&&g<60){const r=wrongTone(w[1]);if(r)s.add(r);g++}
+  W.filter(x=>x!==w).forEach(x=>{if(s.size<4)s.add(py(x))});opts=shuffle([...s]);cnOpts=false}
+ $("qBox").innerHTML=`<div class="qtype">${label}</div>${main}<div class="opts">${opts.map(o=>`<button class="opt ${cnOpts?"cnc cn":""}">${o}</button>`).join("")}</div><p style="margin-top:16px"><button class="btn sol2" id="qSol">👀 Soluzione</button></p>`;
+ $("qSol").onclick=()=>{$("qSol").disabled=true;$("qBox").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===correct)x.classList.add("ok")});
+  $("qFb").innerHTML=`<span class="cn">${w[0]}</span> = ${py(w)} · ${w[2]}`;say(w[0]);setTimeout(()=>{qi++;showQ()},2600)};
+ $("qBox").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{$("qSol").disabled=true;
+  $("qBox").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===correct)x.classList.add("ok")});
+  if(b.textContent===correct){qScore++;addStar();$("qFb").innerHTML=`<span class="cn">${rnd(bravo)}</span>`}
+  else{b.classList.add("no");$("qFb").innerHTML=`<span class="cn">${w[0]}</span> = ${py(w)} · ${w[2]}`}
+  say(w[0]);setTimeout(()=>{qi++;showQ()},1600)})}
+initQuiz();
+
+/* ---------- 3 COMPLETA ---------- */
+const FILL={"Dialogo 1": [["今天", "回来", "这么晚啊！", "Oggi torni così tardi!"], ["你的中文", "这么", "好！", "Il tuo cinese è così buono!"], ["下班的时候没做", "完", "。", "Quando ho staccato non avevo finito."], ["你几点", "下班", "？", "A che ora finisci di lavorare?"], ["我已经做好", "菜", "了。", "Ho già preparato da mangiare."], ["周末我想在家", "休息", "。", "Nel fine settimana voglio riposarmi a casa."]], "Dialogo 2": [["我也很想", "一起", "出去玩。", "Anch'io ho tanta voglia di uscire a divertirmi insieme."], ["我们", "出去", "吃饭吧。", "Usciamo a mangiare!"], ["刘明想找", "时间", "去旅游。", "Liu Ming vuole trovare il tempo per fare un viaggio."], ["你", "想好", "去哪儿旅游了吗？", "Hai deciso dove andare in viaggio?"], ["我来买", "票", "。", "I biglietti li compro io."], ["我们明天", "再", "说吧。", "Ne riparliamo domani."]], "Dialogo 3": [["我去洗洗", "手", "。", "Vado a lavarmi le mani."], ["你", "自己", "穿鞋。", "Mettiti le scarpe da solo."], ["请帮我", "拿", "手机。", "Per favore, prendimi il telefono."], ["", "为什么", "想去西安？", "Perché vuoi andare a Xi'an?"], ["这个时候去西安很", "不错", "。", "Andare a Xi'an in questo periodo è proprio bello."], ["苹果我已经", "洗", "好了。", "Le mele le ho già lavate."]], "Dialogo 4": [["刘明开车", "送", "孩子去学校。", "Liu Ming accompagna in macchina il bambino a scuola."], ["", "医院", "来电话了。", "Ha telefonato l'ospedale."], ["医院让他", "回去", "上班。", "L'ospedale gli chiede di tornare al lavoro."], ["他这个月", "每", "天都很累。", "Questo mese lui è stanco ogni giorno."], ["我有点儿", "累", "，想休息一下。", "Sono un po' stanco, vorrei riposarmi un attimo."], ["他每天八点", "上班", "。", "Ogni giorno va al lavoro alle otto."]]};
+const FPY={"Dialogo 1": [["Jīntiān", "zhème wǎn a!"], ["Nǐ de Zhōngwén", "hǎo!"], ["Xiàbān de shíhou méi zuò", "."], ["Nǐ jǐ diǎn", "?"], ["Wǒ yǐjīng zuòhǎo", "le."], ["Zhōumò wǒ xiǎng zài jiā", "."]], "Dialogo 2": [["Wǒ yě hěn xiǎng", "chūqù wán."], ["Wǒmen", "chī fàn ba."], ["Liú Míng xiǎng zhǎo", "qù lǚyóu."], ["Nǐ", "qù nǎr lǚyóu le ma?"], ["Wǒ lái mǎi", "."], ["Wǒmen míngtiān", "shuō ba."]], "Dialogo 3": [["Wǒ qù xǐxi", "."], ["Nǐ", "chuān xié."], ["Qǐng bāng wǒ", "shǒujī."], ["", "xiǎng qù Xī'ān?"], ["Zhège shíhou qù Xī'ān hěn", "."], ["Píngguǒ wǒ yǐjīng", "hǎo le."]], "Dialogo 4": [["Liú Míng kāichē", "háizi qù xuéxiào."], ["", "lái diànhuà le."], ["Yīyuàn ràng tā", "shàngbān."], ["Tā zhège yuè", "tiān dōu hěn lèi."], ["Wǒ yǒudiǎnr", ", xiǎng xiūxi yíxià."], ["Tā měi tiān bā diǎn", "."]]};
+let fillPy=true;
+const wordPy=(w,first)=>{const x=W.find(v=>v[0]===w);let r=x?py(x):"";return first?r.charAt(0).toUpperCase()+r.slice(1):r};
+function pyLine(i){const [a,b]=FPY[fillKey][i];return `${a}${a?" ":""}<span class="pyslot" data-i="${i}">＿＿</span>${/^[.,?!]/.test(b)?"":" "}${b}`}
+function showPy(i){const el=$("fillList").querySelector(`.pyslot[data-i="${i}"]`);if(el)el.textContent=wordPy(FILL[fillKey][i][1],!FPY[fillKey][i][0])}
+function togglePy(){fillPy=!fillPy;$("fillList").classList.toggle("nopy",!fillPy);$("pyBtn").textContent=fillPy?"🔤 Nascondi pinyin":"🔤 Mostra pinyin"}
+let fillKey="Dialogo 1",fillSel=null,fillAns={};
+function renderTabs(){$("fillTabs").innerHTML=Object.keys(FILL).map(k=>`<button class="${k===fillKey?"on":""}" data-k="${k}">${k}</button>`).join("");
+ $("fillTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{fillKey=b.dataset.k;renderTabs();renderFill()})}
+function renderFill(){
+ fillSel=null;fillAns={};$("fillFb").textContent="";const L=FILL[fillKey];
+ $("fillBank").innerHTML=shuffle(L.map((x,i)=>({w:x[1],i}))).map(o=>`<span class="chip" data-w="${o.w}">${o.w}</span>`).join("");
+ $("fillList").innerHTML=L.map((x,i)=>`<div class="frase"><span class="pyl">${pyLine(i)}</span><span class="cn">${i+1}. ${x[0]}<span class="slot" data-i="${i}">&nbsp;</span>${x[2]}</span><span class="trad">${x[3]}</span></div>`).join("");
+ $("fillBank").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(c.classList.contains("used"))return;
+  $("fillBank").querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));c.classList.add("sel");fillSel=c;say(c.dataset.w)});
+ $("fillList").querySelectorAll(".slot").forEach(s=>s.onclick=()=>{const i=s.dataset.i;s.classList.remove("ok","no");
+  if(fillAns[i]){fillAns[i].chip.classList.remove("used");delete fillAns[i];s.innerHTML="&nbsp;"}
+  if(fillSel){fillAns[i]={w:fillSel.dataset.w,chip:fillSel};s.textContent=fillSel.dataset.w;fillSel.classList.remove("sel");fillSel.classList.add("used");fillSel=null}})}
+function checkFill(){const L=FILL[fillKey];let ok=0;
+ $("fillList").querySelectorAll(".slot").forEach(s=>{const i=s.dataset.i;s.classList.remove("ok","no");
+  if(!fillAns[i])return;if(fillAns[i].w===L[i][1]){s.classList.add("ok");ok++;showPy(i)}else s.classList.add("no")});
+ const full=ok===L.length;if(full)addStar(2);
+ $("fillFb").innerHTML=full?`<span class="cn">${rnd(bravo)}</span> ${ok}/${L.length} — perfetto! 🎉`:`${ok}/${L.length} giuste. Tocca le parole rosse per cambiarle.`}
+function solveFill(){const L=FILL[fillKey];
+ $("fillList").querySelectorAll(".slot").forEach(s=>{const i=s.dataset.i;s.classList.remove("no");
+  if(!(fillAns[i]&&fillAns[i].w===L[i][1])){s.textContent=L[i][1];s.classList.add("ok")}showPy(i)});
+ $("fillBank").querySelectorAll(".chip").forEach(c=>c.classList.add("used"));
+ $("fillFb").textContent="Ecco la soluzione: leggi le frasi ad alta voce! 📖"}
+renderTabs();renderFill();
+
+/* ---------- 4 GRAMMATICA ---------- */
+const LIT=["Ho finito di leggere questo libro, domani te lo restituisco.", "Hai capito quello che ha detto l'insegnante?", "La cena è pronta, vieni presto a mangiare!", "Quando ho staccato dal lavoro non l'avevo finito.", "Ho già deciso dove andare in viaggio.", "Sono un po' stanco, vorrei riposarmi un po'.", "Questo vestito è molto bello, posso provarlo?", "Pensaci un po': cosa c'è di bello da fare a Xi'an?", "Ieri ho dato un'occhiata su internet alla presentazione di Xi'an.", "Ieri si è riposato un po', ora non è più stanco.", "Vado a lavarmi un po' le mani."];
+const OPY={"完": "wán", "懂": "dǒng", "好": "hǎo", "完了": "wán le", "休息休息": "xiūxi xiūxi", "休休息息": "xiūxiūxīxī", "一试": "yi shì", "了试": "le shì", "一想": "yi xiǎng", "了想": "le xiǎng", "了": "le", "一": "yi", "了一下": "le yíxià", "了休息": "le xiūxi", "洗": "xi", "了洗": "le xi"};
+const cap=(t,first)=>first?t.charAt(0).toUpperCase()+t.slice(1):t;
+const pyTpl=(t,pre)=>`<span class="pyl">${t.replace("__",`<span class="pyslot" id="${pre}">＿＿</span>`)}</span>`;
+function fillPySlot(id,tpl,ans){const el=$(id);if(el)el.textContent=ans.map(w=>cap(OPY[w]||"",tpl.startsWith("__"))).join(" / ")}
+const optBtn=(o,i)=>`<button data-q="${i}" data-v="${o}"><span class="ob"><span class="tp">${OPY[o]||""}</span>${o}</span></button>`;
+function togglePyS(sec,btn){const on=$(sec).classList.toggle("nopy");$(btn).textContent=on?"🔤 Mostra pinyin":"🔤 Nascondi pinyin"}
+const LQ=[["这本书我看＿＿了，明天还给你。", ["完", "懂"], ["完"], "<b>Regola 1.</b> <b>完</b> = l'azione è finita: ho finito di leggerlo, quindi te lo restituisco."], ["老师说的话你听＿＿了吗？", ["完", "懂"], ["懂"], "<b>Regola 1.</b> <b>懂</b> = il risultato è capire: hai capito quello che ha detto l'insegnante?"], ["饭做＿＿了，快来吃吧！", ["好", "懂"], ["好"], "<b>Regola 1.</b> <b>好</b> = l'azione è fatta e la cosa è pronta: la cena è pronta."], ["下班的时候我没做＿＿。", ["完", "完了"], ["完"], "<b>Regola 1.</b> Al negativo: <b>没 + verbo + 完</b>, senza 了."], ["我已经想＿＿去哪儿旅游了。", ["好", "懂"], ["好"], "<b>Regola 1.</b> <b>想好</b> = aver deciso (ci ho pensato e la decisione è pronta)."], ["我有点儿累，想＿＿。", ["休息休息", "休休息息"], ["休息休息"], "<b>Regola 2.</b> Verbo di due sillabe AB → <b>ABAB</b>: 休息休息."], ["这件衣服很漂亮，我可以试＿＿吗？", ["一试", "了试"], ["一试"], "<b>Regola 2.</b> <b>A一A</b>: 试一试 = provare un po'. È un'azione da fare, quindi niente 了."], ["你想＿＿，西安有什么好玩儿的？", ["一想", "了想"], ["一想"], "<b>Regola 2.</b> <b>想一想</b> = pensaci un po' (azione da fare, tono rilassato)."], ["昨天我在网上看＿＿看西安的介绍。", ["了", "一"], ["了"], "<b>Regola 3.</b> Azione già fatta: <b>A了A</b> → 看了看 = ho dato un'occhiata."], ["他昨天休息＿＿，现在不累了。", ["了一下", "了休息"], ["了一下"], "<b>Regola 3.</b> Verbo di due sillabe, azione già fatta: <b>AB了一下</b> → 休息了一下."], ["我去洗＿＿手。", ["洗", "了洗"], ["洗"], "<b>Regola 2.</b> 洗洗手 = lavarsi un po' le mani: è un'azione che sto per fare, quindi niente 了."]];
+const LPY=["Zhè běn shū wǒ kàn __ le, míngtiān huán gěi nǐ.", "Lǎoshī shuō de huà nǐ tīng __ le ma?", "Fàn zuò __ le, kuài lái chī ba!", "Xiàbān de shíhou wǒ méi zuò __.", "Wǒ yǐjīng xiǎng __ qù nǎr lǚyóu le.", "Wǒ yǒudiǎnr lèi, xiǎng __.", "Zhè jiàn yīfu hěn piàoliang, wǒ kěyǐ shì __ ma?", "Nǐ xiǎng __, Xī'ān yǒu shénme hǎowánr de?", "Zuótiān wǒ zài wǎngshang kàn __ kàn Xī'ān de jièshào.", "Tā zuótiān xiūxi __, xiànzài bú lèi le.", "Wǒ qù xǐ __ shǒu."];
+function showL(i){const q=LQ[i],box=$("lingList").querySelector(`.o[data-i="${i}"]`);box.dataset.done=1;
+ box.querySelectorAll("button[data-q]").forEach(x=>{x.classList.remove("no");if(q[2].includes(x.dataset.v))x.classList.add("ok")});
+ $("lexp"+i).classList.add("show");fillPySlot("lpy"+i,/(^|\. )__/.test(LPY[i])?"__":LPY[i],q[2])}
+function renderLing(){
+ $("lingList").innerHTML=LQ.map((q,i)=>`<div class="gq">${pyTpl(LPY[i],"lpy"+i)}<div class="s cn">${i+1}. ${q[0]}</div><span class="trad" style="margin:-4px 0 10px">🇮🇹 ${LIT[i]}</span><div class="o cn" data-i="${i}">${q[1].map(o=>optBtn(o,i)).join("")}<button class="sol" data-l="${i}">👀 Soluzione</button></div><div class="exp" id="lexp${i}">${q[3]}</div></div>`).join("");
+ $("lingList").querySelectorAll(".sol").forEach(b=>b.onclick=()=>showL(+b.dataset.l));
+ $("lingList").querySelectorAll("button[data-q]").forEach(b=>b.onclick=()=>{const q=LQ[b.dataset.q],box=b.parentElement;
+  if(box.dataset.done)return;
+  if(q[2].includes(b.dataset.v)){addStar();showL(+b.dataset.q)}
+  else{b.classList.add("no");$("lexp"+b.dataset.q).classList.add("show")}})}
+function solveAllL(){LQ.forEach((_,i)=>showL(i))}
+renderLing();
+
+/* ---------- 5 ORDINE ---------- */
+const OQ=[{"p": ["wǒ", "chīwán", "fàn", "le"], "t": ["我", "吃完", "饭", "了"], "a": [[0, 1, 2, 3]], "it": "Ho finito di mangiare."}, {"p": ["wǒ", "hái méi", "zuòwán", "zuòyè"], "t": ["我", "还没", "做完", "作业"], "a": [[0, 1, 2, 3]], "it": "Non ho ancora finito i compiti."}, {"p": ["nǐ", "xiǎnghǎo", "qù nǎr", "le ma"], "t": ["你", "想好", "去哪儿", "了吗"], "a": [[0, 1, 2, 3]], "it": "Hai deciso dove andare?"}, {"p": ["wǒmen", "yìqǐ", "chūqù", "chī fàn ba"], "t": ["我们", "一起", "出去", "吃饭吧"], "a": [[0, 1, 2, 3]], "it": "Usciamo a mangiare insieme!"}, {"p": ["Liú Míng", "kāichē", "sòng háizi", "qù xuéxiào"], "t": ["刘明", "开车", "送孩子", "去学校"], "a": [[0, 1, 2, 3]], "it": "Liu Ming accompagna in macchina il bambino a scuola."}, {"p": ["wǒ", "yǒudiǎnr lèi,", "xiǎng", "xiūxi xiūxi"], "t": ["我", "有点儿累，", "想", "休息休息"], "a": [[0, 1, 2, 3]], "it": "Sono un po' stanco, vorrei riposarmi un po'."}, {"p": ["tā", "zhège yuè", "měi tiān", "dōu hěn lèi"], "t": ["他", "这个月", "每天", "都很累"], "a": [[0, 1, 2, 3], [1, 0, 2, 3]], "it": "Questo mese lui è stanco ogni giorno."}, {"p": ["nǐ", "wèi shénme", "xiǎng qù", "Xī'ān"], "t": ["你", "为什么", "想去", "西安"], "a": [[0, 1, 2, 3]], "it": "Perché vuoi andare a Xi'an?"}, {"p": ["wǒ", "kànle kàn", "wǎngshang de", "jièshào"], "t": ["我", "看了看", "网上的", "介绍"], "a": [[0, 1, 2, 3]], "it": "Ho dato un'occhiata alle informazioni online."}, {"p": ["qǐng", "bāng wǒ", "ná", "shǒujī"], "t": ["请", "帮我", "拿", "手机"], "a": [[0, 1, 2, 3]], "it": "Per favore, prendimi il telefono."}];
+let oi=0,oSeq=[],oDone=false;const oOrder=shuffle(OQ.map((_,i)=>i));
+function renderOrder(){const q=OQ[oOrder[oi]];oSeq=[];oDone=false;$("oFb").textContent="";
+ $("oProg").textContent=`Frase ${oi+1} / ${OQ.length}`;$("oHint").innerHTML="🇮🇹 "+q.it;$("oTarget").classList.remove("ordok");
+ let idx=shuffle(q.t.map((_,i)=>i));if(idx.every((v,i)=>v===i))idx=idx.reverse();
+ $("oPool").innerHTML=idx.map(i=>`<span class="tok" data-i="${i}"><span class="tp">${q.p[i]}</span>${q.t[i]}</span>`).join("");$("oTarget").innerHTML="";
+ $("oPool").querySelectorAll(".tok").forEach(t=>t.onclick=()=>moveTok(t))}
+function moveTok(t){if(oDone)return;
+ if(t.parentElement.id==="oPool"){$("oTarget").appendChild(t);oSeq.push(+t.dataset.i)}
+ else{$("oPool").appendChild(t);oSeq=oSeq.filter(x=>x!==+t.dataset.i)}}
+function checkOrder(){const q=OQ[oOrder[oi]];
+ if(oSeq.length<q.t.length){$("oFb").textContent="Usa tutti i blocchi!";return}
+ if(q.a.some(a=>a.join()===oSeq.join())){if(!oDone)addStar();oDone=true;$("oTarget").classList.add("ordok");
+  $("oFb").innerHTML=`<span class="cn">${rnd(bravo)}</span> ✅`;say(oSeq.map(i=>q.t[i]).join(""))}
+ else $("oFb").textContent="Non ancora… riprova! 💪"}
+function solveOrder(){const q=OQ[oOrder[oi]];oDone=true;
+ $("oPool").innerHTML="";$("oTarget").innerHTML=q.a[0].map(i=>`<span class="tok"><span class="tp">${q.p[i]}</span>${q.t[i]}</span>`).join("");$("oTarget").classList.add("ordok");
+ $("oFb").textContent=q.a.length>1?"Ecco la soluzione (si può dire anche in un altro ordine).":"Ecco la soluzione!";say(q.a[0].map(i=>q.t[i]).join(""))}
+function nextOrder(){oi=(oi+1)%OQ.length;renderOrder()}
+renderOrder();
+</script>
+<script src="../voce.js"></script>
+</body>
+</html>
