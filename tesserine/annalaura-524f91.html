@@ -8,12 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--rosso:#c8102e;--rosso-scuro:#8f0c21;--oro:#e8b04a;--crema:#fff8ec;--carta:#ffffff;--testo:#3a2a22;--tenue:#8a7466;--linea:#f0dfc6;--verde:#2f8f5b}
+:root{--rosso:#1d4f7a;--rosso-scuro:#123a5c;--oro:#e8b04a;--crema:#fff8ec;--carta:#ffffff;--testo:#3a2a22;--tenue:#8a7466;--linea:#f0dfc6;--verde:#2f8f5b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--crema);color:var(--testo);font-family:Nunito,system-ui,sans-serif;line-height:1.5}
 .wrap{max-width:520px;margin:0 auto;padding:24px 16px 48px}
-.card{background:var(--rosso);color:#fff;border-radius:22px;padding:26px 22px 22px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(143,12,33,.25)}
-.card:before{content:"学";position:absolute;right:-18px;top:-30px;font-size:170px;opacity:.09;font-weight:700}
+.card{background:linear-gradient(135deg,#123a5c,#1d6f8a);border:3px solid var(--oro);color:#fff;border-radius:22px;padding:26px 22px 22px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(18,58,92,.3)}
+.card:before{content:"团";position:absolute;right:-18px;top:-30px;font-size:170px;opacity:.09;font-weight:700}
 .scuola{font-family:Fredoka,sans-serif;font-size:15px;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
 .nome{font-family:Fredoka,sans-serif;font-size:36px;font-weight:700;margin:4px 0 18px}
 .cuore{background:#fff;color:var(--rosso);border-radius:18px;padding:18px;text-align:center}
@@ -66,7 +66,7 @@ a.mat:after{content:"→";color:var(--rosso)}
 .vuoto{color:var(--tenue)}
 [hidden]{display:none!important}
 .hero{display:block;width:100%;height:auto;border-radius:22px;margin-bottom:-36px;position:relative;z-index:0;box-shadow:0 10px 30px rgba(143,12,33,.25)}
-.card{z-index:1;background:#a92e2b}
+.card{z-index:1;background:linear-gradient(135deg,#123a5c,#1d6f8a)}
 .pin .hero{margin-bottom:-30px}
 .pin{max-width:360px;margin:12vh auto 0;padding:0 16px;text-align:center}
 .pin .card{text-align:left}
@@ -80,6 +80,10 @@ a.mat:after{content:"→";color:var(--rosso)}
 .consiglio b{font-family:Fredoka,sans-serif;font-size:17px;display:block}
 .consiglio .desc{color:var(--tenue);font-size:14px;margin-top:2px}
 .consiglio .liv{display:inline-block;background:#fff5f6;color:var(--rosso);font-weight:700;font-size:12px;border-radius:8px;padding:1px 8px;margin-top:4px}
+.team{background:#fff;border-radius:18px;padding:16px 18px;text-align:center;color:var(--rosso-scuro)}
+.team .badge{display:inline-block;background:var(--oro);color:#3a2a22;font-family:Fredoka,sans-serif;font-weight:700;font-size:18px;letter-spacing:.08em;text-transform:uppercase;border-radius:30px;padding:6px 18px}
+.team .ruolo{font-family:Fredoka,sans-serif;font-size:24px;font-weight:700;margin:10px 0 4px}
+.team p{margin:0;color:var(--tenue);font-weight:600}
 </style>
 </head>
 <body>
@@ -96,6 +100,7 @@ a.mat:after{content:"→";color:var(--rosso)}
   <div class="card">
     <div class="scuola">Chinese Academy · Maja Jiejie</div>
     <div class="nome" id="nome"></div>
+    <div class="team"><span class="badge">⭐ Team Maja Jiejie</span><div class="ruolo">Collaboratrice</div><p>Studia cinese con noi come parte del team: grazie per tutto il tuo lavoro! 💛</p></div>
     <div class="cuore" style="display:none">
       <div class="label">Lezioni rimanenti</div>
       <div class="num" id="num"></div>
