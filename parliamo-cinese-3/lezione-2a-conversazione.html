@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parliamo cinese 3 · Lezione 2A · Grammatica e conversazione – Maja Jiejie</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blu:#6ec3f4;--bordeaux:#922b3e;--arancio:#fb7d24;--giallo:#f4f420;--blu-scuro:#2f5aa8;--marrone:#4a3517;--crema:#fdf6ec;--verde:#3fae5a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;background:var(--blu);color:#222;min-height:100vh;display:flex;flex-direction:column}
+.cn{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
+header{text-align:center;padding:14px 12px 6px}
+header .lez{color:#fff;font-size:1.1rem;font-weight:300}
+header h1{display:inline-block;background:var(--blu-scuro);color:#fff;font-size:1.8rem;padding:4px 20px;margin:4px 0;transform:rotate(-1deg)}
+nav{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:6px 10px 10px}
+nav button{border:none;border-radius:30px;padding:8px 14px;font-weight:700;font-size:.88rem;cursor:pointer;background:#fff;color:var(--bordeaux);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+nav button.on{background:var(--giallo);color:#222}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 12px 16px}
+.card{width:100%;max-width:1200px;flex:1;min-height:60vh;background:var(--crema);border-radius:26px;padding:26px 34px;border:10px solid var(--bordeaux);display:flex;flex-direction:column;justify-content:center;overflow:auto}
+.etich{color:#fff;background:var(--bordeaux);align-self:flex-start;border-radius:20px;padding:5px 14px;font-weight:800;font-size:.95rem;margin-bottom:16px}
+.nota{color:var(--marrone);font-size:1.25rem;font-weight:600;margin-bottom:14px;line-height:1.4}
+.blk{margin:6px 0 10px}
+.zh{font-size:3.4rem;line-height:1.35;color:#222;font-weight:700}
+.py{font-size:1.8rem;color:var(--bordeaux);margin-top:4px;line-height:1.35}
+.it{font-size:1.6rem;color:var(--blu-scuro);font-weight:600;margin-top:4px;line-height:1.35}
+.ans{border-top:4px dashed var(--arancio);margin-top:18px;padding-top:14px}
+.ans .lab{color:var(--arancio);font-weight:800;font-size:1.1rem}
+.hide{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px}
+.btn{border:none;border-radius:30px;padding:12px 20px;font-weight:700;cursor:pointer;background:var(--marrone);color:#fff;font-size:1rem}
+.btn.on{background:var(--giallo);color:#222}
+.btn.nav{background:var(--bordeaux);font-size:1.3rem;padding:10px 24px}
+.cnt{color:#fff;font-weight:800;font-size:1.1rem;min-width:80px;text-align:center}
+.size{background:#fff;color:var(--marrone)}
+@media(max-width:700px){.zh{font-size:2.2rem}.py{font-size:1.3rem}.it{font-size:1.2rem}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="lez">Parliamo cinese 3 · Lezione 2A</div>
+<h1 class="cn">互相学习 共同进步</h1>
+</header>
+<nav id="nav"></nav>
+<main>
+<div class="card" id="card"></div>
+<div class="bar">
+<button class="btn nav" id="prev">◀</button>
+<span class="cnt" id="cnt"></span>
+<button class="btn nav" id="next">▶</button>
+<button class="btn" id="bpy">Pinyin</button>
+<button class="btn" id="bit">Traduzione</button>
+<button class="btn" id="bans">Risposta</button>
+<button class="btn size" id="smaller">A−</button>
+<button class="btn size" id="bigger">A+</button>
+</div>
+</main>
+<script>
+const S=[
+{sez:'Grammatica',items:[
+{nota:'不但 + A，而且 + (还 / 也) + B → "non solo A, ma anche B"',zh:'不但……而且……',py:'búdàn… érqiě…',it:'non solo… ma anche…'},
+{nota:'Stesso soggetto: 不但 va DOPO il soggetto',zh:'食堂不但有中餐，而且有西餐。',py:'Shítáng búdàn yǒu zhōngcān, érqiě yǒu xīcān.',it:'La mensa non ha solo cibo cinese, ma anche occidentale.'},
+{nota:'Stesso soggetto',zh:'他不但会说汉语，而且说得很好。',py:'Tā búdàn huì shuō Hànyǔ, érqiě shuō de hěn hǎo.',it:'Non solo parla cinese, ma lo parla anche bene.'},
+{nota:'Soggetti diversi: 不但 va PRIMA del soggetto',zh:'不但他去，而且我们也都去。',py:'Búdàn tā qù, érqiě wǒmen yě dōu qù.',it:'Non va solo lui, andiamo anche tutti noi.'},
+{nota:'Soggetti diversi',zh:'不但我喜欢，而且我妈妈也喜欢。',py:'Búdàn wǒ xǐhuan, érqiě wǒ māma yě xǐhuan.',it:'Non piace solo a me, piace anche a mia mamma.'},
+{nota:'Stesso soggetto · dopo 而且 spesso 还 / 也',zh:'我们不但要上课，而且还要参加活动。',py:'Wǒmen búdàn yào shàngkè, érqiě hái yào cānjiā huódòng.',it:'Non solo dobbiamo seguire le lezioni, ma dobbiamo anche partecipare alle attività.'},
+{nota:'Soggetti diversi',zh:'不但老师来了，而且同学们也来了。',py:'Búdàn lǎoshī lái le, érqiě tóngxuémen yě lái le.',it:'Non è venuto solo l\'insegnante, sono venuti anche i compagni.'},
+{nota:'Dalla lezione',zh:'食堂不但有中餐，而且有地道的西餐。',py:'Shítáng búdàn yǒu zhōngcān, érqiě yǒu dìdao de xīcān.',it:'La mensa non ha solo cibo cinese, ma anche autentico cibo occidentale.'},
+{nota:'Dalla lezione',zh:'新宿舍不但有空调，而且有Wifi。',py:'Xīn sùshè búdàn yǒu kōngtiáo, érqiě yǒu Wifi.',it:'Il nuovo dormitorio non ha solo l\'aria condizionata, ma anche il Wifi.'}
+]},
+{sez:'Note',items:[
+{nota:'……会 = "riunione, incontro"',zh:'研讨会 · 校会 · 班会',py:'yántǎohuì · xiàohuì · bānhuì',it:'convegno · assemblea della scuola · riunione di classe'},
+{nota:'……会',zh:'明天有一个留学推介会。',py:'Míngtiān yǒu yí ge liúxué tuījièhuì.',it:'Domani c\'è un incontro di presentazione sullo studio all\'estero.'},
+{nota:'我 = "nostro" nelle espressioni formali · 我国 = solo la Cina',zh:'我校 · 我市 · 我国',py:'wǒ xiào · wǒ shì · wǒ guó',it:'la nostra scuola · la nostra città · il nostro paese (la Cina)'},
+{nota:'于 = preposizione scritta (luogo, tempo, provenienza)',zh:'我校于1988年开始招生。',py:'Wǒ xiào yú yī jiǔ bā bā nián kāishǐ zhāoshēng.',it:'La nostra scuola ha iniziato ad ammettere studenti nel 1988.'},
+{nota:'于',zh:'我出生于1990年。',py:'Wǒ chūshēng yú yī jiǔ jiǔ líng nián.',it:'Sono nato nel 1990.'},
+{nota:'……来 = dal passato fino ad adesso',zh:'三十年来，他一直在这儿工作。',py:'Sānshí nián lái, tā yìzhí zài zhèr gōngzuò.',it:'Da trent\'anni lavora sempre qui.'},
+{nota:'……点 = luogo specifico',zh:'考点 · 约会点 · 报名点 · 地点',py:'kǎodiǎn · yuēhuìdiǎn · bàomíngdiǎn · dìdiǎn',it:'sede d\'esame · luogo d\'appuntamento · punto iscrizioni · luogo'},
+{nota:'……点',zh:'我校也是HSK的考点。',py:'Wǒ xiào yě shì HSK de kǎodiǎn.',it:'La nostra scuola è anche sede d\'esame HSK.'},
+{nota:'只是 = "solo che" (limita) · 但是 = "ma" (si oppone)',zh:'我报名了，只是不知道什么时候能录取。',py:'Wǒ bàomíng le, zhǐshì bù zhīdào shénme shíhou néng lùqǔ.',it:'Mi sono iscritto, solo che non so quando potrò essere ammesso.'}
+]},
+{sez:'Esercizi',items:[
+{nota:'Unisci con 不但……而且',zh:'这所大学专业多。<br>这所大学活动丰富。',py:'Zhè suǒ dàxué zhuānyè duō. Zhè suǒ dàxué huódòng fēngfù.',it:'Questa università ha tanti corsi di laurea. Ha tante attività.',a:{zh:'这所大学不但专业多，而且活动丰富。',py:'Zhè suǒ dàxué búdàn zhuānyè duō, érqiě huódòng fēngfù.',it:'Questa università non solo ha tanti corsi di laurea, ma anche tante attività.'}},
+{nota:'Unisci con 不但……而且',zh:'保罗报名了。<br>他的朋友也报名了。',py:'Bǎoluó bàomíng le. Tā de péngyou yě bàomíng le.',it:'Paolo si è iscritto. Anche il suo amico si è iscritto.',a:{zh:'不但保罗报名了，而且他的朋友也报名了。',py:'Búdàn Bǎoluó bàomíng le, érqiě tā de péngyou yě bàomíng le.',it:'Non si è iscritto solo Paolo, si è iscritto anche il suo amico.'}},
+{nota:'Unisci con 不但……而且',zh:'可以刷卡。<br>可以付现金。',py:'Kěyǐ shuākǎ. Kěyǐ fù xiànjīn.',it:'Si può pagare con la carta. Si può pagare in contanti.',a:{zh:'不但可以刷卡，而且可以付现金。',py:'Búdàn kěyǐ shuākǎ, érqiě kěyǐ fù xiànjīn.',it:'Non solo si può pagare con la carta, ma anche in contanti.'}},
+{nota:'Completa la frase',zh:'新宿舍不但很大，而且______。',py:'Xīn sùshè búdàn hěn dà, érqiě ______.',it:'Il nuovo dormitorio non solo è grande, ma anche ______.',a:{zh:'而且很便宜。',py:'érqiě hěn piányi.',it:'ma è anche economico. (esempio)'}},
+{nota:'Completa la frase',zh:'这门课程不但有意思，而且______。',py:'Zhè mén kèchéng búdàn yǒu yìsi, érqiě ______.',it:'Questo corso non solo è interessante, ma anche ______.',a:{zh:'而且很有用。',py:'érqiě hěn yǒuyòng.',it:'ma è anche molto utile. (esempio)'}},
+{nota:'Traduci in cinese',zh:'',py:'',it:'Non solo studio il cinese, ma studio anche la cultura cinese.',sempreIt:true,a:{zh:'我不但学习汉语，而且还学习中国文化。',py:'Wǒ búdàn xuéxí Hànyǔ, érqiě hái xuéxí Zhōngguó wénhuà.',it:''}},
+{nota:'Traduci in cinese',zh:'',py:'',it:'Non è stato ammesso solo lui, sono stata ammessa anch\'io.',sempreIt:true,a:{zh:'不但他被录取了，而且我也被录取了。',py:'Búdàn tā bèi lùqǔ le, érqiě wǒ yě bèi lùqǔ le.',it:''}},
+{nota:'Traduci in cinese con 只是',zh:'',py:'',it:'Mi piacerebbe tanto andarci, solo che non ho tempo.',sempreIt:true,a:{zh:'我很想去，只是没有时间。',py:'Wǒ hěn xiǎng qù, zhǐshì méiyǒu shíjiān.',it:''}}
+]},
+{sez:'Dialogo',items:[
+{zh:'保罗打算去北京做什么？',py:'Bǎoluó dǎsuàn qù Běijīng zuò shénme?',it:'Cosa ha intenzione di fare Paolo a Pechino?',a:{zh:'他打算去北京的大学进修六个星期汉语。',py:'Tā dǎsuàn qù Běijīng de dàxué jìnxiū liù ge xīngqī Hànyǔ.',it:'Vuole andare in un\'università di Pechino a perfezionare il cinese per sei settimane.'}},
+{zh:'保罗给谁打电话？<br>他是什么时候报的名？',py:'Bǎoluó gěi shéi dǎ diànhuà? Tā shì shénme shíhou bào de míng?',it:'A chi telefona Paolo? Quando si è iscritto?',a:{zh:'他给大学留学生办公室打电话。<br>他四月三号在网上报的名。',py:'Tā gěi dàxué liúxuéshēng bàngōngshì dǎ diànhuà. Tā sì yuè sān hào zài wǎngshang bào de míng.',it:'Telefona all\'ufficio studenti stranieri dell\'università. Si è iscritto online il 3 aprile.'}},
+{zh:'保罗不知道什么？',py:'Bǎoluó bù zhīdào shénme?',it:'Che cosa non sa Paolo?',a:{zh:'他不知道什么时候能得到录取通知。',py:'Tā bù zhīdào shénme shíhou néng dédào lùqǔ tōngzhī.',it:'Non sa quando riceverà la comunicazione di ammissione.'}},
+{zh:'如果填的表有问题，<br>保罗什么时候会收到通知？',py:'Rúguǒ tián de biǎo yǒu wèntí, Bǎoluó shénme shíhou huì shōudào tōngzhī?',it:'Se il modulo compilato ha dei problemi, quando riceverà una comunicazione?',a:{zh:'四月二十号左右会收到通知。',py:'Sì yuè èrshí hào zuǒyòu huì shōudào tōngzhī.',it:'La riceverà verso il 20 aprile.'}},
+{zh:'学费应该什么时候付？<br>可以刷卡吗？',py:'Xuéfèi yīnggāi shénme shíhou fù? Kěyǐ shuākǎ ma?',it:'Quando si pagano le tasse universitarie? Si può pagare con la carta?',a:{zh:'不用提前付，到大学注册的时候付。<br>可以刷卡。',py:'Búyòng tíqián fù, dào dàxué zhùcè de shíhou fù. Kěyǐ shuākǎ.',it:'Non si pagano in anticipo, ma quando ci si iscrive all\'università. Si può pagare con la carta.'}},
+{zh:'这所大学有什么<br>吸引留学生的条件？',py:'Zhè suǒ dàxué yǒu shénme xīyǐn liúxuéshēng de tiáojiàn?',it:'Cosa offre questa università per attirare gli studenti stranieri?',a:{zh:'专业多，文化活动丰富，<br>宿舍条件好，食堂有中餐和西餐。',py:'Zhuānyè duō, wénhuà huódòng fēngfù, sùshè tiáojiàn hǎo, shítáng yǒu zhōngcān hé xīcān.',it:'Tanti corsi di laurea, tante attività culturali, dormitori in buone condizioni e una mensa con cibo cinese e occidentale.'}}
+]},
+{sez:'你的经历',items:[
+{zh:'你想去哪儿留学？为什么？',py:'Nǐ xiǎng qù nǎr liúxué? Wèi shénme?',it:'Dove vorresti andare a studiare all\'estero? Perché?',a:{zh:'我想去北京留学，因为北京不但有很多好大学，而且文化活动很丰富。',py:'Wǒ xiǎng qù Běijīng liúxué, yīnwèi Běijīng búdàn yǒu hěn duō hǎo dàxué, érqiě wénhuà huódòng hěn fēngfù.',it:'Vorrei andare a Pechino, perché non solo ha tante buone università, ma ha anche tante attività culturali.'}},
+{zh:'如果去中国留学，<br>你想选择什么课程？',py:'Rúguǒ qù Zhōngguó liúxué, nǐ xiǎng xuǎnzé shénme kèchéng?',it:'Se andassi a studiare in Cina, che corsi sceglieresti?',a:{zh:'我想选择汉语课和中国文化课。',py:'Wǒ xiǎng xuǎnzé Hànyǔ kè hé Zhōngguó wénhuà kè.',it:'Sceglierei il corso di cinese e quello di cultura cinese.'}},
+{zh:'你想住什么样的宿舍？<br>双人间还是单人间？',py:'Nǐ xiǎng zhù shénmeyàng de sùshè? Shuāngrénjiān háishi dānrénjiān?',it:'In che tipo di dormitorio vorresti stare? Camera doppia o singola?',a:{zh:'我想住单人间，因为比较安静。',py:'Wǒ xiǎng zhù dānrénjiān, yīnwèi bǐjiào ānjìng.',it:'In una singola, perché è più tranquilla.'}},
+{zh:'你在网上报过名吗？<br>是报名参加什么？',py:'Nǐ zài wǎngshang bàoguo míng ma? Shì bàomíng cānjiā shénme?',it:'Ti sei mai iscritto a qualcosa online? A cosa?',a:{zh:'报过，我在网上报名参加了HSK考试。',py:'Bàoguo, wǒ zài wǎngshang bàomíng cānjiāle HSK kǎoshì.',it:'Sì, mi sono iscritto online all\'esame HSK.'}},
+{zh:'买东西的时候，<br>你喜欢刷卡还是付现金？',py:'Mǎi dōngxi de shíhou, nǐ xǐhuan shuākǎ háishi fù xiànjīn?',it:'Quando fai acquisti, preferisci pagare con la carta o in contanti?',a:{zh:'我喜欢刷卡，因为很方便。',py:'Wǒ xǐhuan shuākǎ, yīnwèi hěn fāngbiàn.',it:'Preferisco la carta, perché è comoda.'}}
+]},
+{sez:'Comprensione',items:[
+{zh:'这所大学从哪一年开始<br>招收外国留学生？',py:'Zhè suǒ dàxué cóng nǎ yì nián kāishǐ zhāoshōu wàiguó liúxuéshēng?',it:'Da che anno questa università ammette studenti stranieri?',a:{zh:'从1988年开始。',py:'Cóng yī jiǔ bā bā nián kāishǐ.',it:'Dal 1988.'}},
+{zh:'三十多年来，有多少名留学生<br>在这里学习？',py:'Sānshí duō nián lái, yǒu duōshao míng liúxuéshēng zài zhèlǐ xuéxí?',it:'In più di trent\'anni, quanti studenti stranieri hanno studiato qui?',a:{zh:'三十多年来，有___多名留学生在这里学习。',py:'Sānshí duō nián lái, yǒu ___ duō míng liúxuéshēng zài zhèlǐ xuéxí.',it:'In più di trent\'anni, più di ___ studenti stranieri hanno studiato qui.'}},
+{zh:'这所大学一共有几个专业？<br>去年开了哪两门新课程？',py:'Zhè suǒ dàxué yígòng yǒu jǐ ge zhuānyè? Qùnián kāile nǎ liǎng mén xīn kèchéng?',it:'Quanti corsi di laurea ha in tutto? Quali due nuovi corsi ha aperto l\'anno scorso?',a:{zh:'一共有___个专业。<br>去年开了___和___两门新课程。',py:'Yígòng yǒu ___ ge zhuānyè. Qùnián kāile ___ hé ___ liǎng mén xīn kèchéng.',it:'Ha ___ corsi di laurea. L\'anno scorso ha aperto due nuovi corsi: ___ e ___.'}},
+{zh:'除了学习语言以外，<br>学生还可以做什么？',py:'Chúle xuéxí yǔyán yǐwài, xuéshēng hái kěyǐ zuò shénme?',it:'Oltre a studiare la lingua, cosa possono fare gli studenti?',a:{zh:'还可以参加丰富的文化活动。',py:'Hái kěyǐ cānjiā fēngfù de wénhuà huódòng.',it:'Possono anche partecipare a tante attività culturali.'}},
+{zh:'新宿舍楼的条件怎么样？',py:'Xīn sùshèlóu de tiáojiàn zěnmeyàng?',it:'Com\'è il nuovo dormitorio?',a:{zh:'条件非常好，不但有空调，而且有Wifi。',py:'Tiáojiàn fēicháng hǎo, búdàn yǒu kōngtiáo, érqiě yǒu Wifi.',it:'È in ottime condizioni: non ha solo l\'aria condizionata, ma anche il Wifi.'}},
+{zh:'食堂有什么？',py:'Shítáng yǒu shénme?',it:'Cosa c\'è in mensa?',a:{zh:'食堂不但有中餐，而且有地道的西餐。',py:'Shítáng búdàn yǒu zhōngcān, érqiě yǒu dìdao de xīcān.',it:'Non c\'è solo cibo cinese, ma anche autentico cibo occidentale.'}}
+]},
+{sez:'Parliamo!',items:[
+{nota:'Riscaldamento',zh:'你学汉语学了多长时间了？',py:'Nǐ xué Hànyǔ xuéle duō cháng shíjiān le?',it:'Da quanto tempo studi cinese?'},
+{nota:'Riscaldamento',zh:'你为什么学汉语？',py:'Nǐ wèi shénme xué Hànyǔ?',it:'Perché studi cinese?'},
+{nota:'Riscaldamento',zh:'你去过中国吗？去了哪儿？',py:'Nǐ qùguo Zhōngguó ma? Qùle nǎr?',it:'Sei stato in Cina? Dove?'},
+{nota:'Riscaldamento',zh:'你上大学的时候学了什么专业？',py:'Nǐ shàng dàxué de shíhou xuéle shénme zhuānyè?',it:'All\'università cosa hai studiato?'},
+{nota:'Riscaldamento',zh:'你的大学有食堂吗？怎么样？',py:'Nǐ de dàxué yǒu shítáng ma? Zěnmeyàng?',it:'La tua università aveva una mensa? Com\'era?'},
+{nota:'Riscaldamento',zh:'你住过宿舍吗？',py:'Nǐ zhùguo sùshè ma?',it:'Hai mai vissuto in un dormitorio?'},
+{nota:'不但……而且: due cose belle su di te',zh:'我的城市不但很漂亮，而且东西很好吃。',py:'Wǒ de chéngshì búdàn hěn piàoliang, érqiě dōngxi hěn hǎochī.',it:'La mia città non solo è bella, ma si mangia anche bene.'},
+{nota:'不但……而且: due cose belle su di te',zh:'我的工作不但有意思，而且同事都很好。',py:'Wǒ de gōngzuò búdàn yǒu yìsi, érqiě tóngshì dōu hěn hǎo.',it:'Il mio lavoro non solo è interessante, ma ho anche colleghi simpatici.'},
+{nota:'Catena: completa e aggiungi un\'altra cosa con 也',zh:'意大利不但……，而且……',py:'Yìdàlì búdàn…, érqiě…',it:'L\'Italia non solo…, ma anche…'},
+{nota:'Gioco di ruolo · la telefonata: studente ↔ 留学生办公室 (liúxuéshēng bàngōngshì)',zh:'我想报名参加短期班。',py:'Wǒ xiǎng bàomíng cānjiā duǎnqībān.',it:'Vorrei iscrivermi a un corso breve.'},
+{nota:'Gioco di ruolo · la telefonata',zh:'什么时候能收到录取通知？',py:'Shénme shíhou néng shōudào lùqǔ tōngzhī?',it:'Quando riceverò la comunicazione di ammissione?'},
+{nota:'Gioco di ruolo · la telefonata',zh:'学费多少钱？什么时候付？',py:'Xuéfèi duōshao qián? Shénme shíhou fù?',it:'Quanto costano le tasse? Quando si pagano?'},
+{nota:'Gioco di ruolo · la telefonata',zh:'可以刷卡吗？',py:'Kěyǐ shuākǎ ma?',it:'Si può pagare con la carta?'},
+{nota:'Gioco di ruolo · la telefonata',zh:'宿舍条件怎么样？有单人间吗？',py:'Sùshè tiáojiàn zěnmeyàng? Yǒu dānrénjiān ma?',it:'Come sono i dormitori? Ci sono camere singole?'},
+{nota:'Gioco di ruolo · la telefonata',zh:'食堂有西餐吗？',py:'Shítáng yǒu xīcān ma?',it:'In mensa c\'è cibo occidentale?'},
+{nota:'Il nostro 推介会: presenta una scuola o università',zh:'我校于……年开始招生。',py:'Wǒ xiào yú … nián kāishǐ zhāoshēng.',it:'La nostra scuola ammette studenti dal…'},
+{nota:'Il nostro 推介会',zh:'……年来，有……名学生在这里学习。',py:'… nián lái, yǒu … míng xuésheng zài zhèlǐ xuéxí.',it:'In … anni, … studenti hanno studiato qui.'},
+{nota:'Il nostro 推介会',zh:'我们有……个专业，其中……',py:'Wǒmen yǒu … ge zhuānyè, qízhōng …',it:'Abbiamo … corsi di laurea, tra cui…'},
+{nota:'Il nostro 推介会',zh:'我们的课程很丰富，另外还有……',py:'Wǒmen de kèchéng hěn fēngfù, lìngwài hái yǒu …',it:'I nostri corsi sono tanti, e in più c\'è…'},
+{nota:'Che ne pensi?',zh:'长期班好还是短期班好？为什么？',py:'Chángqībān hǎo háishi duǎnqībān hǎo? Wèi shénme?',it:'Meglio un corso lungo o breve? Perché?'},
+{nota:'Che ne pensi?',zh:'住宿舍好还是住在中国人家里好？',py:'Zhù sùshè hǎo háishi zhù zài Zhōngguórén jiā li hǎo?',it:'Meglio il dormitorio o stare in una famiglia cinese?'},
+{nota:'Che ne pensi?',zh:'刷卡还是付现金？在中国呢？',py:'Shuākǎ háishi fù xiànjīn? Zài Zhōngguó ne?',it:'Carta o contanti? E in Cina? (微信 Wēixìn, 支付宝 Zhīfùbǎo)'},
+{nota:'Che ne pensi?',zh:'学历重要吗？',py:'Xuélì zhòngyào ma?',it:'Il titolo di studio è importante?'},
+{nota:'Che ne pensi?',zh:'中国人非常重视孩子的教育，<br>意大利人呢？',py:'Zhōngguórén fēicháng zhòngshì háizi de jiàoyù, Yìdàlìrén ne?',it:'I cinesi danno grande importanza all\'istruzione dei figli. E gli italiani?'},
+{nota:'Rifiuta gentilmente con 只是',zh:'周末我们去吃中国菜吧！',py:'Zhōumò wǒmen qù chī Zhōngguó cài ba!',it:'Questo weekend andiamo a mangiare cinese!',a:{zh:'我很想去，只是周末我要工作。',py:'Wǒ hěn xiǎng qù, zhǐshì zhōumò wǒ yào gōngzuò.',it:'Mi piacerebbe tanto, solo che nel weekend lavoro.'}},
+{nota:'Rifiuta gentilmente con 只是',zh:'明年我们一起去北京进修汉语吧！',py:'Míngnián wǒmen yìqǐ qù Běijīng jìnxiū Hànyǔ ba!',it:'L\'anno prossimo andiamo insieme a Pechino a perfezionare il cinese!'},
+{nota:'……来 e 于',zh:'这几年来，你的生活有什么变化？',py:'Zhè jǐ nián lái, nǐ de shēnghuó yǒu shénme biànhuà?',it:'In questi anni com\'è cambiata la tua vita?'},
+{nota:'……来 e 于',zh:'你出生于哪个城市？',py:'Nǐ chūshēng yú nǎ ge chéngshì?',it:'In che città sei nato?'},
+{nota:'……来 e 于',zh:'你在现在的公司工作几年了？',py:'Nǐ zài xiànzài de gōngsī gōngzuò jǐ nián le?',it:'Da quanti anni lavori nell\'azienda di adesso?'},
+{nota:'Per chiudere · usa 不但……而且 e 另外',zh:'如果你有一年的时间，<br>你想去中国做什么？',py:'Rúguǒ nǐ yǒu yì nián de shíjiān, nǐ xiǎng qù Zhōngguó zuò shénme?',it:'Se avessi un anno libero, cosa andresti a fare in Cina?'}
+]}
+];
+let sez=0,i=0,showPy=false,showIt=false,showA=false,scale=1;
+const $=id=>document.getElementById(id);
+const nav=$('nav');
+S.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s.sez;b.className='cn';b.onclick=()=>{sez=k;i=0;resetA();draw()};nav.appendChild(b)});
+function resetA(){showA=false}
+function blk(o,cls){return `<div class="blk ${cls||''}">${o.zh?`<div class="zh cn">${o.zh}</div>`:''}${o.py?`<div class="py ${showPy?'':'hide'}">${o.py}</div>`:''}${o.it?`<div class="it ${(showIt||o.sempreIt)?'':'hide'}">${o.it}</div>`:''}</div>`}
+function draw(){
+  const it=S[sez].items[i];
+  [...nav.children].forEach((b,k)=>b.classList.toggle('on',k===sez));
+  let h=`<div class="etich cn">${S[sez].sez}</div>`;
+  if(it.nota)h+=`<div class="nota cn">${it.nota}</div>`;
+  h+=blk(it);
+  if(it.a&&showA){h+=`<div class="ans"><div class="lab">Risposta</div>${blk(it.a)}</div>`}
+  $('card').innerHTML=h;
+  $('card').style.fontSize=scale+'rem';
+  document.querySelectorAll('.zh,.py,.it').forEach(e=>{e.style.fontSize='';const cs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(cs*scale)+'px'});
+  $('cnt').textContent=(i+1)+' / '+S[sez].items.length;
+  $('bpy').classList.toggle('on',showPy);$('bit').classList.toggle('on',showIt);
+  $('bans').style.display=it.a?'':'none';$('bans').classList.toggle('on',showA);
+}
+function go(d){i+=d;if(i<0){if(sez>0){sez--;i=S[sez].items.length-1}else i=0}else if(i>=S[sez].items.length){if(sez<S.length-1){sez++;i=0}else i=S[sez].items.length-1}resetA();draw()}
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+$('bpy').onclick=()=>{showPy=!showPy;draw()};
+$('bit').onclick=()=>{showIt=!showIt;draw()};
+$('bans').onclick=()=>{showA=!showA;draw()};
+$('bigger').onclick=()=>{scale=Math.min(1.6,scale+0.1);draw()};
+$('smaller').onclick=()=>{scale=Math.max(0.6,scale-0.1);draw()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);else if(e.key==='ArrowLeft')go(-1);else if(e.key==='p')$('bpy').click();else if(e.key==='t')$('bit').click();else if(e.key==='r')$('bans').click()});
+draw();
+</script>
+</body>
+</html>
