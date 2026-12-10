@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HSK1 3.0 · Lezione 9 · Compiti – Maja Jiejie</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blu:#6ec3f4;--bordeaux:#922b3e;--arancio:#fb7d24;--giallo:#f4f420;--blu-scuro:#2f5aa8;--marrone:#4a3517;--crema:#fdf6ec;--verde:#3fae5a;--rosso:#e04848}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;background:var(--blu);color:#222;min-height:100vh}
+.cn{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
+header{text-align:center;padding:26px 16px 14px}
+header .lez{color:#fff;font-size:1.4rem;font-weight:300;letter-spacing:1px}
+header h1{display:inline-block;background:var(--blu-scuro);color:#fff;font-size:2.3rem;padding:8px 26px;margin:8px 0;transform:rotate(-1deg)}
+header .it{display:block;color:var(--blu-scuro);background:var(--crema);font-weight:800;font-size:1.05rem;padding:6px 18px;margin:4px auto 0;max-width:560px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px 18px}
+nav button{border:none;border-radius:30px;padding:10px 18px;font-weight:700;font-size:.95rem;cursor:pointer;background:#fff;color:var(--bordeaux);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+nav button.on{background:var(--giallo);color:#222}
+.score{position:fixed;top:12px;right:14px;background:var(--giallo);border-radius:30px;padding:6px 14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:5}
+section{display:none;max-width:880px;margin:0 auto 40px;padding:22px 18px 28px;border-radius:22px}
+section.on{display:block}
+#s1{background:var(--blu-scuro)}#s2{background:var(--bordeaux)}#s3{background:var(--verde)}#s4{background:var(--arancio)}
+h2{color:#fff;text-align:center;font-size:1.4rem;margin-bottom:4px}
+.istr{color:#fff;text-align:center;margin-bottom:16px;opacity:.95;line-height:1.5}
+.btn{border:none;border-radius:30px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--marrone);color:#fff;font-size:.92rem;margin:3px}
+.btn.light{background:#fff;color:var(--marrone)}
+.btn.on{background:var(--giallo);color:#222}
+.center{text-align:center}
+.prog{color:#fff;text-align:center;margin-bottom:10px;font-weight:700}
+.box{background:#fff;border-radius:20px;padding:20px;text-align:center}
+.frase{font-size:1.7rem;line-height:1.8;margin:6px 0}
+.blank{display:inline-block;min-width:90px;border-bottom:3px dashed var(--bordeaux);color:var(--verde);font-weight:700;padding:0 6px}
+.py{display:none;color:var(--bordeaux);font-size:1.05rem;margin-top:4px}
+.tr{display:none;color:var(--blu-scuro);font-weight:600;margin-top:4px}
+.py.vis,.tr.vis{display:block}
+.tools{margin:10px 0 4px}
+.tools button{border:none;border-radius:16px;padding:6px 14px;margin:2px;cursor:pointer;font-weight:700;background:var(--crema);color:var(--marrone);font-size:.88rem}
+.tools button.on{background:var(--giallo)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.opt{border:none;border-radius:16px;background:var(--giallo);padding:10px 22px;font-size:1.6rem;cursor:pointer}
+.opt.ok{background:var(--verde);color:#fff}.opt.no{background:var(--rosso);color:#fff}
+.fb{min-height:26px;margin-top:12px;font-weight:700;color:var(--marrone)}
+.line{min-height:70px;border:3px dashed var(--arancio);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:10px 0 12px}
+.line.ok{border-color:var(--verde);background:#eaf7ee}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.pz{background:var(--giallo);border-radius:12px;padding:8px 14px;font-size:1.5rem;cursor:pointer;text-align:center}
+.pz small{display:none;font-family:Montserrat,sans-serif;font-size:.8rem;color:var(--bordeaux)}
+.showpy .pz small{display:block}
+.line .pz{background:var(--blu);color:#fff}.line .pz small{color:#fff}
+.wrong{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fine{display:none;background:var(--crema);border-radius:20px;padding:22px;text-align:center;font-size:1.2rem;line-height:1.6}
+.invia{max-width:760px;margin:0 auto 26px;background:#fff;border-radius:20px;padding:20px;text-align:center}
+.invia h2{margin:0 0 6px}.invia p{margin:6px 0 12px}
+.invia input{font-size:1rem;padding:10px 14px;border-radius:30px;border:2px solid #ddd;width:min(320px,90%);text-align:center;margin-bottom:8px}
+.invia .stato{font-weight:700;margin:8px 0}.btn.wa{background:#25d366}
+.invia .mini{background:none;border:none;color:#888;text-decoration:underline;cursor:pointer;font-size:.85rem;margin-top:10px}
+footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
+.opt.it{font-family:Montserrat,sans-serif;font-size:1.05rem;padding:12px 18px;max-width:100%}
+.opt.cnq{font-family:"Noto Sans SC",sans-serif;font-size:1.35rem;padding:12px 18px;max-width:100%;background:var(--crema)}
+.opt.cnq.ok{background:var(--verde);color:#fff}.opt.cnq.no{background:var(--rosso);color:#fff}
+.spieg{display:none;background:var(--crema);border-radius:14px;padding:10px 14px;margin-top:10px;color:var(--marrone);line-height:1.5;text-align:left}
+.spieg.vis{display:block}
+.itq{font-size:1.25rem;font-weight:700;color:var(--blu-scuro);margin:4px 0 6px}
+.ripasso{max-width:880px;margin:0 auto 18px;background:#fff;border-radius:20px;padding:16px 20px;line-height:1.6}
+.ripasso summary{cursor:pointer;font-weight:800;color:var(--bordeaux);font-size:1.05rem}
+.ripasso li{margin:6px 0 6px 18px}
+.big{font-size:3rem;color:var(--bordeaux);font-weight:700;margin:4px 0}
+.parola{font-size:3.4rem;color:var(--bordeaux);font-weight:700}
+.play{font-size:2.2rem;border:none;border-radius:50%;width:84px;height:84px;background:var(--giallo);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.testo{display:none;font-size:1.5rem;margin-top:10px}.testo.vis{display:block}
+</style>
+</head>
+<body>
+<div class="score">✅ <span id="score">0</span></div>
+<header>
+  <div class="lez">HSK1 3.0 · Lezione 9</div>
+  <h1 class="cn">第九课</h1>
+  <span class="it">Compiti · esercizi di ripasso</span>
+</header>
+
+<details class="ripasso">
+  <summary>📌 Ripasso veloce (apri se ti serve)</summary>
+  <ul>
+    <li><b class="cn">在 + luogo + 上 / 前边 / 外边</b> = dove si trova qualcosa: <span class="cn">书在椅子上。学校前边有一家饭馆。小狗在外边玩。</span></li>
+    <li><b class="cn">第</b> + numero = numeri ordinali: <span class="cn">第一 · 第二 · 第十天</span></li>
+    <li><b class="cn">和……一起</b> = insieme a…: <span class="cn">我和朋友一起唱歌。</span></li>
+    <li>Classificatori: <b class="cn">一本书</b> (libri) · <b class="cn">一家饭馆</b> (negozi, ristoranti)</li>
+    <li><b class="cn">那 / 那个</b> = quello: <span class="cn">那个人是我的老师。</span></li>
+  </ul>
+</details>
+
+<nav id="nav">
+  <button data-s="s1" class="on">1️⃣ Cosa vuol dire?</button>
+  <button data-s="s2">2️⃣ Scegli la parola giusta</button>
+  <button data-s="s3">3️⃣ Ascolta e rispondi</button>
+  <button data-s="s4">4️⃣ Ricostruisci la frase</button>
+</nav>
+
+<section id="s1" class="on">
+  <h2>1. Cosa vuol dire?</h2>
+  <p class="istr">Leggi la parola e scegli il significato giusto.<br>Il pinyin è lì solo se ti serve.</p>
+  <div class="prog" id="mProg"></div>
+  <div class="box" id="mBox">
+    <div class="parola cn" id="mW"></div>
+    <div class="py" id="mPy"></div>
+    <div class="tools"><button onclick="tgl(this,'mPy')">Pinyin</button><button onclick="say(PA[mi][0])">🔊 Ascolta</button></div>
+    <div class="opts" id="mOpts"></div>
+    <div class="fb" id="mFb"></div>
+    <button class="btn" onclick="nextM()">Avanti ➜</button>
+  </div>
+  <div class="fine" id="mFine"></div>
+</section>
+
+<section id="s2">
+  <h2>2. Scegli la parola giusta</h2>
+  <p class="istr">Leggi la frase e scegli la parola che completa lo spazio.<br>Pinyin e traduzione sono lì solo se ti servono.</p>
+  <div class="prog" id="cProg"></div>
+  <div class="box" id="cBox">
+    <div class="frase cn" id="cFr"></div>
+    <div class="py" id="cPy"></div>
+    <div class="tr" id="cTr"></div>
+    <div class="tools"><button onclick="tgl(this,'cPy')">Pinyin</button><button onclick="tgl(this,'cTr')">Traduzione</button><button onclick="say(cFull())">🔊 Ascolta</button></div>
+    <div class="opts cn" id="cOpts"></div>
+    <div class="fb" id="cFb"></div>
+    <button class="btn" onclick="nextC()">Avanti ➜</button>
+  </div>
+  <div class="fine" id="cFine"></div>
+</section>
+
+<section id="s3">
+  <h2>3. Ascolta e rispondi</h2>
+  <p class="istr">Premi ▶️ e ascolta la frase (anche più volte), poi rispondi alla domanda.<br>Prova senza leggere: "Mostra il testo" solo se proprio non capisci.</p>
+  <div class="prog" id="aProg"></div>
+  <div class="box" id="aBox">
+    <button class="play" onclick="say(AS[ai][0])">▶️</button>
+    <div class="tools"><button onclick="say(AS[ai][0],.6)">🐢 Più lento</button><button onclick="tgl(this,'aTx')">Mostra il testo</button><button onclick="tgl(this,'aPy')">Pinyin</button></div>
+    <div class="testo cn" id="aTx"></div>
+    <div class="py" id="aPy"></div>
+    <div class="itq" id="aQ"></div>
+    <div class="opts" id="aOpts"></div>
+    <div class="fb" id="aFb"></div>
+    <div class="spieg" id="aSp"></div>
+    <button class="btn" onclick="nextA()">Avanti ➜</button>
+  </div>
+  <div class="fine" id="aFine"></div>
+</section>
+
+<section id="s4">
+  <h2>4. Ricostruisci la frase</h2>
+  <p class="istr">Clicca sui pezzi nell'ordine giusto (clic su un pezzo già messo per toglierlo), poi "Controlla".<br>"Pinyin" mostra il pinyin sotto ogni pezzo, "Traduzione" la frase in italiano.</p>
+  <div class="prog" id="oProg"></div>
+  <div class="box" id="oBox">
+    <div class="tools"><button id="oPyB" onclick="oPy()">Pinyin</button><button onclick="tgl(this,'oTr')">Traduzione</button></div>
+    <div class="tr" id="oTr"></div>
+    <div class="line cn" id="oLine"></div>
+    <div class="bank cn" id="oBank"></div>
+    <button class="btn" onclick="checkO()">Controlla</button>
+    <button class="btn light" onclick="solO()">Soluzione</button>
+    <button class="btn light" onclick="nextO()">Avanti ➜</button>
+    <div class="fb" id="oFb"></div>
+  </div>
+  <div class="fine" id="oFine"></div>
+</section>
+
+<div class="invia" id="invia">
+  <h2 style="color:var(--bordeaux)">📤 Manda i compiti a Maja</h2>
+  <p>Le tue risposte restano salvate su questo telefono o computer: puoi chiudere la pagina e riprendere quando vuoi.<br>Quando hai finito, scrivi il tuo nome e premi il pulsante verde: scegli il gruppo <b>Compiti</b> (o la chat con Maja) e invia.</p>
+  <input id="nome" placeholder="Il tuo nome" autocomplete="name">
+  <div class="stato" id="stato"></div>
+  <button class="btn wa" onclick="mandaWA()">📤 Manda a Maja su WhatsApp</button>
+  <button class="btn light" onclick="copiaRisp()">📋 Copia le risposte</button>
+  <div><button class="mini" onclick="azzera()">Cancella tutto e ricomincia da capo</button></div>
+</div>
+
+<footer>Maja Jiejie · Chinese Academy</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const bravo=["太好了！","很好！","对了！","真棒！","不错！"];const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let score=0;const addPt=()=>{score++;$("score").textContent=score};
+let zhVoice=null;
+function loadVoice(){const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
+if("speechSynthesis" in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function say(t,r){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";if(zhVoice)u.voice=zhVoice;u.rate=r||.8;speechSynthesis.speak(u)}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(b.dataset.s).classList.add("on");window.scrollTo({top:0,behavior:"smooth"})});
+function tgl(b,id){const v=$(id).classList.toggle("vis");b.classList.toggle("on",v)}
+function resetTools(box){box.querySelectorAll(".tools button").forEach(b=>b.classList.remove("on"));box.querySelectorAll(".py,.tr,.testo").forEach(e=>e.classList.remove("vis"))}
+const vai=s=>document.querySelector('[data-s='+s+']').click();
+const fineHTML=(ok,tot,rest,next)=>`🎉 <b>完成了！</b><br>Giuste al primo tentativo: <b>${ok} su ${tot}</b><br><br><button class="btn" onclick="${rest}">🔄 Ricomincia</button>`+(next?` <button class="btn light" onclick="vai('${next}')">Vai all'esercizio successivo ➜</button>`:"");
+
+/* ---------- 1. COSA VUOL DIRE ---------- */
+const PA=[
+["前边","qiánbian","davanti"],["外边","wàibian","fuori"],["上","shang","sopra"],["椅子","yǐzi","sedia"],
+["本","běn","classificatore per i libri"],["书","shū","libro"],["家","jiā","classificatore per negozi e ristoranti"],["那个","nàge","quello"],
+["第","dì","prefisso dei numeri ordinali"],["学习","xuéxí","studiare"],["做","zuò","fare"],["白天","báitiān","di giorno"],
+["读书","dúshū","leggere, studiare"],["和","hé","e, con"],["朋友","péngyou","amico"],["唱","chàng","cantare"],
+["歌","gē","canzone"],["好听","hǎotīng","bello da sentire"],["电视","diànshì","televisione"],["狗","gǒu","cane"],["玩","wán","giocare, divertirsi"]
+];
+let mi=0,mFirst=true,mDone=false,mOk=0;
+function drawM(){const q=PA[mi];mFirst=true;mDone=false;resetTools($("mBox"));
+ $("mProg").textContent=`Parola ${mi+1} di ${PA.length}`;$("mW").textContent=q[0];$("mPy").textContent=q[1];$("mFb").textContent="";$("mOpts").innerHTML="";
+ const altri=shuffle(PA.filter((_,i)=>i!==mi)).slice(0,3).map(x=>({t:x[2],ok:false}));
+ shuffle([{t:q[2],ok:true},...altri]).forEach(o=>{const b=document.createElement("button");b.className="opt it";b.textContent=o.t;
+  b.onclick=()=>{if(mDone||b.disabled)return;if(!R.m[mi]){R.m[mi]={d:o.t,ok:o.ok};salva()}
+   if(o.ok){b.classList.add("ok");mDone=true;if(mFirst){addPt();mOk++}$("mFb").textContent=rnd(bravo);say(q[0])}
+   else{mFirst=false;b.classList.add("no","wrong");b.disabled=true;$("mFb").textContent="再试试！Riprova."}};
+  $("mOpts").appendChild(b)})}
+function nextM(){if(mi<PA.length-1){mi++;drawM();salva()}else{R.mFin=1;salva();$("mBox").style.display="none";$("mFine").style.display="block";
+ $("mFine").innerHTML=fineHTML(mOk,PA.length,"mi=0;mOk=0;R.mFin=0;salva();$('mFine').style.display='none';$('mBox').style.display='block';drawM()","s2")}}
+
+/* ---------- 2. SCEGLI LA PAROLA ---------- */
+const CH=[
+["我的书在椅子＿。",["上","和","第"],"Wǒ de shū zài yǐzi ___.","Il mio libro è sulla sedia."],
+["他是我的好＿。",["朋友","电视","椅子"],"Tā shì wǒ de hǎo ___.","È un mio caro amico."],
+["我很喜欢＿歌。",["唱","读","做"],"Wǒ hěn xǐhuan ___ gē.","Mi piace molto cantare."],
+["她唱的歌很＿。",["好听","白天","外边"],"Tā chàng de gē hěn ___.","Le canzoni che canta sono molto belle da sentire."],
+["晚上我和妈妈一起看＿。",["电视","歌","狗"],"Wǎnshang wǒ hé māma yìqǐ kàn ___.","La sera guardo la televisione con la mamma."],
+["你在＿什么？",["做","唱","第"],"Nǐ zài ___ shénme?","Cosa stai facendo?"],
+["今天是我学汉语的＿一天。",["第","本","家"],"Jīntiān shì wǒ xué Hànyǔ de ___ yī tiān.","Oggi è il mio primo giorno di cinese."],
+["我有三＿书。",["本","家","第"],"Wǒ yǒu sān ___ shū.","Ho tre libri."],
+["那是一＿饭馆。",["家","本","第"],"Nà shì yì ___ fànguǎn.","Quello è un ristorante."],
+["我＿朋友一起去学校。",["和","上","第"],"Wǒ ___ péngyou yìqǐ qù xuéxiào.","Vado a scuola insieme a un amico."],
+["小狗在＿玩。",["外边","椅子","电视"],"Xiǎo gǒu zài ___ wán.","Il cagnolino gioca fuori."],
+["学校＿边有一家饭馆。",["前","第","本"],"Xuéxiào ___bian yǒu yì jiā fànguǎn.","Davanti alla scuola c'è un ristorante."],
+["＿个人是我的老师。",["那","和","第"],"___ ge rén shì wǒ de lǎoshī.","Quella persona è il mio insegnante."],
+["我＿在学校，晚上在家。",["白天","外边","朋友"],"Wǒ ___ zài xuéxiào, wǎnshang zài jiā.","Di giorno sono a scuola, la sera a casa."],
+["我的猫喜欢和＿一起玩。",["狗","歌","书"],"Wǒ de māo xǐhuan hé ___ yìqǐ wán.","Al mio gatto piace giocare con il cane."]
+];
+let ci=0,cFirst=true,cDone=false,cOk=0;
+const cFull=()=>CH[ci][0].replace("＿",CH[ci][1][0]);
+function drawC(){const q=CH[ci];cFirst=true;cDone=false;resetTools($("cBox"));
+ $("cProg").textContent=`Frase ${ci+1} di ${CH.length}`;
+ $("cFr").innerHTML=q[0].replace("＿",'<span class="blank" id="cBl">　</span>');
+ $("cPy").textContent=q[2];$("cTr").textContent=q[3];$("cFb").textContent="";$("cOpts").innerHTML="";
+ shuffle(q[1].map((t,i)=>({t,ok:i===0}))).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;
+  b.onclick=()=>{if(cDone||b.disabled)return;if(!R.c[ci]){R.c[ci]={d:o.t,ok:o.ok};salva()}
+   if(o.ok){b.classList.add("ok");$("cBl").textContent=o.t;cDone=true;if(cFirst){addPt();cOk++}$("cFb").textContent=rnd(bravo);say(cFull())}
+   else{cFirst=false;b.classList.add("no","wrong");b.disabled=true;$("cFb").textContent="再试试！Riprova."}};
+  $("cOpts").appendChild(b)})}
+function nextC(){if(ci<CH.length-1){ci++;drawC();salva()}else{R.cFin=1;salva();$("cBox").style.display="none";$("cFine").style.display="block";
+ $("cFine").innerHTML=fineHTML(cOk,CH.length,"ci=0;cOk=0;R.cFin=0;salva();$('cFine').style.display='none';$('cBox').style.display='block';drawC()","s3")}}
+
+/* ---------- 3. ASCOLTA E RISPONDI ---------- */
+const AS=[
+["我的狗在外边玩。","Wǒ de gǒu zài wàibian wán.","Dove gioca il cane?",["Fuori","In casa","Sulla sedia"],"Il mio cane gioca fuori."],
+["白天我在学校学习，晚上我在家看电视。","Báitiān wǒ zài xuéxiào xuéxí, wǎnshang wǒ zài jiā kàn diànshì.","Cosa fa la sera?",["Guarda la televisione a casa","Studia a scuola","Canta con gli amici"],"Di giorno studio a scuola, la sera guardo la televisione a casa."],
+["我有两本书，一本是中文书。","Wǒ yǒu liǎng běn shū, yì běn shì Zhōngwén shū.","Quanti libri ha?",["Due","Uno","Tre"],"Ho due libri, uno è un libro in cinese."],
+["我和朋友一起唱歌。她的歌很好听。","Wǒ hé péngyou yìqǐ chàng gē. Tā de gē hěn hǎotīng.","Con chi canta?",["Con un'amica","Con la mamma","Da solo/a"],"Canto insieme a un'amica. Le sue canzoni sono molto belle."],
+["学校前边有一家饭馆。","Xuéxiào qiánbian yǒu yì jiā fànguǎn.","Cosa c'è davanti alla scuola?",["Un ristorante","Una libreria","Una casa"],"Davanti alla scuola c'è un ristorante."],
+["今天是我学汉语的第十天。","Jīntiān shì wǒ xué Hànyǔ de dì shí tiān.","Da quanto tempo studia cinese?",["È il decimo giorno","È il primo giorno","È il quarto giorno"],"Oggi è il mio decimo giorno di cinese."],
+["那个人是我的老师，他很喜欢读书。","Nàge rén shì wǒ de lǎoshī, tā hěn xǐhuan dúshū.","Cosa piace all'insegnante?",["Leggere","Cantare","Guardare la televisione"],"Quella persona è il mio insegnante, gli piace molto leggere."],
+["你的书在哪儿？在椅子上。","Nǐ de shū zài nǎr? Zài yǐzi shang.","Dov'è il libro?",["Sulla sedia","Fuori","Davanti alla scuola"],"Dov'è il tuo libro? È sulla sedia."]
+];
+let ai=0,aFirst=true,aDone=false,aOk=0;
+function drawA(){const q=AS[ai];aFirst=true;aDone=false;resetTools($("aBox"));
+ $("aProg").textContent=`Frase ${ai+1} di ${AS.length}`;$("aTx").textContent=q[0];$("aPy").textContent=q[1];$("aQ").textContent="❓ "+q[2];
+ $("aFb").textContent="";$("aSp").classList.remove("vis");$("aSp").innerHTML=`<span class="cn">${q[0]}</span><br><b>${q[1]}</b><br>${q[4]}`;$("aOpts").innerHTML="";
+ shuffle(q[3].map((t,i)=>({t,ok:i===0}))).forEach(o=>{const b=document.createElement("button");b.className="opt it";b.textContent=o.t;
+  b.onclick=()=>{if(aDone||b.disabled)return;if(!R.a[ai]){R.a[ai]={d:o.t,ok:o.ok};salva()}
+   if(o.ok){b.classList.add("ok");aDone=true;if(aFirst){addPt();aOk++}$("aFb").textContent=rnd(bravo);$("aSp").classList.add("vis")}
+   else{aFirst=false;b.classList.add("no","wrong");b.disabled=true;$("aFb").textContent="再听一遍！Riascolta e riprova."}};
+  $("aOpts").appendChild(b)})}
+function nextA(){if(ai<AS.length-1){ai++;drawA();salva()}else{R.aFin=1;salva();$("aBox").style.display="none";$("aFine").style.display="block";
+ $("aFine").innerHTML=fineHTML(aOk,AS.length,"ai=0;aOk=0;R.aFin=0;salva();$('aFine').style.display='none';$('aBox').style.display='block';drawA()","s4")}}
+
+/* ---------- 4. RICOSTRUISCI ---------- */
+const OR=[
+[[["我的","Wǒ de"],["书","shū"],["在","zài"],["椅子上。","yǐzi shang."]],"Il mio libro è sulla sedia."],
+[[["我","Wǒ"],["和","hé"],["朋友","péngyou"],["一起","yìqǐ"],["唱歌。","chàng gē."]],"Canto insieme a un amico.",["朋友和我一起唱歌"]],
+[[["学校","Xuéxiào"],["前边","qiánbian"],["有","yǒu"],["一家","yì jiā"],["饭馆。","fànguǎn."]],"Davanti alla scuola c'è un ristorante."],
+[[["白天","Báitiān"],["我","wǒ"],["在学校","zài xuéxiào"],["学习。","xuéxí."]],"Di giorno studio a scuola.",["我白天在学校学习"]],
+[[["晚上","Wǎnshang"],["我们","wǒmen"],["一起","yìqǐ"],["看电视。","kàn diànshì."]],"La sera guardiamo la televisione insieme.",["我们晚上一起看电视"]],
+[[["那个人","Nàge rén"],["是","shì"],["我的","wǒ de"],["好朋友。","hǎo péngyou."]],"Quella persona è un mio caro amico."],
+[[["小狗","Xiǎo gǒu"],["在","zài"],["外边","wàibian"],["玩。","wán."]],"Il cagnolino gioca fuori."],
+[[["我","Wǒ"],["有","yǒu"],["三本","sān běn"],["中文书。","Zhōngwén shū."]],"Ho tre libri in cinese."]
+];
+let oi=0,oDone=false,oFirst=true,oOk=0;
+const clean=s=>s.replace(/[，。！？,.!?\s]/g,"");
+function oPy(){const v=$("oBox").classList.toggle("showpy");$("oPyB").classList.toggle("on",v)}
+function pz(c){const s=document.createElement("span");s.className="pz";const py=c[1].replace(/[.,!?]$/,"");
+ s.innerHTML=`${c[0].replace(/[，。！？]/g,"")}<small>${py}</small>`;s.dataset.t=c[0];
+ s.onclick=()=>{if(oDone)return;(s.parentNode.id==="oBank"?$("oLine"):$("oBank")).appendChild(s)};return s}
+function drawO(){const o=OR[oi];oDone=false;oFirst=true;
+ $("oBox").classList.remove("showpy");resetTools($("oBox"));
+ $("oProg").textContent=`Frase ${oi+1} di ${OR.length}`;$("oTr").textContent="🇮🇹 "+o[1];$("oFb").textContent="";
+ $("oLine").innerHTML="";$("oLine").classList.remove("ok");$("oBank").innerHTML="";
+ let p=shuffle(o[0]);while(p.map(x=>x[0]).join("")===o[0].map(x=>x[0]).join(""))p=shuffle(o[0]);
+ p.forEach(c=>$("oBank").appendChild(pz(c)))}
+const giusta=(o,t)=>t===clean(o[0].map(x=>x[0]).join(""))||(o[2]||[]).map(clean).includes(t);
+function checkO(){if(oDone)return;const o=OR[oi];
+ if($("oBank").children.length){$("oFb").textContent="Mancano ancora dei pezzi!";return}
+ const t=clean([...$("oLine").children].map(x=>x.dataset.t).join(""));
+ if(!R.o[oi]){R.o[oi]={d:[...$("oLine").children].map(x=>x.dataset.t).join(" "),ok:giusta(o,t)};salva()}
+ if(giusta(o,t)){oDone=true;$("oLine").classList.add("ok");if(oFirst){addPt();oOk++}$("oFb").textContent=rnd(bravo);say(t)}
+ else{oFirst=false;$("oLine").classList.add("wrong");setTimeout(()=>$("oLine").classList.remove("wrong"),400);$("oFb").textContent="Non ancora… riprova!"}}
+function solO(){const o=OR[oi];if(!R.o[oi]){R.o[oi]={d:"(ha guardato la soluzione)",ok:false};salva()}oDone=true;oFirst=false;$("oBank").innerHTML="";$("oLine").innerHTML="";o[0].forEach(c=>$("oLine").appendChild(pz(c)));$("oLine").classList.add("ok");$("oFb").textContent="Ecco la soluzione: leggila ad alta voce!";say(o[0].map(x=>x[0]).join(""))}
+function nextO(){if(oi<OR.length-1){oi++;drawO();salva()}else{R.oFin=1;salva();$("oBox").style.display="none";$("oFine").style.display="block";
+ $("oFine").innerHTML=fineHTML(oOk,OR.length,"oi=0;oOk=0;R.oFin=0;salva();$('oFine').style.display='none';$('oBox').style.display='block';drawO()")}}
+
+/* ---------- SALVATAGGIO E INVIO ---------- */
+function salva(){Object.assign(R,{mi,ci,ai,oi,mOk,cOk,aOk,oOk,score});try{localStorage.setItem(CHIAVE,JSON.stringify(R))}catch(e){}aggStato()}
+const fatte=a=>a.filter(Boolean).length;
+function aggStato(){const tot=PA.length+CH.length+AS.length+OR.length,f=fatte(R.m)+fatte(R.c)+fatte(R.a)+fatte(R.o);
+ $("stato").textContent=`Es. 1: ${fatte(R.m)}/${PA.length} · Es. 2: ${fatte(R.c)}/${CH.length} · Es. 3: ${fatte(R.a)}/${AS.length} · Es. 4: ${fatte(R.o)}/${OR.length}`+(f===tot?" ✅ tutto fatto!":"")}
+function nonF(A,r,s){const n=A.map((_,i)=>i+1).filter(i=>!r[i-1]);if(n.length)s.push("⬜ Non fatte: "+n.join(", "))}
+function testoRisp(){const nome=$("nome").value.trim()||"(nome?)";const s=[`📚 Compiti ${TITOLO} — ${nome}`,""];
+ const riga=(lab,arr,tot)=>s.push(`${lab}: ${arr.filter(x=>x&&x.ok).length} giuste al primo tentativo su ${fatte(arr)} fatte (totale ${tot})`);
+ riga("1️⃣ Cosa vuol dire?",R.m,PA.length);
+ PA.forEach((q,i)=>{const r=R.m[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${q[0]}: ha scelto "${r.d}" → giusta: ${q[2]}`);});nonF(PA,R.m,s);
+ s.push("");riga("2️⃣ Scegli la parola giusta",R.c,CH.length);
+ CH.forEach((q,i)=>{const r=R.c[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${q[0].replace("＿","["+r.d+"]")} → giusta: ${q[1][0]}`);});nonF(CH,R.c,s);
+ s.push("");riga("3️⃣ Ascolta e rispondi",R.a,AS.length);
+ AS.forEach((q,i)=>{const r=R.a[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${q[0]} — ha scelto "${r.d}" → giusta: ${q[3][0]}`);});nonF(AS,R.a,s);
+ s.push("");riga("4️⃣ Ricostruisci la frase",R.o,OR.length);
+ OR.forEach((q,i)=>{const r=R.o[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${r.d} → giusta: ${q[0].map(x=>x[0]).join("")}`);});nonF(OR,R.o,s);
+ return s.join("\n")}
+function mandaWA(){if(!$("nome").value.trim()){$("nome").focus();$("stato").textContent="Scrivi prima il tuo nome 🙂";return}
+ window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(testoRisp()),"_blank")}
+function copiaRisp(){const t=testoRisp();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("stato").textContent="Copiato! Incollalo nel gruppo Compiti su WhatsApp.").catch(()=>prompt("Copia questo testo:",t))}
+function azzera(){if(!confirm("Vuoi cancellare tutte le risposte e ricominciare?"))return;try{localStorage.removeItem(CHIAVE)}catch(e){}location.reload()}
+const CHIAVE="maja-compiti-"+location.pathname,TITOLO="HSK1 3.0 · Lezione 9";
+let R={m:[],c:[],a:[],o:[]};
+try{const x=JSON.parse(localStorage.getItem(CHIAVE)||"null");if(x&&x.m&&x.c&&x.a&&x.o)R=x}catch(e){}
+try{$("nome").value=localStorage.getItem("maja-nome")||""}catch(e){}
+$("nome").addEventListener("input",()=>{try{localStorage.setItem("maja-nome",$("nome").value)}catch(e){}});
+mi=Math.min(R.mi||0,PA.length-1);mOk=R.mOk||0;ci=Math.min(R.ci||0,CH.length-1);cOk=R.cOk||0;ai=Math.min(R.ai||0,AS.length-1);aOk=R.aOk||0;oi=Math.min(R.oi||0,OR.length-1);oOk=R.oOk||0;
+score=R.score||0;$("score").textContent=score;
+drawM();if(R.mFin)nextM();
+drawC();if(R.cFin)nextC();
+drawA();if(R.aFin)nextA();
+drawO();if(R.oFin)nextO();
+aggStato();
+</script>
+<script src="../voce.js"></script>
+</body>
+</html>
