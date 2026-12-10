@@ -448,6 +448,7 @@ const chant=[["⬅️", "左边左边，是一年级。", "Zuǒbian zuǒbian, sh
 document.getElementById('chant').innerHTML=chant.map(c=>`<div class="cl"><span class="ic">${c[0]}</span><div style="flex:1;min-width:240px"><span class="py">${c[2]}</span><span class="zh">${c[1]}</span><div class="tr">${c[3]}</div></div><button class="spk" onclick="say('${c[1]}')">🔊</button></div>`).join('');
 
 function finish(){star(1);const e=document.getElementById('end');e.style.display='block';e.innerHTML=`🎉 <span class="zh">太棒了！</span><br>Hai raccolto <b>${stars}</b> ⭐ oggi! <span class="zh">再见！</span> 👋`}
+(function(){var m=location.hash.match(/^#s(\d+)$/);if(m){var b=document.querySelector('#nav button[data-s="'+m[1]+'"]');if(b)b.click();}})();
 </script>
 </body>
 </html>
