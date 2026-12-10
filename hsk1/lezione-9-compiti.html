@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>HSK1 3.0 · Lezione 9 · Compiti – Maja Jiejie</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--blu:#6ec3f4;--bordeaux:#922b3e;--arancio:#fb7d24;--giallo:#f4f420;--blu-scuro:#2f5aa8;--marrone:#4a3517;--crema:#fdf6ec;--verde:#3fae5a;--rosso:#e04848}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;background:var(--blu);color:#222;min-height:100vh}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:20px;background:var(--blu);color:#222;min-height:100vh}
 .cn{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
 header{text-align:center;padding:26px 16px 14px}
 header .lez{color:#fff;font-size:1.4rem;font-weight:300;letter-spacing:1px}
@@ -46,7 +46,7 @@ h2{color:#fff;text-align:center;font-size:1.4rem;margin-bottom:4px}
 .line.ok{border-color:var(--verde);background:#eaf7ee}
 .bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
 .pz{background:var(--giallo);border-radius:12px;padding:8px 14px;font-size:1.5rem;cursor:pointer;text-align:center}
-.pz small{display:none;font-family:Montserrat,sans-serif;font-size:.8rem;color:var(--bordeaux)}
+.pz small{display:none;font-size:.8rem;color:var(--bordeaux)}
 .showpy .pz small{display:block}
 .line .pz{background:var(--blu);color:#fff}.line .pz small{color:#fff}
 .wrong{animation:shake .35s}
@@ -58,8 +58,8 @@ h2{color:#fff;text-align:center;font-size:1.4rem;margin-bottom:4px}
 .invia .stato{font-weight:700;margin:8px 0}.btn.wa{background:#25d366}
 .invia .mini{background:none;border:none;color:#888;text-decoration:underline;cursor:pointer;font-size:.85rem;margin-top:10px}
 footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
-.opt.it{font-family:Montserrat,sans-serif;font-size:1.05rem;padding:12px 18px;max-width:100%}
-.opt.cnq{font-family:"Noto Sans SC",sans-serif;font-size:1.35rem;padding:12px 18px;max-width:100%;background:var(--crema)}
+.opt.it{font-size:1.05rem;padding:12px 18px;max-width:100%}
+.opt.cnq{font-size:1.35rem;padding:12px 18px;max-width:100%;background:var(--crema)}
 .opt.cnq.ok{background:var(--verde);color:#fff}.opt.cnq.no{background:var(--rosso);color:#fff}
 .spieg{display:none;background:var(--crema);border-radius:14px;padding:10px 14px;margin-top:10px;color:var(--marrone);line-height:1.5;text-align:left}
 .spieg.vis{display:block}
@@ -71,6 +71,32 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
 .parola{font-size:3.4rem;color:var(--bordeaux);font-weight:700}
 .play{font-size:2.2rem;border:none;border-radius:50%;width:84px;height:84px;background:var(--giallo);cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .testo{display:none;font-size:1.5rem;margin-top:10px}.testo.vis{display:block}
+/* versione semplice: un solo font, caratteri più grandi */
+*{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.score,nav{display:none}
+header .lez{font-size:1.3rem;font-weight:400}
+header .it{font-size:1.2rem}
+h2{font-size:1.7rem}
+.istr{font-size:1.1rem}
+.prog{font-size:1.1rem}
+.btn{font-size:1.1rem;padding:14px 26px}
+.tools button{font-size:1rem;padding:9px 16px}
+.opt{font-size:2rem;padding:12px 26px}
+.opt.it{font-size:1.25rem;padding:14px 22px;font-weight:700}
+.frase{font-size:2.1rem}
+.py{font-size:1.2rem}.tr{font-size:1.15rem}
+.itq{font-size:1.4rem}
+.fb{font-size:1.2rem}
+.pz{font-size:1.8rem;padding:10px 16px}
+.pz small{font-size:.95rem}
+.parola{font-size:4.2rem}
+.testo{font-size:1.8rem}
+.spieg{font-size:1.15rem}
+.fine{font-size:1.3rem}
+.ripasso{font-size:1.1rem}
+.invia{display:none}.invia.vis{display:block}
+.invia p{font-size:1.1rem}.invia input{font-size:1.2rem}
+.passo{color:#fff;text-align:center;font-weight:700;font-size:1rem;opacity:.9;letter-spacing:1px}
 </style>
 </head>
 <body>
@@ -100,8 +126,9 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
 </nav>
 
 <section id="s1" class="on">
+  <div class="passo">ESERCIZIO 1 DI 4</div>
   <h2>1. Cosa vuol dire?</h2>
-  <p class="istr">Leggi la parola e scegli il significato giusto.<br>Il pinyin è lì solo se ti serve.</p>
+  <p class="istr">Leggi la parola e scegli il significato giusto.<br>Le risposte restano salvate: puoi chiudere e riprendere quando vuoi.</p>
   <div class="prog" id="mProg"></div>
   <div class="box" id="mBox">
     <div class="parola cn" id="mW"></div>
@@ -115,6 +142,7 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
 </section>
 
 <section id="s2">
+  <div class="passo">ESERCIZIO 2 DI 4</div>
   <h2>2. Scegli la parola giusta</h2>
   <p class="istr">Leggi la frase e scegli la parola che completa lo spazio.<br>Pinyin e traduzione sono lì solo se ti servono.</p>
   <div class="prog" id="cProg"></div>
@@ -131,6 +159,7 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
 </section>
 
 <section id="s3">
+  <div class="passo">ESERCIZIO 3 DI 4</div>
   <h2>3. Ascolta e rispondi</h2>
   <p class="istr">Premi ▶️ e ascolta la frase (anche più volte), poi rispondi alla domanda.<br>Prova senza leggere: "Mostra il testo" solo se proprio non capisci.</p>
   <div class="prog" id="aProg"></div>
@@ -149,6 +178,7 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
 </section>
 
 <section id="s4">
+  <div class="passo">ESERCIZIO 4 DI 4</div>
   <h2>4. Ricostruisci la frase</h2>
   <p class="istr">Clicca sui pezzi nell'ordine giusto (clic su un pezzo già messo per toglierlo), poi "Controlla".<br>"Pinyin" mostra il pinyin sotto ogni pezzo, "Traduzione" la frase in italiano.</p>
   <div class="prog" id="oProg"></div>
@@ -167,7 +197,7 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
 
 <div class="invia" id="invia">
   <h2 style="color:var(--bordeaux)">📤 Manda i compiti a Maja</h2>
-  <p>Le tue risposte restano salvate su questo telefono o computer: puoi chiudere la pagina e riprendere quando vuoi.<br>Quando hai finito, scrivi il tuo nome e premi il pulsante verde: scegli il gruppo <b>Compiti</b> (o la chat con Maja) e invia.</p>
+  <p>🎉 Hai finito tutti gli esercizi!<br>Scrivi il tuo nome e premi il pulsante verde: scegli il gruppo <b>Compiti</b> (o la chat con Maja) e invia.</p>
   <input id="nome" placeholder="Il tuo nome" autocomplete="name">
   <div class="stato" id="stato"></div>
   <button class="btn wa" onclick="mandaWA()">📤 Manda a Maja su WhatsApp</button>
@@ -190,7 +220,8 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll("#nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(b.dataset.s).classList.add("on");window.scrollTo({top:0,behavior:"smooth"})});
 function tgl(b,id){const v=$(id).classList.toggle("vis");b.classList.toggle("on",v)}
 function resetTools(box){box.querySelectorAll(".tools button").forEach(b=>b.classList.remove("on"));box.querySelectorAll(".py,.tr,.testo").forEach(e=>e.classList.remove("vis"))}
-const vai=s=>document.querySelector('[data-s='+s+']').click();
+function vai(id){document.querySelectorAll("section").forEach(e=>e.classList.remove("on"));$(id).classList.add("on");window.scrollTo({top:0,behavior:"smooth"})}
+function mostraInvio(){$("invia").classList.add("vis");setTimeout(()=>$("invia").scrollIntoView({behavior:"smooth"}),300)}
 const fineHTML=(ok,tot,rest,next)=>`🎉 <b>完成了！</b><br>Giuste al primo tentativo: <b>${ok} su ${tot}</b><br><br><button class="btn" onclick="${rest}">🔄 Ricomincia</button>`+(next?` <button class="btn light" onclick="vai('${next}')">Vai all'esercizio successivo ➜</button>`:"");
 
 /* ---------- 1. COSA VUOL DIRE ---------- */
@@ -300,7 +331,7 @@ function checkO(){if(oDone)return;const o=OR[oi];
  else{oFirst=false;$("oLine").classList.add("wrong");setTimeout(()=>$("oLine").classList.remove("wrong"),400);$("oFb").textContent="Non ancora… riprova!"}}
 function solO(){const o=OR[oi];if(!R.o[oi]){R.o[oi]={d:"(ha guardato la soluzione)",ok:false};salva()}oDone=true;oFirst=false;$("oBank").innerHTML="";$("oLine").innerHTML="";o[0].forEach(c=>$("oLine").appendChild(pz(c)));$("oLine").classList.add("ok");$("oFb").textContent="Ecco la soluzione: leggila ad alta voce!";say(o[0].map(x=>x[0]).join(""))}
 function nextO(){if(oi<OR.length-1){oi++;drawO();salva()}else{R.oFin=1;salva();$("oBox").style.display="none";$("oFine").style.display="block";
- $("oFine").innerHTML=fineHTML(oOk,OR.length,"oi=0;oOk=0;R.oFin=0;salva();$('oFine').style.display='none';$('oBox').style.display='block';drawO()")}}
+ $("oFine").innerHTML=fineHTML(oOk,OR.length,"oi=0;oOk=0;R.oFin=0;salva();$('oFine').style.display='none';$('oBox').style.display='block';drawO()");mostraInvio()}}
 
 /* ---------- SALVATAGGIO E INVIO ---------- */
 function salva(){Object.assign(R,{mi,ci,ai,oi,mOk,cOk,aOk,oOk,score});try{localStorage.setItem(CHIAVE,JSON.stringify(R))}catch(e){}aggStato()}
@@ -335,6 +366,8 @@ drawC();if(R.cFin)nextC();
 drawA();if(R.aFin)nextA();
 drawO();if(R.oFin)nextO();
 aggStato();
+/* riapre l'esercizio a cui si era arrivati */
+vai(!R.mFin?"s1":!R.cFin?"s2":!R.aFin?"s3":"s4");
 </script>
 <script src="../voce.js"></script>
 </body>
