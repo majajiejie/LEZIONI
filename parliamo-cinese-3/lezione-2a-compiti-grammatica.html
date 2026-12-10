@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parliamo cinese 3 · Lezione 2A · Compiti di grammatica – Maja Jiejie</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blu:#6ec3f4;--bordeaux:#922b3e;--arancio:#fb7d24;--giallo:#f4f420;--blu-scuro:#2f5aa8;--marrone:#4a3517;--crema:#fdf6ec;--verde:#3fae5a;--rosso:#e04848}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;background:var(--blu);color:#222;min-height:100vh}
+.cn{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
+header{text-align:center;padding:26px 16px 14px}
+header .lez{color:#fff;font-size:1.4rem;font-weight:300;letter-spacing:1px}
+header h1{display:inline-block;background:var(--blu-scuro);color:#fff;font-size:2.3rem;padding:8px 26px;margin:8px 0;transform:rotate(-1deg)}
+header .it{display:block;color:var(--blu-scuro);background:var(--crema);font-weight:800;font-size:1.05rem;padding:6px 18px;margin:4px auto 0;max-width:560px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px 18px}
+nav button{border:none;border-radius:30px;padding:10px 18px;font-weight:700;font-size:.95rem;cursor:pointer;background:#fff;color:var(--bordeaux);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+nav button.on{background:var(--giallo);color:#222}
+.score{position:fixed;top:12px;right:14px;background:var(--giallo);border-radius:30px;padding:6px 14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:5}
+section{display:none;max-width:880px;margin:0 auto 40px;padding:22px 18px 28px;border-radius:22px}
+section.on{display:block}
+#s1{background:var(--blu-scuro)}#s2{background:var(--bordeaux)}#s3{background:var(--arancio)}
+h2{color:#fff;text-align:center;font-size:1.4rem;margin-bottom:4px}
+.istr{color:#fff;text-align:center;margin-bottom:16px;opacity:.95;line-height:1.5}
+.btn{border:none;border-radius:30px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--marrone);color:#fff;font-size:.92rem;margin:3px}
+.btn.light{background:#fff;color:var(--marrone)}
+.btn.on{background:var(--giallo);color:#222}
+.center{text-align:center}
+.prog{color:#fff;text-align:center;margin-bottom:10px;font-weight:700}
+.box{background:#fff;border-radius:20px;padding:20px;text-align:center}
+.frase{font-size:1.7rem;line-height:1.8;margin:6px 0}
+.blank{display:inline-block;min-width:90px;border-bottom:3px dashed var(--bordeaux);color:var(--verde);font-weight:700;padding:0 6px}
+.py{display:none;color:var(--bordeaux);font-size:1.05rem;margin-top:4px}
+.tr{display:none;color:var(--blu-scuro);font-weight:600;margin-top:4px}
+.py.vis,.tr.vis{display:block}
+.tools{margin:10px 0 4px}
+.tools button{border:none;border-radius:16px;padding:6px 14px;margin:2px;cursor:pointer;font-weight:700;background:var(--crema);color:var(--marrone);font-size:.88rem}
+.tools button.on{background:var(--giallo)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.opt{border:none;border-radius:16px;background:var(--giallo);padding:10px 22px;font-size:1.6rem;cursor:pointer}
+.opt.ok{background:var(--verde);color:#fff}.opt.no{background:var(--rosso);color:#fff}
+.fb{min-height:26px;margin-top:12px;font-weight:700;color:var(--marrone)}
+.line{min-height:70px;border:3px dashed var(--arancio);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:10px 0 12px}
+.line.ok{border-color:var(--verde);background:#eaf7ee}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.pz{background:var(--giallo);border-radius:12px;padding:8px 14px;font-size:1.5rem;cursor:pointer;text-align:center}
+.pz small{display:none;font-family:Montserrat,sans-serif;font-size:.8rem;color:var(--bordeaux)}
+.showpy .pz small{display:block}
+.line .pz{background:var(--blu);color:#fff}.line .pz small{color:#fff}
+.wrong{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fine{display:none;background:var(--crema);border-radius:20px;padding:22px;text-align:center;font-size:1.2rem;line-height:1.6}
+.invia{max-width:760px;margin:0 auto 26px;background:#fff;border-radius:20px;padding:20px;text-align:center}
+.invia h2{margin:0 0 6px}.invia p{margin:6px 0 12px}
+.invia input{font-size:1rem;padding:10px 14px;border-radius:30px;border:2px solid #ddd;width:min(320px,90%);text-align:center;margin-bottom:8px}
+.invia .stato{font-weight:700;margin:8px 0}.btn.wa{background:#25d366}
+.invia .mini{background:none;border:none;color:#888;text-decoration:underline;cursor:pointer;font-size:.85rem;margin-top:10px}
+footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
+.opt.it{font-family:Montserrat,sans-serif;font-size:1.05rem;padding:12px 18px;max-width:100%}
+.opt.cnq{font-family:"Noto Sans SC",sans-serif;font-size:1.35rem;padding:12px 18px;max-width:100%;background:var(--crema)}
+.opt.cnq.ok{background:var(--verde);color:#fff}.opt.cnq.no{background:var(--rosso);color:#fff}
+.spieg{display:none;background:var(--crema);border-radius:14px;padding:10px 14px;margin-top:10px;color:var(--marrone);line-height:1.5;text-align:left}
+.spieg.vis{display:block}
+.itq{font-size:1.25rem;font-weight:700;color:var(--blu-scuro);margin:4px 0 6px}
+.ripasso{max-width:880px;margin:0 auto 18px;background:#fff;border-radius:20px;padding:16px 20px;line-height:1.6}
+.ripasso summary{cursor:pointer;font-weight:800;color:var(--bordeaux);font-size:1.05rem}
+.ripasso li{margin:6px 0 6px 18px}
+.big{font-size:3rem;color:var(--bordeaux);font-weight:700;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="score">✅ <span id="score">0</span></div>
+<header>
+  <div class="lez">Parliamo cinese 3 · Lezione 2A</div>
+  <h1 class="cn">互相学习 共同进步</h1>
+  <span class="it">Compiti · esercizi di grammatica</span>
+</header>
+
+<details class="ripasso">
+  <summary>📌 Ripasso veloce della grammatica (apri se ti serve)</summary>
+  <ul>
+    <li><b class="cn">不但……而且……</b> = "non solo… ma anche…". <b>Stesso soggetto</b>: 不但 va <b>dopo</b> il soggetto (<span class="cn">他不但会说汉语，而且说得很好。</span>). <b>Soggetti diversi</b>: 不但 va <b>prima</b> del soggetto (<span class="cn">不但他去，而且我们也去。</span>). Dopo 而且 spesso c'è <span class="cn">也 / 还</span>.</li>
+    <li><b class="cn">于</b> = preposizione scritta di tempo o luogo: <span class="cn">我校于1988年开始招生。我出生于1990年。</span></li>
+    <li><b class="cn">……来</b> = dal passato fino ad adesso: <span class="cn">三十年来，他一直在这儿工作。</span></li>
+    <li><b class="cn">……会</b> = riunione, incontro: <span class="cn">推介会 · 班会 · 研讨会</span></li>
+    <li><b class="cn">……点</b> = luogo specifico: <span class="cn">考点 · 报名点 · 地点</span></li>
+    <li><b class="cn">我校 · 我市 · 我国</b> = "nostro" nelle espressioni formali</li>
+    <li><b class="cn">只是</b> = "solo che" (limita, più morbido di <span class="cn">但是</span>): <span class="cn">我很想去，只是没有时间。</span></li>
+  </ul>
+</details>
+
+<nav id="nav">
+  <button data-s="s1" class="on">1️⃣ Scegli la parola giusta</button>
+  <button data-s="s2">2️⃣ Quale frase è giusta?</button>
+  <button data-s="s3">3️⃣ Ricostruisci la frase</button>
+</nav>
+
+<section id="s1" class="on">
+  <h2>1. Scegli la parola giusta</h2>
+  <p class="istr">Leggi la frase e scegli la parola che completa lo spazio.<br>Pinyin e traduzione sono lì solo se ti servono.</p>
+  <div class="prog" id="cProg"></div>
+  <div class="box" id="cBox">
+    <div class="frase cn" id="cFr"></div>
+    <div class="py" id="cPy"></div>
+    <div class="tr" id="cTr"></div>
+    <div class="tools"><button onclick="tgl(this,'cPy')">Pinyin</button><button onclick="tgl(this,'cTr')">Traduzione</button><button onclick="say(cFull())">🔊 Ascolta</button></div>
+    <div class="opts cn" id="cOpts"></div>
+    <div class="fb" id="cFb"></div>
+    <button class="btn" onclick="nextC()">Avanti ➜</button>
+  </div>
+  <div class="fine" id="cFine"></div>
+</section>
+
+<section id="s2">
+  <h2>2. Quale frase è giusta?</h2>
+  <p class="istr">Leggi la frase in italiano e scegli la frase cinese corretta.<br>Attenzione alla posizione di 不但, 于, 来 e 只是!</p>
+  <div class="prog" id="qProg"></div>
+  <div class="box" id="qBox">
+    <div class="itq" id="qIt"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="fb" id="qFb"></div>
+    <div class="spieg" id="qSp"></div>
+    <button class="btn" onclick="nextQ()">Avanti ➜</button>
+  </div>
+  <div class="fine" id="qFine"></div>
+</section>
+
+<section id="s3">
+  <h2>3. Ricostruisci la frase</h2>
+  <p class="istr">Clicca sui pezzi nell'ordine giusto (clic su un pezzo già messo per toglierlo), poi "Controlla".<br>"Pinyin" mostra il pinyin sotto ogni pezzo, "Traduzione" la frase in italiano.</p>
+  <div class="prog" id="oProg"></div>
+  <div class="box" id="oBox">
+    <div class="tools"><button id="oPyB" onclick="oPy()">Pinyin</button><button onclick="tgl(this,'oTr')">Traduzione</button></div>
+    <div class="tr" id="oTr"></div>
+    <div class="line cn" id="oLine"></div>
+    <div class="bank cn" id="oBank"></div>
+    <button class="btn" onclick="checkO()">Controlla</button>
+    <button class="btn light" onclick="solO()">Soluzione</button>
+    <button class="btn light" onclick="nextO()">Avanti ➜</button>
+    <div class="fb" id="oFb"></div>
+  </div>
+  <div class="fine" id="oFine"></div>
+</section>
+
+<div class="invia" id="invia">
+  <h2 style="color:var(--bordeaux)">📤 Manda i compiti a Maja</h2>
+  <p>Le tue risposte restano salvate su questo telefono o computer: puoi chiudere la pagina e riprendere quando vuoi.<br>Quando hai finito, scrivi il tuo nome e premi il pulsante verde: scegli il gruppo <b>Compiti</b> (o la chat con Maja) e invia.</p>
+  <input id="nome" placeholder="Il tuo nome" autocomplete="name">
+  <div class="stato" id="stato"></div>
+  <button class="btn wa" onclick="mandaWA()">📤 Manda a Maja su WhatsApp</button>
+  <button class="btn light" onclick="copiaRisp()">📋 Copia le risposte</button>
+  <div><button class="mini" onclick="azzera()">Cancella tutto e ricomincia da capo</button></div>
+</div>
+
+<footer>Maja Jiejie · Chinese Academy</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const bravo=["太好了！","很好！","对了！","真棒！","不错！"];const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let score=0;const addPt=()=>{score++;$("score").textContent=score};
+let zhVoice=null;
+function loadVoice(){const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
+if("speechSynthesis" in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function say(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";if(zhVoice)u.voice=zhVoice;u.rate=.8;speechSynthesis.speak(u)}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(b.dataset.s).classList.add("on");window.scrollTo({top:0,behavior:"smooth"})});
+function tgl(b,id){const v=$(id).classList.toggle("vis");b.classList.toggle("on",v)}
+function resetTools(box){box.querySelectorAll(".tools button").forEach(b=>b.classList.remove("on"));box.querySelectorAll(".py,.tr").forEach(e=>e.classList.remove("vis"))}
+const vai=s=>document.querySelector('[data-s='+s+']').click();
+
+/* ---------- 1. SCEGLI LA PAROLA ---------- */
+const CH=[
+["这家饭馆＿便宜，而且很好吃。",["不但","只是","其中"],"Zhè jiā fànguǎn ___ piányi, érqiě hěn hǎochī.","Questo ristorante non solo è economico, ma è anche buonissimo."],
+["他不但会说汉语，＿还会说日语。",["而且","只是","于"],"Tā búdàn huì shuō Hànyǔ, ___ hái huì shuō Rìyǔ.","Non solo sa parlare cinese, ma sa anche parlare giapponese."],
+["不但我去，而且我妹妹＿去。",["也","于","来"],"Búdàn wǒ qù, érqiě wǒ mèimei ___ qù.","Non vado solo io, va anche mia sorella."],
+["他＿是我的老师，而且是我的好朋友。",["不但","只是","其中"],"Tā ___ shì wǒ de lǎoshī, érqiě shì wǒ de hǎo péngyou.","Non è solo il mio insegnante, è anche un mio caro amico."],
+["新宿舍不但有空调，＿还有Wifi。",["而且","只是","另外"],"Xīn sùshè búdàn yǒu kōngtiáo, ___ hái yǒu Wifi.","Il nuovo dormitorio non ha solo l'aria condizionata, ma anche il Wifi."],
+["我们学校＿1995年开始招收留学生。",["于","来","点"],"Wǒmen xuéxiào ___ yī jiǔ jiǔ wǔ nián kāishǐ zhāoshōu liúxuéshēng.","La nostra scuola ha cominciato ad ammettere studenti stranieri nel 1995."],
+["我出生＿罗马。",["于","来","会"],"Wǒ chūshēng ___ Luómǎ.","Sono nato/a a Roma."],
+["十年＿，她一直在这家公司工作。",["来","于","点"],"Shí nián ___, tā yìzhí zài zhè jiā gōngsī gōngzuò.","Da dieci anni lavora sempre in questa azienda."],
+["这几年＿，我的生活有了很大的变化。",["来","会","于"],"Zhè jǐ nián ___, wǒ de shēnghuó yǒule hěn dà de biànhuà.","In questi anni la mia vita è cambiata molto."],
+["明天上午有一个留学推介＿，你去吗？",["会","点","来"],"Míngtiān shàngwǔ yǒu yí ge liúxué tuījiè ___, nǐ qù ma?","Domani mattina c'è un incontro di presentazione sullo studio all'estero, ci vai?"],
+["今天下午三点我们有班＿。",["会","点","来"],"Jīntiān xiàwǔ sān diǎn wǒmen yǒu bān ___.","Oggi alle tre del pomeriggio abbiamo la riunione di classe."],
+["我校也是HSK的考＿。",["点","会","来"],"Wǒ xiào yě shì HSK de kǎo ___.","La nostra scuola è anche sede d'esame HSK."],
+["报名＿在一楼，请大家去那儿报名。",["点","会","来"],"Bàomíng ___ zài yī lóu, qǐng dàjiā qù nàr bàomíng.","Il punto iscrizioni è al primo piano: andate lì a iscrivervi."],
+["＿校于1988年开始招生。",["我","你","他"],"___ xiào yú yī jiǔ bā bā nián kāishǐ zhāoshēng.","La nostra scuola ammette studenti dal 1988."],
+["这件衣服很漂亮，＿有点儿贵。",["只是","不但","其中"],"Zhè jiàn yīfu hěn piàoliang, ___ yǒudiǎnr guì.","Questo vestito è molto bello, solo che è un po' caro."],
+["我很想参加你的生日聚会，＿那天我要出差。",["只是","而且","于"],"Wǒ hěn xiǎng cānjiā nǐ de shēngrì jùhuì, ___ nà tiān wǒ yào chūchāi.","Mi piacerebbe tanto venire alla tua festa, solo che quel giorno sono in trasferta."]
+];
+let ci=0,cFirst=true,cDone=false,cOk=0;
+const cFull=()=>CH[ci][0].replace("＿",CH[ci][1][0]);
+function drawC(){const q=CH[ci];cFirst=true;cDone=false;resetTools($("cBox"));
+ $("cProg").textContent=`Frase ${ci+1} di ${CH.length}`;
+ $("cFr").innerHTML=q[0].replace("＿",'<span class="blank" id="cBl">　</span>');
+ $("cPy").textContent=q[2];$("cTr").textContent=q[3];$("cFb").textContent="";$("cOpts").innerHTML="";
+ shuffle(q[1].map((t,i)=>({t,ok:i===0}))).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;
+  b.onclick=()=>{if(cDone||b.disabled)return;if(!R.c[ci]){R.c[ci]={d:o.t,ok:o.ok};salva()}
+   if(o.ok){b.classList.add("ok");$("cBl").textContent=o.t;cDone=true;if(cFirst){addPt();cOk++}$("cFb").textContent=rnd(bravo);say(cFull())}
+   else{cFirst=false;b.classList.add("no","wrong");b.disabled=true;$("cFb").textContent="再试试！Riprova."}};
+  $("cOpts").appendChild(b)})}
+function nextC(){if(ci<CH.length-1){ci++;drawC();salva()}else{R.cFin=1;salva();$("cBox").style.display="none";$("cFine").style.display="block";
+ $("cFine").innerHTML=`🎉 <b>完成了！</b><br>Giuste al primo tentativo: <b>${cOk} su ${CH.length}</b><br><br><button class="btn" onclick="ci=0;cOk=0;R.cFin=0;salva();$('cFine').style.display='none';$('cBox').style.display='block';drawC()">🔄 Ricomincia</button> <button class="btn light" onclick="vai('s2')">Vai all'esercizio 2 ➜</button>`}}
+
+/* ---------- 2. QUALE FRASE È GIUSTA ---------- */
+const QS=[
+["Non solo parla cinese, ma lo parla anche bene.","他不但会说汉语，而且说得很好。","不但他会说汉语，而且说得很好。","Tā búdàn huì shuō Hànyǔ, érqiě shuō de hěn hǎo.","Il soggetto è lo stesso (他): 不但 va <b>dopo</b> il soggetto."],
+["Non va solo lui, andiamo anche noi.","不但他去，而且我们也去。","他不但去，而且我们也去。","Búdàn tā qù, érqiě wǒmen yě qù.","I soggetti sono diversi (他 / 我们): 不但 va <b>prima</b> del soggetto."],
+["Non piace solo a me, piace anche a mio marito.","不但我喜欢，而且我丈夫也喜欢。","我不但喜欢，而且我丈夫也喜欢。","Búdàn wǒ xǐhuan, érqiě wǒ zhàngfu yě xǐhuan.","Soggetti diversi (我 / 我丈夫): 不但 va <b>prima</b> del soggetto."],
+["Questa città non solo è bella, ma è anche pulita.","这个城市不但很漂亮，而且很干净。","不但这个城市很漂亮，而且很干净。","Zhège chéngshì búdàn hěn piàoliang, érqiě hěn gānjìng.","Stesso soggetto (这个城市): 不但 va <b>dopo</b> il soggetto."],
+["Non sono venuti solo i compagni, è venuto anche l'insegnante.","不但同学们来了，而且老师也来了。","同学们不但来了，而且老师也来了。","Búdàn tóngxuémen lái le, érqiě lǎoshī yě lái le.","Soggetti diversi (同学们 / 老师): 不但 va <b>prima</b> del soggetto, e dopo 而且 c'è 也."],
+["La nostra scuola ha cominciato ad ammettere studenti nel 1988.","我校于1988年开始招生。","我校1988年于开始招生。","Wǒ xiào yú yī jiǔ bā bā nián kāishǐ zhāoshēng.","于 si mette <b>prima</b> dell'espressione di tempo: 于 + 1988年."],
+["Sono nato/a nel 1990.","我出生于1990年。","我于出生1990年。","Wǒ chūshēng yú yī jiǔ jiǔ líng nián.","Con 出生 si dice 出生于 + anno / luogo."],
+["Da cinque anni studio sempre cinese.","五年来，我一直在学汉语。","来五年，我一直在学汉语。","Wǔ nián lái, wǒ yìzhí zài xué Hànyǔ.","来 va <b>dopo</b> la durata: 五年来 = negli ultimi cinque anni fino a oggi."],
+["Questo ristorante è buono, solo che è un po' lontano.","这家饭馆很好，只是有点儿远。","只是这家饭馆很好，有点儿远。","Zhè jiā fànguǎn hěn hǎo, zhǐshì yǒudiǎnr yuǎn.","只是 apre la <b>seconda</b> parte della frase, quella che aggiunge il limite."],
+["Domani c'è un incontro di presentazione nella nostra scuola.","明天我校有一个推介会。","明天我校有一个会推介。","Míngtiān wǒ xiào yǒu yí ge tuījièhuì.","会 nel senso di \"incontro\" va <b>alla fine</b>: 推介会, 班会, 研讨会."]
+];
+let qi=0,qFirst=true,qDone=false,qOk=0;
+function drawQ(){const q=QS[qi];qFirst=true;qDone=false;
+ $("qProg").textContent=`Frase ${qi+1} di ${QS.length}`;$("qIt").textContent="🇮🇹 "+q[0];$("qFb").textContent="";
+ $("qSp").classList.remove("vis");$("qSp").innerHTML=`<b>${q[3]}</b><br>${q[4]}`;$("qOpts").innerHTML="";
+ shuffle([{t:q[1],ok:true},{t:q[2],ok:false}]).forEach(o=>{const b=document.createElement("button");b.className="opt cnq";b.textContent=o.t;
+  b.onclick=()=>{if(qDone||b.disabled)return;if(!R.q[qi]){R.q[qi]={d:o.t,ok:o.ok};salva()}
+   if(o.ok){b.classList.add("ok");qDone=true;if(qFirst){addPt();qOk++}$("qFb").textContent=rnd(bravo);$("qSp").classList.add("vis");say(q[1])}
+   else{qFirst=false;b.classList.add("no","wrong");b.disabled=true;$("qFb").textContent="再试试！Riprova."}};
+  $("qOpts").appendChild(b)})}
+function nextQ(){if(qi<QS.length-1){qi++;drawQ();salva()}else{R.qFin=1;salva();$("qBox").style.display="none";$("qFine").style.display="block";
+ $("qFine").innerHTML=`🎉 <b>完成了！</b><br>Giuste al primo tentativo: <b>${qOk} su ${QS.length}</b><br><br><button class="btn" onclick="qi=0;qOk=0;R.qFin=0;salva();$('qFine').style.display='none';$('qBox').style.display='block';drawQ()">🔄 Ricomincia</button> <button class="btn light" onclick="vai('s3')">Vai all'esercizio 3 ➜</button>`}}
+
+/* ---------- 3. RICOSTRUISCI ---------- */
+const OR=[
+[[["这所大学","Zhè suǒ dàxué"],["不但","búdàn"],["专业多，","zhuānyè duō,"],["而且","érqiě"],["活动丰富。","huódòng fēngfù."]],"Questa università non solo ha tanti corsi di laurea, ma anche tante attività."],
+[[["不但","Búdàn"],["我","wǒ"],["报名了，","bàomíng le,"],["而且","érqiě"],["我朋友","wǒ péngyou"],["也报名了。","yě bàomíng le."]],"Non mi sono iscritto solo io, si è iscritto anche il mio amico."],
+[[["他","Tā"],["不但","búdàn"],["会做中国菜，","huì zuò Zhōngguó cài,"],["而且","érqiě"],["做得很好吃。","zuò de hěn hǎochī."]],"Non solo sa cucinare cinese, ma cucina anche benissimo."],
+[[["我校","Wǒ xiào"],["于","yú"],["2000年","èr líng líng líng nián"],["开始","kāishǐ"],["招收留学生。","zhāoshōu liúxuéshēng."]],"La nostra scuola ha cominciato ad ammettere studenti stranieri nel 2000."],
+[[["二十年来，","Èrshí nián lái,"],["他","tā"],["一直","yìzhí"],["在这儿","zài zhèr"],["工作。","gōngzuò."]],"Da vent'anni lavora sempre qui.",["他二十年来一直在这儿工作"]],
+[[["我很想去，","Wǒ hěn xiǎng qù,"],["只是","zhǐshì"],["最近","zuìjìn"],["太忙了。","tài máng le."]],"Mi piacerebbe molto andarci, solo che ultimamente sono troppo occupato/a."],
+[[["明天下午","Míngtiān xiàwǔ"],["我们","wǒmen"],["有一个","yǒu yí ge"],["留学推介会。","liúxué tuījièhuì."]],"Domani pomeriggio abbiamo un incontro di presentazione sullo studio all'estero.",["我们明天下午有一个留学推介会"]],
+[[["我们学校","Wǒmen xuéxiào"],["也是","yě shì"],["HSK的","HSK de"],["考点。","kǎodiǎn."]],"La nostra scuola è anche sede d'esame HSK."]
+];
+let oi=0,oDone=false,oFirst=true,oOk=0;
+const clean=s=>s.replace(/[，。！？,.!?\s]/g,"");
+function oPy(){const v=$("oBox").classList.toggle("showpy");$("oPyB").classList.toggle("on",v)}
+function pz(c){const s=document.createElement("span");s.className="pz";const py=c[1].replace(/[.,!?]$/,"");
+ s.innerHTML=`${c[0].replace(/[，。！？]/g,"")}<small>${py}</small>`;s.dataset.t=c[0];
+ s.onclick=()=>{if(oDone)return;(s.parentNode.id==="oBank"?$("oLine"):$("oBank")).appendChild(s)};return s}
+function drawO(){const o=OR[oi];oDone=false;oFirst=true;
+ $("oBox").classList.remove("showpy");resetTools($("oBox"));
+ $("oProg").textContent=`Frase ${oi+1} di ${OR.length}`;$("oTr").textContent="🇮🇹 "+o[1];$("oFb").textContent="";
+ $("oLine").innerHTML="";$("oLine").classList.remove("ok");$("oBank").innerHTML="";
+ let p=shuffle(o[0]);while(p.map(x=>x[0]).join("")===o[0].map(x=>x[0]).join(""))p=shuffle(o[0]);
+ p.forEach(c=>$("oBank").appendChild(pz(c)))}
+const giusta=(o,t)=>t===clean(o[0].map(x=>x[0]).join(""))||(o[2]||[]).map(clean).includes(t);
+function checkO(){if(oDone)return;const o=OR[oi];
+ if($("oBank").children.length){$("oFb").textContent="Mancano ancora dei pezzi!";return}
+ const t=clean([...$("oLine").children].map(x=>x.dataset.t).join(""));
+ if(!R.o[oi]){R.o[oi]={d:[...$("oLine").children].map(x=>x.dataset.t).join(" "),ok:giusta(o,t)};salva()}
+ if(giusta(o,t)){oDone=true;$("oLine").classList.add("ok");if(oFirst){addPt();oOk++}$("oFb").textContent=rnd(bravo);say(t)}
+ else{oFirst=false;$("oLine").classList.add("wrong");setTimeout(()=>$("oLine").classList.remove("wrong"),400);$("oFb").textContent="Non ancora… riprova!"}}
+function solO(){const o=OR[oi];if(!R.o[oi]){R.o[oi]={d:"(ha guardato la soluzione)",ok:false};salva()}oDone=true;oFirst=false;$("oBank").innerHTML="";$("oLine").innerHTML="";o[0].forEach(c=>$("oLine").appendChild(pz(c)));$("oLine").classList.add("ok");$("oFb").textContent="Ecco la soluzione: leggila ad alta voce!";say(o[0].map(x=>x[0]).join(""))}
+function nextO(){if(oi<OR.length-1){oi++;drawO();salva()}else{R.oFin=1;salva();$("oBox").style.display="none";$("oFine").style.display="block";
+ $("oFine").innerHTML=`🎉 <b>完成了！</b><br>Frasi giuste al primo tentativo: <b>${oOk} su ${OR.length}</b><br><br><button class="btn" onclick="oi=0;oOk=0;R.oFin=0;salva();$('oFine').style.display='none';$('oBox').style.display='block';drawO()">🔄 Ricomincia</button>`}}
+
+/* ---------- SALVATAGGIO E INVIO ---------- */
+function salva(){Object.assign(R,{ci,qi,oi,cOk,qOk,oOk,score});try{localStorage.setItem(CHIAVE,JSON.stringify(R))}catch(e){}aggStato()}
+const fatte=a=>a.filter(Boolean).length;
+function aggStato(){const tot=CH.length+QS.length+OR.length,f=fatte(R.c)+fatte(R.q)+fatte(R.o);
+ $("stato").textContent=`Es. 1: ${fatte(R.c)}/${CH.length} · Es. 2: ${fatte(R.q)}/${QS.length} · Es. 3: ${fatte(R.o)}/${OR.length}`+(f===tot?" ✅ tutto fatto!":"")}
+function nonF(A,r,s){const n=A.map((_,i)=>i+1).filter(i=>!r[i-1]);if(n.length)s.push("⬜ Non fatte: "+n.join(", "))}
+function testoRisp(){const nome=$("nome").value.trim()||"(nome?)";const s=[`📚 Compiti ${TITOLO} — ${nome}`,""];
+ const riga=(lab,arr,tot)=>s.push(`${lab}: ${arr.filter(x=>x&&x.ok).length} giuste al primo tentativo su ${fatte(arr)} fatte (totale ${tot})`);
+ riga("1️⃣ Scegli la parola giusta",R.c,CH.length);
+ CH.forEach((q,i)=>{const r=R.c[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${q[0].replace("＿","["+r.d+"]")} → giusta: ${q[1][0]}`);});nonF(CH,R.c,s);
+ s.push("");riga("2️⃣ Quale frase è giusta?",R.q,QS.length);
+ QS.forEach((q,i)=>{const r=R.q[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ha scelto: ${r.d} → giusta: ${q[1]}`);});nonF(QS,R.q,s);
+ s.push("");riga("3️⃣ Ricostruisci la frase",R.o,OR.length);
+ OR.forEach((q,i)=>{const r=R.o[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${r.d} → giusta: ${q[0].map(x=>x[0]).join("")}`);});nonF(OR,R.o,s);
+ return s.join("\n")}
+function mandaWA(){if(!$("nome").value.trim()){$("nome").focus();$("stato").textContent="Scrivi prima il tuo nome 🙂";return}
+ window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(testoRisp()),"_blank")}
+function copiaRisp(){const t=testoRisp();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("stato").textContent="Copiato! Incollalo nel gruppo Compiti su WhatsApp.").catch(()=>prompt("Copia questo testo:",t))}
+function azzera(){if(!confirm("Vuoi cancellare tutte le risposte e ricominciare?"))return;try{localStorage.removeItem(CHIAVE)}catch(e){}location.reload()}
+const CHIAVE="maja-compiti-"+location.pathname,TITOLO="Parliamo cinese 3 · Lezione 2A · grammatica";
+let R={c:[],q:[],o:[]};
+try{const x=JSON.parse(localStorage.getItem(CHIAVE)||"null");if(x&&x.c&&x.q)R=x}catch(e){}
+try{$("nome").value=localStorage.getItem("maja-nome")||""}catch(e){}
+$("nome").addEventListener("input",()=>{try{localStorage.setItem("maja-nome",$("nome").value)}catch(e){}});
+ci=Math.min(R.ci||0,CH.length-1);cOk=R.cOk||0;qi=Math.min(R.qi||0,QS.length-1);qOk=R.qOk||0;oi=Math.min(R.oi||0,OR.length-1);oOk=R.oOk||0;
+score=R.score||0;$("score").textContent=score;
+drawC();if(R.cFin)nextC();
+drawQ();if(R.qFin)nextQ();
+drawO();if(R.oFin)nextO();
+aggStato();
+</script>
+<script src="../voce.js"></script>
+</body>
+</html>
