@@ -48,6 +48,7 @@ footer{text-align:center;color:var(--tenue);font-size:13px;margin-top:34px}
 .compito{font-size:17px;font-weight:600;white-space:pre-line}
 .compito small{display:block;color:var(--tenue);font-weight:600;font-size:13px;margin-bottom:4px}
 .btn.wa{background:#25d366;color:#fff}
+.btn.meet{background:#1a73e8;color:#fff;margin:14px 0 4px}
 .btn.cr{background:#1e8e3e;color:#fff}
 .btn.wa.chiaro{background:#fff;color:#128c4a;border:2px solid #25d366}
 .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
@@ -107,6 +108,7 @@ a.mat:after{content:"→";color:var(--rosso)}
     </div>
     <div class="agg" id="agg"></div>
   </div>
+  <a class="btn meet" id="meet" target="_blank" rel="noopener" hidden>🎥 Entra in lezione (Google Meet)</a>
   <div id="avviso"></div>
 
   <h2 id="h-comp">Compiti da fare</h2>
@@ -148,7 +150,7 @@ a.mat:after{content:"→";color:var(--rosso)}
 const DATI_APERTI = {
  "nome": "Jacopo",
  "rimanenti": 22,
- "aggiornata": "8 dicembre 2026",
+ "aggiornata": "11 dicembre 2026",
  "compiti": {
   "data": "04/12/2026",
   "testo": "Scrivere in caratteri almeno 5 frasi con le parole nuove della lezione 3 del libro HSK2 3.0 (我想去西安旅游). L'ordine dei tratti è nei materiali qui sotto (\"HSK2 3.0 · Ordine dei tratti lezione 3\")."
@@ -192,7 +194,8 @@ const DATI_APERTI = {
    }
   ]
  },
- "corso": "HSK2 3.0 · corso di gruppo"
+ "corso": "HSK2 3.0 · corso di gruppo",
+ "meet": "https://meet.google.com/jij-kdcu-qet"
 };
 /*DATI-FINE*/
 const $ = id => document.getElementById(id);
@@ -203,6 +206,7 @@ $("num").textContent = r;
 $("sub").textContent = (r === 1 ? "lezione" : "lezioni") + (DATI.durata ? " da " + DATI.durata + " minuti" : "");
 $("lanterne").innerHTML = "<span></span>".repeat(Math.max(0, Math.min(r, 20)));
 $("agg").textContent = "Aggiornata il " + DATI.aggiornata;
+if (DATI.meet) { $("meet").href = DATI.meet; $("meet").hidden = false; }
 if (r <= 0) { $("avviso").innerHTML = '<div class="avviso zero">Le lezioni del pacchetto sono finite: se vuoi continuare, in fondo alla pagina trovi come rinnovare 🧧</div>'; }
 else if (r === 1) { $("avviso").innerHTML = '<div class="avviso">Resta solo 1 lezione: se vuoi continuare, in fondo alla pagina trovi come rinnovare 🏮</div>'; }
 const P = DATI.pagamento;
