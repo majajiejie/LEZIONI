@@ -125,8 +125,9 @@ footer{text-align:center;color:#fff;padding:10px 0 30px;font-weight:600;opacity:
 <!-- 1 MEMORY -->
 <section id="s1" class="on">
   <h2>Memory delle parole</h2>
-  <p class="istr">Gira due carte: trova la coppia <b>carattere ↔ significato</b>.</p>
+  <p class="istr">Gira due carte: trova la coppia <b>carattere ↔ significato</b>. In 4 partite ci sono tutte le 31 parole della lezione.</p>
   <p class="center" style="margin-bottom:14px"><button class="btn sol2" onclick="solveMemory()">👀 Soluzione</button> <button class="btn light" onclick="initMemory()">🔄 Nuova partita</button></p>
+  <div class="tabs" id="memTabs"></div>
   <div class="grid" id="memGrid"></div>
   <div class="fb" id="memFb"></div>
 </section>
@@ -134,7 +135,7 @@ footer{text-align:center;color:#fff;padding:10px 0 30px;font-weight:600;opacity:
 <!-- 2 QUIZ -->
 <section id="s2">
   <h2>Quiz dei caratteri</h2>
-  <p class="istr">Significato, carattere e toni giusti: 12 domande. Premi 🔊 per ascoltare.</p>
+  <p class="istr">Significato, carattere e toni giusti: 31 domande, una per ogni parola della lezione. Premi 🔊 per ascoltare.</p>
   <div class="prog" id="qProg"></div>
   <div class="qbox" id="qBox"></div>
   <div class="fb" id="qFb"></div>
@@ -221,9 +222,13 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
  window.scrollTo({top:$("nav").offsetTop-10,behavior:"smooth"})});
 
 /* ---------- 1 MEMORY ---------- */
+let memPart=0;
+function renderMemTabs(){
+ $("memTabs").innerHTML=Array.from({length:Math.ceil(W.length/8)},(_,i)=>`<button class="${i===memPart?"on":""}" data-p="${i}">Parole ${i*8+1}–${Math.min(i*8+8,W.length)}</button>`).join("");
+ $("memTabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{memPart=+b.dataset.p;initMemory()})}
 let memOpen=[],memLock=false,memPairs=0,memPick=[];
 function initMemory(){
- const pick=shuffle(W).slice(0,8);memPick=pick;memPairs=0;memOpen=[];
+ const pick=W.slice(memPart*8,memPart*8+8);memPick=pick;renderMemTabs();memPairs=0;memOpen=[];memLock=false;
  const cards=shuffle(pick.flatMap((w,i)=>[{id:i,t:w[0],cn:1,w},{id:i,t:w[2],cn:0,w}]));
  $("memGrid").innerHTML="";$("memFb").textContent="";
  cards.forEach(c=>{const d=document.createElement("div");d.className="card";d.innerHTML='<span class="back">?</span>';
@@ -232,9 +237,9 @@ function initMemory(){
    if(memOpen.length===2){const[a,b]=memOpen;
     if(a.c.id===b.c.id){a.d.classList.add("done");b.d.classList.add("done");memOpen=[];memPairs++;addStar();
      $("memFb").innerHTML=`<span class="cn">${a.c.w[0]}</span> ${a.c.w[1]} = ${a.c.w[2]} ✅`;
-     if(memPairs===8)$("memFb").innerHTML='<span class="cn">太棒了！</span> Tutte le coppie trovate! 🎉'}
+     if(memPairs===memPick.length)$("memFb").innerHTML='<span class="cn">太棒了！</span> Tutte le coppie trovate! 🎉'}
     else{memLock=true;a.d.classList.add("wrong");b.d.classList.add("wrong");
-     setTimeout(()=>{[a,b].forEach(x=>{x.d.className="card";x.d.innerHTML='<span class="back">?</span>'});memOpen=[];memLock=false},900)}}};
+     setTimeout(()=>{[a,b].forEach(x=>{x.d.className="card";x.d.innerHTML='<span class="back">?</span>'});if(memOpen[0]===a){memOpen=[];memLock=false}},900)}}};
   $("memGrid").appendChild(d)})}
 initMemory();
 function solveMemory(){
@@ -252,7 +257,7 @@ function wrongTone(p){
   if(!done)continue;s[i]=x;const r=s.join("");if(r!==p.replace(/ /g,""))return r}
  return null}
 let qList=[],qi=0,qScore=0;
-function initQuiz(){qList=shuffle(W).slice(0,12).map((w,i)=>({w,type:i%3}));qi=0;qScore=0;showQ()}
+function initQuiz(){qList=shuffle(W).map((w,i)=>({w,type:i%3}));qi=0;qScore=0;showQ()}
 function showQ(){
  $("qFb").textContent="";
  if(qi>=qList.length){$("qProg").textContent="";$("qBox").innerHTML=`<div class="qmain cn">加油！</div><p style="font-size:1.2rem">Hai fatto <b>${qScore}/${qList.length}</b></p><p style="margin-top:14px"><button class="btn" onclick="initQuiz()">🔄 Gioca ancora</button></p>`;return}
@@ -276,8 +281,8 @@ function showQ(){
 initQuiz();
 
 /* ---------- 3 COMPLETA ---------- */
-const FILL={"Testo 1": [["上次那", "份", "工作他只做了两个月。", "Il lavoro precedente l'ha fatto solo per due mesi."], ["他", "以为", "新工作比以前的好，没想到还没有以前好。", "Credeva che il nuovo lavoro fosse migliore, invece è peggio di prima."], ["不要太着急", "赚", "钱，多学习才是最重要的。", "Non avere troppa fretta di guadagnare: imparare tanto è la cosa più importante."], ["别", "提", "了，我不想再说这件事。", "Lascia perdere, non voglio più parlarne."], ["我", "完全", "不明白他的意思。", "Non capisco per niente cosa vuole dire."]], "Testo 2": [["那份", "调查", "还要多长时间才能做完？", "Quanto tempo ci vuole ancora per finire quell'indagine?"], ["按", "原来", "的计划应该是两周。", "Secondo il piano originale dovevano essere due settimane."], ["我们可以", "提前", "完成。", "Possiamo finire in anticipo."], ["我", "保证", "周末做完。", "Prometto che lo finisco entro il fine settimana."], ["他把当天", "计划", "要做的事情写在笔记本上。", "Scrive sul quaderno le cose che ha in programma di fare quel giorno."], ["这样可以", "提醒", "自己安排好时间。", "Così si ricorda di organizzare bene il tempo."], ["我的房间太", "乱", "了。", "La mia camera è troppo in disordine."]], "Testo 3": [["他在上海做", "生意", "。", "Fa affari a Shanghai."], ["我们和那个公司的生意终于", "谈", "成了。", "L'affare con quella società finalmente è andato in porto."], ["做生意", "并", "不容易。", "Fare affari non è affatto facile."], ["万事开头难，重要的是要多", "积累", "经验。", "Ogni inizio è difficile: l'importante è accumulare esperienza."], ["他有很多工作", "经验", "。", "Ha molta esperienza di lavoro."], ["别担心，", "一切", "都会好的。", "Non preoccuparti, andrà tutto bene."]], "Testi 4 e 5": [["我们今年的工作都已经", "按照", "计划完成了。", "Abbiamo già finito tutto il lavoro di quest'anno secondo il piano."], ["因为大家", "按时", "完成了工作，公司很高兴。", "Siccome tutti hanno finito il lavoro in tempo, l'azienda è contenta."], ["公司决定这个月给每人多发三千元", "奖金", "。", "L'azienda ha deciso di dare a ognuno un bonus di 3000 yuan questo mese."], ["他的", "工资", "不太高。", "Il suo stipendio non è molto alto."], ["要学习与同事交流的", "方法", "。", "Bisogna imparare il modo di comunicare con i colleghi."], ["读书可以积累", "知识", "。", "Leggendo si accumulano conoscenze."], ["下大雨了，我", "不得不", "坐出租车。", "Piove forte, devo per forza prendere il taxi."], ["他忙得", "甚至", "没有时间吃饭。", "È così impegnato che non ha nemmeno il tempo di mangiare."], ["最需要的就是对工作的", "责任", "心。", "La cosa più necessaria è il senso di responsabilità verso il lavoro."], ["祝你一切", "顺利", "！", "Ti auguro che tutto vada bene!"], ["非常", "感谢", "大家的帮助。", "Grazie mille a tutti per l'aiuto."], ["我告诉你一个好", "消息", "。", "Ti do una bella notizia."]]};
-const FPY={"Testo 1": [["Shàng cì nà", "gōngzuò tā zhǐ zuò le liǎng ge yuè."], ["Tā", "xīn gōngzuò bǐ yǐqián de hǎo, méi xiǎngdào hái méiyǒu yǐqián hǎo."], ["Búyào tài zháojí", "qián, duō xuéxí cái shì zuì zhòngyào de."], ["Bié", "le, wǒ bù xiǎng zài shuō zhè jiàn shì."], ["Wǒ", "bù míngbai tā de yìsi."]], "Testo 2": [["Nà fèn", "hái yào duō cháng shíjiān cái néng zuòwán?"], ["Àn", "de jìhuà yīnggāi shì liǎng zhōu."], ["Wǒmen kěyǐ", "wánchéng."], ["Wǒ", "zhōumò zuòwán."], ["Tā bǎ dàngtiān", "yào zuò de shìqing xiě zài bǐjìběn shang."], ["Zhèyàng kěyǐ", "zìjǐ ānpái hǎo shíjiān."], ["Wǒ de fángjiān tài", "le."]], "Testo 3": [["Tā zài Shànghǎi zuò", "."], ["Wǒmen hé nàge gōngsī de shēngyi zhōngyú", "chéng le."], ["Zuò shēngyi", "bù róngyì."], ["Wànshì kāitóu nán, zhòngyào de shì yào duō", "jīngyàn."], ["Tā yǒu hěn duō gōngzuò", "."], ["Bié dānxīn,", "dōu huì hǎo de."]], "Testi 4 e 5": [["Wǒmen jīnnián de gōngzuò dōu yǐjīng", "jìhuà wánchéng le."], ["Yīnwèi dàjiā", "wánchéng le gōngzuò, gōngsī hěn gāoxìng."], ["Gōngsī juédìng zhège yuè gěi měi rén duō fā sānqiān yuán", "."], ["Tā de", "bú tài gāo."], ["Yào xuéxí yǔ tóngshì jiāoliú de", "."], ["Dúshū kěyǐ jīlěi", "."], ["Xià dà yǔ le, wǒ", "zuò chūzūchē."], ["Tā máng de", "méiyǒu shíjiān chī fàn."], ["Zuì xūyào de jiù shì duì gōngzuò de", "xīn."], ["Zhù nǐ yíqiè", "!"], ["Fēicháng", "dàjiā de bāngzhù."], ["Wǒ gàosu nǐ yí ge hǎo", "."]]};
+const FILL={"Testo 1": [["上次那", "份", "工作他只做了两个月。", "Il lavoro precedente l'ha fatto solo per due mesi."], ["他", "以为", "新工作比以前的好，没想到还没有以前好。", "Credeva che il nuovo lavoro fosse migliore, invece è peggio di prima."], ["不要太着急", "赚", "钱，多学习才是最重要的。", "Non avere troppa fretta di guadagnare: imparare tanto è la cosa più importante."], ["别", "提", "了，我不想再说这件事。", "Lascia perdere, non voglio più parlarne."], ["我", "完全", "不明白他的意思。", "Non capisco per niente cosa vuole dire."]], "Testo 2": [["那份", "调查", "还要多长时间才能做完？", "Quanto tempo ci vuole ancora per finire quell'indagine?"], ["按", "原来", "的计划应该是两周。", "Secondo il piano originale dovevano essere due settimane."], ["我们可以", "提前", "完成。", "Possiamo finire in anticipo."], ["我", "保证", "周末做完。", "Prometto che lo finisco entro il fine settimana."], ["他把当天", "计划", "要做的事情写在笔记本上。", "Scrive sul quaderno le cose che ha in programma di fare quel giorno."], ["这样可以", "提醒", "自己安排好时间。", "Così si ricorda di organizzare bene il tempo."], ["我的房间太", "乱", "了。", "La mia camera è troppo in disordine."]], "Testo 3": [["他在上海做", "生意", "。", "Fa affari a Shanghai."], ["我们和那个公司的生意终于", "谈", "成了。", "L'affare con quella società finalmente è andato in porto."], ["做生意", "并", "不容易。", "Fare affari non è affatto facile."], ["万事开头难，重要的是要多", "积累", "经验。", "Ogni inizio è difficile: l'importante è accumulare esperienza."], ["他有很多工作", "经验", "。", "Ha molta esperienza di lavoro."], ["别担心，", "一切", "都会好的。", "Non preoccuparti, andrà tutto bene."]], "Testi 4 e 5": [["我们今年的工作都已经", "按照", "计划完成了。", "Abbiamo già finito tutto il lavoro di quest'anno secondo il piano."], ["因为大家", "按时", "完成了工作，公司很高兴。", "Siccome tutti hanno finito il lavoro in tempo, l'azienda è contenta."], ["公司决定这个月给每人多发三千元", "奖金", "。", "L'azienda ha deciso di dare a ognuno un bonus di 3000 yuan questo mese."], ["他的", "工资", "不太高。", "Il suo stipendio non è molto alto."], ["要学习与同事交流的", "方法", "。", "Bisogna imparare il modo di comunicare con i colleghi."], ["读书可以积累", "知识", "。", "Leggendo si accumulano conoscenze."], ["下大雨了，我", "不得不", "坐出租车。", "Piove forte, devo per forza prendere il taxi."], ["他忙得", "甚至", "没有时间吃饭。", "È così impegnato che non ha nemmeno il tempo di mangiare."], ["最需要的就是对工作的", "责任", "心。", "La cosa più necessaria è il senso di responsabilità verso il lavoro."], ["祝你一切", "顺利", "！", "Ti auguro che tutto vada bene!"], ["非常", "感谢", "大家的帮助。", "Grazie mille a tutti per l'aiuto."], ["我告诉你一个好", "消息", "。", "Ti do una bella notizia."], ["他终于", "成功", "了，大家都为他高兴。", "Alla fine ce l'ha fatta: sono tutti contenti per lui."]]};
+const FPY={"Testo 1": [["Shàng cì nà", "gōngzuò tā zhǐ zuò le liǎng ge yuè."], ["Tā", "xīn gōngzuò bǐ yǐqián de hǎo, méi xiǎngdào hái méiyǒu yǐqián hǎo."], ["Búyào tài zháojí", "qián, duō xuéxí cái shì zuì zhòngyào de."], ["Bié", "le, wǒ bù xiǎng zài shuō zhè jiàn shì."], ["Wǒ", "bù míngbai tā de yìsi."]], "Testo 2": [["Nà fèn", "hái yào duō cháng shíjiān cái néng zuòwán?"], ["Àn", "de jìhuà yīnggāi shì liǎng zhōu."], ["Wǒmen kěyǐ", "wánchéng."], ["Wǒ", "zhōumò zuòwán."], ["Tā bǎ dàngtiān", "yào zuò de shìqing xiě zài bǐjìběn shang."], ["Zhèyàng kěyǐ", "zìjǐ ānpái hǎo shíjiān."], ["Wǒ de fángjiān tài", "le."]], "Testo 3": [["Tā zài Shànghǎi zuò", "."], ["Wǒmen hé nàge gōngsī de shēngyi zhōngyú", "chéng le."], ["Zuò shēngyi", "bù róngyì."], ["Wànshì kāitóu nán, zhòngyào de shì yào duō", "jīngyàn."], ["Tā yǒu hěn duō gōngzuò", "."], ["Bié dānxīn,", "dōu huì hǎo de."]], "Testi 4 e 5": [["Wǒmen jīnnián de gōngzuò dōu yǐjīng", "jìhuà wánchéng le."], ["Yīnwèi dàjiā", "wánchéng le gōngzuò, gōngsī hěn gāoxìng."], ["Gōngsī juédìng zhège yuè gěi měi rén duō fā sānqiān yuán", "."], ["Tā de", "bú tài gāo."], ["Yào xuéxí yǔ tóngshì jiāoliú de", "."], ["Dúshū kěyǐ jīlěi", "."], ["Xià dà yǔ le, wǒ", "zuò chūzūchē."], ["Tā máng de", "méiyǒu shíjiān chī fàn."], ["Zuì xūyào de jiù shì duì gōngzuò de", "xīn."], ["Zhù nǐ yíqiè", "!"], ["Fēicháng", "dàjiā de bāngzhù."], ["Wǒ gàosu nǐ yí ge hǎo", "."], ["Tā zhōngyú", "le, dàjiā dōu wèi tā gāoxìng."]]};
 let fillPy=true;
 const wordPy=(w,first)=>{const x=W.find(v=>v[0]===w);let r=x?py(x):"";return first?r.charAt(0).toUpperCase()+r.slice(1):r};
 function pyLine(i){const [a,b]=FPY[fillKey][i];return `${a}${a?" ":""}<span class="pyslot" data-i="${i}">＿＿</span>${/^[.,?!]/.test(b)?"":" "}${b}`}
