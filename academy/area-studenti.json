@@ -16,54 +16,29 @@
    "n": 1,
    "tipo": "lessico",
    "titolo": "Saluti e come ti chiami",
-   "presentazioni": [
-    {
-     "nome": "Ciao!",
-     "url": "https://majajiejie.github.io/LEZIONI/yct1/lezione1-ni-hao.html"
-    },
-    {
-     "nome": "Come ti chiami?",
-     "url": "https://majajiejie.github.io/LEZIONI/yct1/lezione2-ni-jiao-shenme.html"
-    }
-   ],
-   "tratti": null,
-   "tratti_nota": "dentro la presentazione, nella parte ✍️ Tratti"
+   "tratti": "https://majajiejie.github.io/LEZIONI/academy/tratti-01.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-01.html"
   },
   {
    "n": 2,
    "tipo": "lessico",
    "titolo": "Numeri da 1 a 10",
-   "presentazioni": [],
-   "tratti": null
+   "tratti": "https://majajiejie.github.io/LEZIONI/academy/tratti-02.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-02.html"
   },
   {
    "n": 3,
    "tipo": "lessico",
    "titolo": "Pronomi",
-   "presentazioni": [
-    {
-     "nome": "I pronomi",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/pronomi.html"
-    },
-    {
-     "nome": "Giochi dei pronomi",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/giochi-dei-pronomi.html",
-     "gioco": true
-    }
-   ],
-   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-pronomi.html"
+   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-pronomi.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-03.html"
   },
   {
    "n": 4,
    "tipo": "lessico",
    "titolo": "Grande, piccolo, lungo, corto",
-   "presentazioni": [
-    {
-     "nome": "Grande e piccolo",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/grande-e-piccolo.html"
-    }
-   ],
-   "tratti": "https://majajiejie.github.io/LEZIONI/tratti-da-xiao-chang-duan.html"
+   "tratti": "https://majajiejie.github.io/LEZIONI/tratti-da-xiao-chang-duan.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-04.html"
   },
   {
    "n": 5,
@@ -71,25 +46,15 @@
    "titolo": "Freddo e caldo",
    "zh": "很",
    "py": "hěn",
-   "presentazioni": [
-    {
-     "nome": "La parola magica",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/parola-magica-hen.html"
-    }
-   ],
-   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-freddo-caldo-hen.html"
+   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-freddo-caldo-hen.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-05.html"
   },
   {
    "n": 6,
    "tipo": "lessico",
    "titolo": "Le emozioni",
-   "presentazioni": [
-    {
-     "nome": "Le emozioni",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/emozioni-wo-hen-gaoxing.html"
-    }
-   ],
-   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-emozioni.html"
+   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-emozioni.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-06.html"
   },
   {
    "n": 7,
@@ -97,20 +62,15 @@
    "titolo": "Dire di no",
    "zh": "不",
    "py": "bù",
-   "presentazioni": [],
-   "tratti": null
+   "tratti": "https://majajiejie.github.io/LEZIONI/academy/tratti-07.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-07.html"
   },
   {
    "n": 8,
    "tipo": "lessico",
    "titolo": "Le nazionalità",
-   "presentazioni": [
-    {
-     "nome": "Le nazionalità",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/nazionalita-wo-shi-yidali-ren.html"
-    }
-   ],
-   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-nazionalita.html"
+   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-nazionalita.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-08.html"
   },
   {
    "n": 9,
@@ -118,25 +78,15 @@
    "titolo": "Essere",
    "zh": "是",
    "py": "shì",
-   "presentazioni": [
-    {
-     "nome": "La parola magica",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/parola-magica-shi.html"
-    }
-   ],
-   "tratti": null
+   "tratti": "https://majajiejie.github.io/LEZIONI/academy/tratti-09.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-09.html"
   },
   {
    "n": 10,
    "tipo": "lessico",
    "titolo": "La famiglia",
-   "presentazioni": [
-    {
-     "nome": "La famiglia",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/famiglia.html"
-    }
-   ],
-   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-famiglia.html"
+   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-famiglia.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-10.html"
   },
   {
    "n": 11,
@@ -144,37 +94,22 @@
    "titolo": "Avere",
    "zh": "有",
    "py": "yǒu",
-   "presentazioni": [
-    {
-     "nome": "La parola magica",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/parola-magica-you.html"
-    }
-   ],
-   "tratti": null
+   "tratti": "https://majajiejie.github.io/LEZIONI/academy/tratti-11.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-11.html"
   },
   {
    "n": 12,
    "tipo": "lessico",
    "titolo": "Gli sport",
-   "presentazioni": [
-    {
-     "nome": "Gli sport",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/sport.html"
-    }
-   ],
-   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-sport.html"
+   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-sport.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-12.html"
   },
   {
    "n": 13,
    "tipo": "lessico",
    "titolo": "Le cose che mi piace fare",
-   "presentazioni": [
-    {
-     "nome": "Le cose che mi piace fare",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/attivita.html"
-    }
-   ],
-   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-attivita.html"
+   "tratti": "https://majajiejie.github.io/LEZIONI/lessico/tratti-attivita.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-13.html"
   },
   {
    "n": 14,
@@ -182,25 +117,15 @@
    "titolo": "Mi piace",
    "zh": "爱",
    "py": "ài",
-   "presentazioni": [
-    {
-     "nome": "La parola magica",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/parola-magica-ai.html"
-    }
-   ],
-   "tratti": null
+   "tratti": "https://majajiejie.github.io/LEZIONI/academy/tratti-14.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-14.html"
   },
   {
    "n": 15,
    "tipo": "lessico",
    "titolo": "Il cibo",
-   "presentazioni": [
-    {
-     "nome": "Il cibo",
-     "url": "https://majajiejie.github.io/LEZIONI/lessico/cibo.html"
-    }
-   ],
-   "tratti": null
+   "tratti": "https://majajiejie.github.io/LEZIONI/academy/tratti-15.html",
+   "gioco": "https://majajiejie.github.io/LEZIONI/academy/gioco-15.html"
   }
  ],
  "laboratori": [
@@ -216,5 +141,9 @@
    "icona": "🏮",
    "nome": "Cultura cinese"
   }
- ]
+ ],
+ "traguardo": {
+  "nome": "Panda apprendista",
+  "lezione": 15
+ }
 }

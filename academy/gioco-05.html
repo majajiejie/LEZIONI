@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Lezione 5 · Giochiamo · Chinese Academy</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
+<style>
+:root{--rosso:#e63946;--rosso2:#b51f2c;--giallo:#ffc93c;--giallo2:#f2a900;--verde:#2bb39a;--verde2:#1f8a76;--crema:#fff9ef;--ink:#2a1f1f;--soft:#6b5e5a}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#ffe3e6 0%,#fff1c9 55%,#d9f5ee 100%) fixed;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:22px 14px 50px}
+h1,h2{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.1;margin:0 0 .3em}
+.testa{text-align:center;margin-bottom:18px}
+.eyebrow{display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:800;padding:4px 16px;border-radius:999px;background:var(--giallo);transform:rotate(-2deg);margin-bottom:8px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);color:var(--rosso);text-shadow:2px 2px 0 var(--giallo)}
+.sotto{color:var(--soft);font-weight:700}
+.zh{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1rem;background:var(--rosso);color:#fff;border:0;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 var(--rosso2);cursor:pointer;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--rosso2)}
+.btn.verde{background:var(--verde);box-shadow:0 4px 0 var(--verde2)}
+.btn.giallo{background:var(--giallo);color:var(--ink);box-shadow:0 4px 0 var(--giallo2)}
+.btn.bianco{background:#fff;color:var(--ink);box-shadow:0 4px 0 #e7dccb}
+.piede{text-align:center;color:var(--soft);font-size:.9rem;margin-top:26px}
+
+.stelle{display:inline-block;background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.07);margin-top:6px}
+.scelta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.scelta .btn.attivo{outline:3px solid var(--ink)}
+.area{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 0 rgba(0,0,0,.06);min-height:320px}
+.istr{text-align:center;font-weight:800;margin-bottom:14px}
+.colonne{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tess{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:86px;margin-bottom:10px;background:var(--crema);border:3px solid #f0e2cc;border-radius:18px;padding:8px;cursor:pointer;font:inherit;color:inherit;transition:transform .15s}
+.tess:hover{transform:scale(1.03)}
+.tess .py{font-weight:800;font-size:.95rem;color:var(--rosso)}
+.tess .hz{font-size:1.9rem;line-height:1.15}
+.tess .em{font-size:2rem;line-height:1}
+.tess .tx{font-weight:800;font-size:.95rem}
+.tess.sel{border-color:var(--giallo);background:#fff4d1}
+.tess.ok{border-color:var(--verde);background:#d9f5ee;cursor:default;opacity:.65}
+.tess.no{animation:scuoti .35s;border-color:var(--rosso)}
+@keyframes scuoti{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.domanda{text-align:center;margin:6px 0 16px}
+.domanda .grande{font-size:3.4rem;line-height:1.1}
+.opz{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fine{text-align:center;padding:30px 10px}
+.fine .big{font-size:4rem}
+</style></head><body>
+<div class="wrap"><div class="testa"><span class="eyebrow">Lezione 5 · Giochiamo</span><h1>Freddo e caldo</h1><div class="stelle" id="stelle">⭐ 0</div></div>
+<div class="scelta"><button class="btn" data-m="abbina">🧩 Abbina</button><button class="btn verde" data-m="ascolta">👂 Ascolta e scegli</button><button class="btn giallo" data-m="leggi">👀 Leggi e scegli</button></div>
+<div class="area" id="area"></div>
+<div class="piede">Chinese Academy · Maja Jiejie</div></div>
+<script src="../voce.js"></script>
+<script>
+function parla(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+
+var P=[{"han": "我很冷", "py": "wǒ hěn lěng", "it": "ho molto freddo", "emo": "🥶"}, {"han": "我很热", "py": "wǒ hěn rè", "it": "ho molto caldo", "emo": "🥵"}, {"han": "他很冷", "py": "tā hěn lěng", "it": "lui ha molto freddo", "emo": "👦❄️"}, {"han": "她很热", "py": "tā hěn rè", "it": "lei ha molto caldo", "emo": "👧☀️"}], stelle=0, modo="abbina";
+var area=document.getElementById("area"), st=document.getElementById("stelle");
+function mescola(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function piu(){stelle++;st.textContent="⭐ "+stelle}
+function cinese(p){return '<span class="py">'+p.py+'</span><span class="hz zh">'+p.han+'</span>'}
+function figura(p){return '<span class="em">'+p.emo+'</span><span class="tx">'+p.it+'</span>'}
+function fine(){area.innerHTML='<div class="fine"><div class="big">🐼🎉</div><h2>Bravissimo!</h2><p>Hai preso <b>'+stelle+' stelle</b>.</p><button class="btn" onclick="avvia(modo)">🔁 Gioca ancora</button></div>'}
+function abbina(){
+  var sx=mescola(P), dx=mescola(P), sel=null, fatti=0;
+  area.innerHTML='<div class="istr">Tocca una parola cinese e poi il suo disegno!</div><div class="colonne"><div id="sx"></div><div id="dx"></div></div>';
+  sx.forEach(function(p){var b=document.createElement("button");b.className="tess";b.innerHTML=cinese(p);b.dataset.h=p.han;b.onclick=function(){if(b.classList.contains("ok"))return;parla(p.han);if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel")};document.getElementById("sx").appendChild(b)});
+  dx.forEach(function(p){var b=document.createElement("button");b.className="tess";b.innerHTML=figura(p);b.onclick=function(){if(!sel||b.classList.contains("ok"))return;
+    if(sel.dataset.h===p.han){sel.classList.remove("sel");sel.classList.add("ok");b.classList.add("ok");sel=null;piu();if(++fatti===P.length)setTimeout(fine,600)}
+    else{b.classList.add("no");setTimeout(function(){b.classList.remove("no")},400)}};document.getElementById("dx").appendChild(b)});
+}
+function ascolta(){
+  var giro=mescola(P), k=0;
+  function domanda(){
+    if(k>=giro.length)return fine();
+    var p=giro[k], opz=mescola([p].concat(mescola(P.filter(function(x){return x.han!==p.han})).slice(0,Math.min(3,P.length-1))));
+    area.innerHTML='<div class="istr">Ascolta e tocca il disegno giusto! ('+(k+1)+'/'+giro.length+')</div><div class="domanda"><button class="btn giallo" id="ripeti">🔊 Ascolta ancora</button></div><div class="opz" id="opz"></div>';
+    document.getElementById("ripeti").onclick=function(){parla(p.han)};
+    opz.forEach(function(o){var b=document.createElement("button");b.className="tess";b.innerHTML=figura(o);b.onclick=function(){
+      if(o.han===p.han){b.classList.add("ok");piu();parla(p.han);k++;setTimeout(domanda,900)}else{b.classList.add("no");setTimeout(function(){b.classList.remove("no")},400)}};document.getElementById("opz").appendChild(b)});
+    setTimeout(function(){parla(p.han)},300);
+  }
+  domanda();
+}
+function leggi(){
+  var giro=mescola(P), k=0;
+  function domanda(){
+    if(k>=giro.length)return fine();
+    var p=giro[k], opz=mescola([p].concat(mescola(P.filter(function(x){return x.han!==p.han})).slice(0,Math.min(3,P.length-1))));
+    area.innerHTML='<div class="istr">Cosa vuol dire? ('+(k+1)+'/'+giro.length+')</div><div class="domanda"><div style="font-weight:800;color:var(--rosso);font-size:1.3rem">'+p.py+'</div><div class="grande zh">'+p.han+'</div></div><div class="opz" id="opz"></div>';
+    opz.forEach(function(o){var b=document.createElement("button");b.className="tess";b.innerHTML=figura(o);b.onclick=function(){
+      if(o.han===p.han){b.classList.add("ok");piu();parla(p.han);k++;setTimeout(domanda,900)}else{b.classList.add("no");setTimeout(function(){b.classList.remove("no")},400)}};document.getElementById("opz").appendChild(b)});
+  }
+  domanda();
+}
+function avvia(m){modo=m;document.querySelectorAll(".scelta .btn").forEach(function(b){b.classList.toggle("attivo",b.dataset.m===m)});({abbina:abbina,ascolta:ascolta,leggi:leggi})[m]()}
+document.querySelectorAll(".scelta .btn").forEach(function(b){b.onclick=function(){avvia(b.dataset.m)}});
+avvia("abbina");
+
+</script></body></html>

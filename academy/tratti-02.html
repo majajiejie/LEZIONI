@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Lezione 2 · Come si scrive? · Chinese Academy</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/baloo-2@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+<style>
+:root{--rosso:#e63946;--rosso2:#b51f2c;--giallo:#ffc93c;--giallo2:#f2a900;--verde:#2bb39a;--verde2:#1f8a76;--crema:#fff9ef;--ink:#2a1f1f;--soft:#6b5e5a}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#ffe3e6 0%,#fff1c9 55%,#d9f5ee 100%) fixed;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:22px 14px 50px}
+h1,h2{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.1;margin:0 0 .3em}
+.testa{text-align:center;margin-bottom:18px}
+.eyebrow{display:inline-block;font-family:'Baloo 2',sans-serif;font-weight:800;padding:4px 16px;border-radius:999px;background:var(--giallo);transform:rotate(-2deg);margin-bottom:8px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);color:var(--rosso);text-shadow:2px 2px 0 var(--giallo)}
+.sotto{color:var(--soft);font-weight:700}
+.zh{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:6px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1rem;background:var(--rosso);color:#fff;border:0;padding:8px 16px;border-radius:999px;box-shadow:0 4px 0 var(--rosso2);cursor:pointer;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--rosso2)}
+.btn.verde{background:var(--verde);box-shadow:0 4px 0 var(--verde2)}
+.btn.giallo{background:var(--giallo);color:var(--ink);box-shadow:0 4px 0 var(--giallo2)}
+.btn.bianco{background:#fff;color:var(--ink);box-shadow:0 4px 0 #e7dccb}
+.piede{text-align:center;color:var(--soft);font-size:.9rem;margin-top:26px}
+
+.parole{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 0 rgba(0,0,0,.06);text-align:center}
+.card .emo{font-size:2.2rem;line-height:1}
+.card .py{font-weight:800;font-size:1.25rem;color:var(--rosso);margin-top:6px}
+.card .it{color:var(--soft);font-weight:700;margin-bottom:8px}
+.car{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.casella{width:104px;height:104px;background:#fff;border:2px solid #f0c9c9;border-radius:10px;position:relative}
+.casella:before,.casella:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#f6dada,#f6dada) center/100% 1px no-repeat,linear-gradient(#f6dada,#f6dada) center/1px 100% no-repeat}
+.casella svg{position:relative;z-index:1}
+.conta{font-size:.85rem;color:var(--soft);font-weight:700;margin-top:4px}
+.azioni{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.compito{background:#fff;border-radius:22px;padding:16px 18px;margin:0 auto 22px;max-width:640px;box-shadow:0 6px 0 rgba(0,0,0,.06);text-align:center;font-weight:700}
+.compito b{color:var(--rosso)}
+.msg{font-weight:800;color:var(--verde2);min-height:1.4em;margin-top:6px}
+</style></head><body>
+<div class="wrap"><div class="testa"><span class="eyebrow">Lezione 2 · Compiti</span><h1>Come si scrive?</h1><div class="sotto">Numeri da 1 a 10</div></div>
+<div class="compito">✍️ Premi <b>Guarda</b> e segui il pennello, poi <b>Prova tu</b>.<br>Alla fine scrivi ogni parola <b>5 volte</b> sul quaderno e manda la foto a Maja! 📸</div>
+<div class="parole" id="parole"></div>
+<div class="piede">Chinese Academy · Maja Jiejie</div></div>
+<script src="../voce.js"></script>
+<script>
+function parla(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+
+var PAROLE=[{"han": "一", "py": "yī", "it": "uno", "emo": "1️⃣"}, {"han": "二", "py": "èr", "it": "due", "emo": "2️⃣"}, {"han": "三", "py": "sān", "it": "tre", "emo": "3️⃣"}, {"han": "四", "py": "sì", "it": "quattro", "emo": "4️⃣"}, {"han": "五", "py": "wǔ", "it": "cinque", "emo": "5️⃣"}, {"han": "六", "py": "liù", "it": "sei", "emo": "6️⃣"}, {"han": "七", "py": "qī", "it": "sette", "emo": "7️⃣"}, {"han": "八", "py": "bā", "it": "otto", "emo": "8️⃣"}, {"han": "九", "py": "jiǔ", "it": "nove", "emo": "9️⃣"}, {"han": "十", "py": "shí", "it": "dieci", "emo": "🔟"}];
+var box=document.getElementById("parole");
+PAROLE.forEach(function(p,i){
+  var c=document.createElement("div");c.className="card";
+  var chars=Array.from(p.han);
+  c.innerHTML='<div class="emo">'+p.emo+'</div><div class="py">'+p.py+'</div><div class="car">'+chars.map(function(ch,j){return '<div><div class="casella" id="c'+i+'_'+j+'"></div><div class="conta" id="n'+i+'_'+j+'"></div></div>'}).join("")+'</div><div class="it">'+p.it+'</div><div class="azioni"><button class="btn verde" data-a="guarda">▶️ Guarda</button><button class="btn giallo" data-a="prova">✍️ Prova tu</button><button class="btn bianco" data-a="ascolta">🔊</button></div><div class="msg"></div>';
+  box.appendChild(c);
+  var W=chars.map(function(ch,j){
+    var w=HanziWriter.create("c"+i+"_"+j,ch,{width:100,height:100,padding:6,strokeColor:"#2a1f1f",radicalColor:"#e63946",outlineColor:"#eee3d3",strokeAnimationSpeed:1,delayBetweenStrokes:350,showCharacter:false,showOutline:true,highlightColor:"#2bb39a",drawingColor:"#2a1f1f",drawingWidth:22});
+    HanziWriter.loadCharacterData(ch).then(function(d){document.getElementById("n"+i+"_"+j).textContent=d.strokes.length+" tratti"});
+    w.showCharacter();return w;});
+  var msg=c.querySelector(".msg");
+  function guarda(k){if(k>=W.length)return;W[k].hideCharacter();W[k].animateCharacter({onComplete:function(){guarda(k+1)}})}
+  function prova(k){if(k>=W.length){msg.textContent="🎉 Bravissimo! Ora scrivila sul quaderno!";return}
+    W[k].hideCharacter();msg.textContent="✍️ Scrivi "+chars[k]+" con il dito o il mouse";
+    W[k].quiz({showHintAfterMisses:2,onComplete:function(){W[k].showCharacter();prova(k+1)}})}
+  c.addEventListener("click",function(e){var a=e.target.closest("button");if(!a)return;
+    msg.textContent="";W.forEach(function(w){w.cancelQuiz();w.showCharacter()});
+    if(a.dataset.a==="guarda"){parla(p.han);guarda(0)}
+    else if(a.dataset.a==="prova")prova(0); else parla(p.han)});
+});
+
+</script></body></html>

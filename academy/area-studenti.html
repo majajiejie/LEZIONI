@@ -66,6 +66,16 @@
 .mjas .lez .lucchetto span{display:block;font-size:2rem}
 .mjas .lez.ultima{border-color:var(--giallo);box-shadow:0 0 0 4px #fff1c9,0 6px 0 rgba(0,0,0,.06)}
 .mjas .lez .nuova{position:absolute;top:-12px;right:14px;background:var(--giallo);font-family:'Baloo 2',sans-serif;font-weight:800;padding:2px 12px;border-radius:999px;transform:rotate(3deg)}
+/* traguardo */
+.mjas .traguardo{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;background:#fff;border-radius:26px;padding:22px 26px;box-shadow:0 6px 0 rgba(0,0,0,.06);border:4px dashed var(--giallo);margin:0 auto 34px;max-width:760px}
+.mjas .traguardo svg{width:100%;height:auto;animation:mjas-dondola 3.2s ease-in-out infinite;transform-origin:bottom center}
+.mjas .traguardo.non svg{filter:grayscale(.25)}
+@keyframes mjas-dondola{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.mjas .traguardo h2{color:var(--rosso);font-size:clamp(1.7rem,4vw,2.3rem)}
+.mjas .traguardo .sopra{font-family:'Baloo 2',sans-serif;font-weight:800;color:var(--verde2)}
+.mjas .traguardo .msg{font-weight:800;font-size:1.1rem;margin-top:8px}
+.mjas .lez.meta{border-color:var(--giallo)}
+@media(max-width:620px){.mjas .traguardo{grid-template-columns:1fr;text-align:center}.mjas .traguardo svg{max-width:180px;margin:0 auto}}
 /* laboratori */
 .mjas .lab{background:#fff}
 .mjas .labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}
@@ -82,9 +92,9 @@
    <span class="eyebrow">Area studenti</span>
    <div class="brand">Il mio percorso</div>
    <div class="gruppo" id="mjas-gruppo" hidden></div>
-   <p class="lead">Qui trovi le lezioni fatte con Maja: rivedi la presentazione, fai i compiti di scrittura e gioca. Le lezioni con il lucchetto 🔒 si aprono dopo averle fatte insieme!</p>
+   <p class="lead">Qui trovi i compiti delle lezioni fatte con Maja: scrivi i caratteri e gioca con le parole nuove. Le lezioni con il lucchetto 🔒 si aprono dopo averle fatte insieme!</p>
    <div class="barra">
-    <div class="riga"><span>🐼 Lezioni fatte</span><span id="mjas-conta">–</span></div>
+    <div class="riga"><span>Verso il traguardo: 🐼 Panda apprendista</span><span id="mjas-conta">–</span></div>
     <div class="pista"><div class="pieno" id="mjas-pieno" style="width:0"></div></div>
    </div>
   </div>
@@ -94,6 +104,60 @@
 
 <section>
  <div class="wrap">
+  <div class="traguardo non" id="mjas-trag">
+   <div><svg viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Panda apprendista">
+ <ellipse cx="110" cy="228" rx="70" ry="9" fill="#000" opacity=".08"/>
+ <!-- corpo -->
+ <ellipse cx="110" cy="170" rx="62" ry="58" fill="#fff" stroke="#2a1f1f" stroke-width="4"/>
+ <!-- gambe -->
+ <ellipse cx="72" cy="214" rx="24" ry="16" fill="#2a1f1f"/>
+ <ellipse cx="148" cy="214" rx="24" ry="16" fill="#2a1f1f"/>
+ <ellipse cx="72" cy="216" rx="10" ry="7" fill="#f3c9c9"/>
+ <ellipse cx="148" cy="216" rx="10" ry="7" fill="#f3c9c9"/>
+ <!-- quaderno -->
+ <g transform="rotate(-8 110 180)">
+  <rect x="80" y="158" width="62" height="44" rx="5" fill="#ffc93c" stroke="#2a1f1f" stroke-width="3"/>
+  <line x1="111" y1="160" x2="111" y2="200" stroke="#2a1f1f" stroke-width="2.5"/>
+  <text x="95.5" y="188" font-size="20" text-anchor="middle" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif" font-weight="700" fill="#e63946">学</text>
+  <text x="126.5" y="188" font-size="20" text-anchor="middle" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif" font-weight="700" fill="#2a1f1f">中</text>
+ </g>
+ <!-- braccia -->
+ <path d="M58 140 Q40 170 70 186 Q84 180 80 166 Z" fill="#2a1f1f"/>
+ <path d="M162 140 Q182 160 168 182 Q152 186 150 170 Z" fill="#2a1f1f"/>
+ <!-- pennello -->
+ <g transform="rotate(28 172 150)">
+  <rect x="168" y="112" width="8" height="58" rx="3" fill="#b5651d" stroke="#2a1f1f" stroke-width="2"/>
+  <path d="M166 112 Q172 92 178 112 Z" fill="#2a1f1f"/>
+  <rect x="166" y="160" width="12" height="6" fill="#e63946"/>
+ </g>
+ <!-- orecchie -->
+ <circle cx="62" cy="46" r="22" fill="#2a1f1f"/>
+ <circle cx="158" cy="46" r="22" fill="#2a1f1f"/>
+ <!-- testa -->
+ <ellipse cx="110" cy="86" rx="60" ry="54" fill="#fff" stroke="#2a1f1f" stroke-width="4"/>
+ <!-- fascia rossa -->
+ <path d="M54 66 Q110 40 166 66 L163 80 Q110 56 57 80 Z" fill="#e63946" stroke="#2a1f1f" stroke-width="3"/>
+ <path d="M164 70 L188 60 L182 76 L192 86 L168 80 Z" fill="#e63946" stroke="#2a1f1f" stroke-width="3" stroke-linejoin="round"/>
+ <circle cx="110" cy="60" r="10" fill="#fff" stroke="#2a1f1f" stroke-width="2.5"/>
+ <text x="110" y="65" font-size="12" text-anchor="middle" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif" font-weight="700" fill="#e63946">学</text>
+ <!-- macchie occhi -->
+ <ellipse cx="84" cy="96" rx="15" ry="19" fill="#2a1f1f" transform="rotate(-25 84 96)"/>
+ <ellipse cx="136" cy="96" rx="15" ry="19" fill="#2a1f1f" transform="rotate(25 136 96)"/>
+ <circle cx="86" cy="94" r="7" fill="#fff"/><circle cx="134" cy="94" r="7" fill="#fff"/>
+ <circle cx="87" cy="95" r="4" fill="#2a1f1f"/><circle cx="133" cy="95" r="4" fill="#2a1f1f"/>
+ <circle cx="89" cy="93" r="1.6" fill="#fff"/><circle cx="135" cy="93" r="1.6" fill="#fff"/>
+ <!-- guance -->
+ <ellipse cx="72" cy="118" rx="9" ry="5" fill="#ff9fb3" opacity=".8"/>
+ <ellipse cx="148" cy="118" rx="9" ry="5" fill="#ff9fb3" opacity=".8"/>
+ <!-- naso e bocca -->
+ <ellipse cx="110" cy="112" rx="8" ry="5.5" fill="#2a1f1f"/>
+ <path d="M100 120 Q110 130 120 120" fill="none" stroke="#2a1f1f" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+   <div><div class="sopra">🏆 Il traguardo delle 15 lezioni</div><h2>Diventa Panda apprendista!</h2>
+   <p>Lezione dopo lezione impari a salutare, contare, parlare di te, della tua famiglia e delle cose che ti piacciono. Alla fine delle 15 lezioni diventi un vero <b>Panda apprendista</b>!</p>
+   <div class="msg" id="mjas-trag-msg"></div></div>
+  </div>
   <div class="center"><h2>Le lezioni</h2></div>
   <div class="legenda">
    <span class="tag lessico">📚 Lessico: parole nuove</span>
@@ -126,23 +190,24 @@
   if(p.get("gruppo")&&d.gruppi[chiave]){$("mjas-gruppo").hidden=false;$("mjas-gruppo").textContent="👥 "+g.nome}
   $("mjas-conta").textContent=Math.min(fatte,tot)+" su "+tot;
   setTimeout(function(){$("mjas-pieno").style.width=Math.min(100,fatte/tot*100)+"%"},150);
+  var meta=(d.traguardo||{}).lezione||tot, manca=meta-fatte;
+  $("mjas-trag-msg").textContent=manca>0?("Ti mancano "+manca+(manca===1?" lezione":" lezioni")+" per diventare Panda apprendista! 💪"):"🎉 Ce l'hai fatta: sei un Panda apprendista!";
+  if(manca<=0)$("mjas-trag").classList.remove("non");
   $("mjas-agg").textContent="aggiornata il "+d.aggiornata;
   var wa="https://wa.me/"+d.whatsapp;
   $("mjas-chiedi").href=wa+"?text="+encodeURIComponent("Ciao Maja! Vorrei sapere quando si fanno i laboratori della Chinese Academy.");
   $("mjas-labs").innerHTML=d.laboratori.map(function(l){return "<div><span>"+l.icona+"</span>"+esc(l.nome)+"</div>"}).join("");
   $("mjas-lezioni").innerHTML=d.lezioni.map(function(l){
-   var aperta=l.n<=fatte, cls="lez "+l.tipo+(aperta?"":" chiusa")+(aperta&&l.n===fatte?" ultima":"");
+   var aperta=l.n<=fatte, cls="lez "+l.tipo+(l.n===((d.traguardo||{}).lezione)?" meta":"")+(aperta?"":" chiusa")+(aperta&&l.n===fatte?" ultima":"");
    var h='<div class="'+cls+'">'+(aperta&&l.n===fatte?'<span class="nuova">Ultima lezione!</span>':'');
    h+='<div class="testa"><div class="num">'+l.n+'</div><div><span class="tag '+l.tipo+'">'+(l.tipo==="magica"?"✨ Parola magica":"📚 Lessico")+'</span><h3>'+esc(l.titolo)+'</h3></div></div>';
    if(l.zh)h+='<div class="magia zh"><ruby>'+l.zh+'<rt>'+l.py+'</rt></ruby></div>';
+   if(l.n===((d.traguardo||{}).lezione))h+='<div class="nota">🏆 Dopo questa lezione: Panda apprendista!</div>';
    if(!aperta){return h+'<div class="lucchetto"><span>🔒</span>Si apre dopo la lezione con Maja</div></div>'}
    h+='<div class="azioni">';
-   var nulla=true;
-   (l.presentazioni||[]).forEach(function(x){nulla=false;h+='<a class="btn '+(x.gioco?"giallo":"")+'" href="'+x.url+'" target="_blank" rel="noopener">'+(x.gioco?"🎮 ":"▶️ ")+esc(x.nome)+'</a>'});
-   if(l.tratti){nulla=false;h+='<a class="btn verde" href="'+l.tratti+'" target="_blank" rel="noopener">✍️ Compiti: scrivi i caratteri</a>'}
-   else if(l.tratti_nota){h+='<div class="nota">✍️ Compiti: '+esc(l.tratti_nota)+'</div>'}
-   (l.giochi||[]).forEach(function(x){nulla=false;h+='<a class="btn giallo" href="'+x.url+'" target="_blank" rel="noopener">🎮 '+esc(x.nome)+'</a>'});
-   if(nulla)h+='<div class="arrivo">🎁 I materiali di questa lezione arrivano a breve!</div>';
+   if(l.tratti)h+='<a class="btn verde" href="'+l.tratti+'" target="_blank" rel="noopener">✍️ Compiti: scrivi i caratteri</a>';
+   if(l.gioco)h+='<a class="btn giallo" href="'+l.gioco+'" target="_blank" rel="noopener">🎮 Giochiamo!</a>';
+   if(!l.tratti&&!l.gioco)h+='<div class="arrivo">🎁 I materiali di questa lezione arrivano a breve!</div>';
    h+='<a class="btn bianco" href="'+wa+'?text='+encodeURIComponent("Ciao Maja! Ecco i compiti della lezione "+l.n+" ("+l.titolo+")")+'" target="_blank" rel="noopener">📷 Manda i compiti a Maja</a>';
    return h+'</div></div>';
   }).join("");
