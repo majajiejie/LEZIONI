@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Parliamo cinese 3 · Lezione 2A · Compiti – Maja Jiejie</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blu:#6ec3f4;--bordeaux:#922b3e;--arancio:#fb7d24;--giallo:#f4f420;--blu-scuro:#2f5aa8;--marrone:#4a3517;--crema:#fdf6ec;--verde:#3fae5a;--rosso:#e04848}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Montserrat","Segoe UI",system-ui,sans-serif;background:var(--blu);color:#222;min-height:100vh}
+.cn{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
+header{text-align:center;padding:26px 16px 14px}
+header .lez{color:#fff;font-size:1.4rem;font-weight:300;letter-spacing:1px}
+header h1{display:inline-block;background:var(--blu-scuro);color:#fff;font-size:2.3rem;padding:8px 26px;margin:8px 0;transform:rotate(-1deg)}
+header .it{display:block;color:var(--blu-scuro);background:var(--crema);font-weight:800;font-size:1.05rem;padding:6px 18px;margin:4px auto 0;max-width:560px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 12px 18px}
+nav button{border:none;border-radius:30px;padding:10px 18px;font-weight:700;font-size:.95rem;cursor:pointer;background:#fff;color:var(--bordeaux);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+nav button.on{background:var(--giallo);color:#222}
+.score{position:fixed;top:12px;right:14px;background:var(--giallo);border-radius:30px;padding:6px 14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.2);z-index:5}
+section{display:none;max-width:880px;margin:0 auto 40px;padding:22px 18px 28px;border-radius:22px}
+section.on{display:block}
+#s1{background:var(--blu-scuro)}#s2{background:var(--bordeaux)}#s3{background:var(--arancio)}
+h2{color:#fff;text-align:center;font-size:1.4rem;margin-bottom:4px}
+.istr{color:#fff;text-align:center;margin-bottom:16px;opacity:.95;line-height:1.5}
+.btn{border:none;border-radius:30px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--marrone);color:#fff;font-size:.92rem;margin:3px}
+.btn.light{background:#fff;color:var(--marrone)}
+.btn.on{background:var(--giallo);color:#222}
+.center{text-align:center}
+.prog{color:#fff;text-align:center;margin-bottom:10px;font-weight:700}
+.box{background:#fff;border-radius:20px;padding:20px;text-align:center}
+.frase{font-size:1.7rem;line-height:1.8;margin:6px 0}
+.blank{display:inline-block;min-width:90px;border-bottom:3px dashed var(--bordeaux);color:var(--verde);font-weight:700;padding:0 6px}
+.py{display:none;color:var(--bordeaux);font-size:1.05rem;margin-top:4px}
+.tr{display:none;color:var(--blu-scuro);font-weight:600;margin-top:4px}
+.py.vis,.tr.vis{display:block}
+.tools{margin:10px 0 4px}
+.tools button{border:none;border-radius:16px;padding:6px 14px;margin:2px;cursor:pointer;font-weight:700;background:var(--crema);color:var(--marrone);font-size:.88rem}
+.tools button.on{background:var(--giallo)}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.opt{border:none;border-radius:16px;background:var(--giallo);padding:10px 22px;font-size:1.6rem;cursor:pointer}
+.opt.ok{background:var(--verde);color:#fff}.opt.no{background:var(--rosso);color:#fff}
+.fb{min-height:26px;margin-top:12px;font-weight:700;color:var(--marrone)}
+.line{min-height:70px;border:3px dashed var(--arancio);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:10px 0 12px}
+.line.ok{border-color:var(--verde);background:#eaf7ee}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.pz{background:var(--giallo);border-radius:12px;padding:8px 14px;font-size:1.5rem;cursor:pointer;text-align:center}
+.pz small{display:none;font-family:Montserrat,sans-serif;font-size:.8rem;color:var(--bordeaux)}
+.showpy .pz small{display:block}
+.line .pz{background:var(--blu);color:#fff}.line .pz small{color:#fff}
+.wrong{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fine{display:none;background:var(--crema);border-radius:20px;padding:22px;text-align:center;font-size:1.2rem;line-height:1.6}
+.invia{max-width:760px;margin:0 auto 26px;background:#fff;border-radius:20px;padding:20px;text-align:center}
+.invia h2{margin:0 0 6px}.invia p{margin:6px 0 12px}
+.invia input{font-size:1rem;padding:10px 14px;border-radius:30px;border:2px solid #ddd;width:min(320px,90%);text-align:center;margin-bottom:8px}
+.invia .stato{font-weight:700;margin:8px 0}.btn.wa{background:#25d366}
+.invia .mini{background:none;border:none;color:#888;text-decoration:underline;cursor:pointer;font-size:.85rem;margin-top:10px}
+footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
+.opt.it{font-family:Montserrat,sans-serif;font-size:1.05rem;padding:12px 18px;max-width:100%}
+.big{font-size:3rem;color:var(--bordeaux);font-weight:700;margin:4px 0}
+</style>
+</head>
+<body>
+<div class="score">✅ <span id="score">0</span></div>
+<header>
+  <div class="lez">Parliamo cinese 3 · Lezione 2A</div>
+  <h1 class="cn">互相学习 共同进步</h1>
+  <span class="it">Compiti · esercizi sulle parole nuove</span>
+</header>
+<nav id="nav">
+  <button data-s="s1" class="on">1️⃣ Che cosa significa?</button>
+  <button data-s="s2">2️⃣ Scegli la parola giusta</button>
+  <button data-s="s3">3️⃣ Ricostruisci la frase</button>
+</nav>
+
+<section id="s1" class="on">
+  <h2>1. Che cosa significa?</h2>
+  <p class="istr">Guarda la parola e scegli il significato giusto.<br>Prova prima da solo/a: il pinyin è lì solo se ti serve.</p>
+  <div class="prog" id="mProg"></div>
+  <div class="box" id="mBox">
+    <div class="big cn" id="mW"></div>
+    <div class="py" id="mPy"></div>
+    <div class="tools"><button onclick="tgl(this,'mPy')">Pinyin</button><button onclick="say(MS[mi][0])">🔊 Ascolta</button></div>
+    <div class="opts" id="mOpts"></div>
+    <div class="fb" id="mFb"></div>
+    <button class="btn" onclick="nextM()">Avanti ➜</button>
+  </div>
+  <div class="fine" id="mFine"></div>
+</section>
+
+<section id="s2">
+  <h2>2. Scegli la parola giusta</h2>
+  <p class="istr">Leggi la frase e scegli la parola che completa lo spazio.<br>Pinyin e traduzione sono lì solo se ti servono.</p>
+  <div class="prog" id="cProg"></div>
+  <div class="box" id="cBox">
+    <div class="frase cn" id="cFr"></div>
+    <div class="py" id="cPy"></div>
+    <div class="tr" id="cTr"></div>
+    <div class="tools"><button onclick="tgl(this,'cPy')">Pinyin</button><button onclick="tgl(this,'cTr')">Traduzione</button><button onclick="say(cFull())">🔊 Ascolta</button></div>
+    <div class="opts cn" id="cOpts"></div>
+    <div class="fb" id="cFb"></div>
+    <button class="btn" onclick="nextC()">Avanti ➜</button>
+  </div>
+  <div class="fine" id="cFine"></div>
+</section>
+
+<section id="s3">
+  <h2>3. Ricostruisci la frase</h2>
+  <p class="istr">Clicca sui pezzi nell'ordine giusto (clic su un pezzo già messo per toglierlo), poi "Controlla".<br>"Pinyin" mostra il pinyin sotto ogni pezzo, "Traduzione" la frase in italiano.</p>
+  <div class="prog" id="oProg"></div>
+  <div class="box" id="oBox">
+    <div class="tools"><button id="oPyB" onclick="oPy()">Pinyin</button><button onclick="tgl(this,'oTr')">Traduzione</button></div>
+    <div class="tr" id="oTr"></div>
+    <div class="line cn" id="oLine"></div>
+    <div class="bank cn" id="oBank"></div>
+    <button class="btn" onclick="checkO()">Controlla</button>
+    <button class="btn light" onclick="solO()">Soluzione</button>
+    <button class="btn light" onclick="nextO()">Avanti ➜</button>
+    <div class="fb" id="oFb"></div>
+  </div>
+  <div class="fine" id="oFine"></div>
+</section>
+
+<div class="invia" id="invia">
+  <h2 style="color:var(--bordeaux)">📤 Manda i compiti a Maja</h2>
+  <p>Le tue risposte restano salvate su questo telefono o computer: puoi chiudere la pagina e riprendere quando vuoi.<br>Quando hai finito, scrivi il tuo nome e premi il pulsante verde: scegli il gruppo <b>Compiti</b> (o la chat con Maja) e invia.</p>
+  <input id="nome" placeholder="Il tuo nome" autocomplete="name">
+  <div class="stato" id="stato"></div>
+  <button class="btn wa" onclick="mandaWA()">📤 Manda a Maja su WhatsApp</button>
+  <button class="btn light" onclick="copiaRisp()">📋 Copia le risposte</button>
+  <div><button class="mini" onclick="azzera()">Cancella tutto e ricomincia da capo</button></div>
+</div>
+
+<footer>Maja Jiejie · Chinese Academy</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const bravo=["太好了！","很好！","对了！","真棒！","不错！"];const rnd=a=>a[Math.floor(Math.random()*a.length)];
+let score=0;const addPt=()=>{score++;$("score").textContent=score};
+let zhVoice=null;
+function loadVoice(){const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
+if("speechSynthesis" in window){loadVoice();speechSynthesis.onvoiceschanged=loadVoice}
+function say(t){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";if(zhVoice)u.voice=zhVoice;u.rate=.8;speechSynthesis.speak(u)}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#nav button,section").forEach(e=>e.classList.remove("on"));b.classList.add("on");$(b.dataset.s).classList.add("on");window.scrollTo({top:0,behavior:"smooth"})});
+function tgl(b,id){const v=$(id).classList.toggle("vis");b.classList.toggle("on",v)}
+function resetTools(box){box.querySelectorAll(".tools button").forEach(b=>b.classList.remove("on"));box.querySelectorAll(".py,.tr").forEach(e=>e.classList.remove("vis"))}
+const vai=s=>document.querySelector('[data-s='+s+']').click();
+
+/* ---------- 1. SIGNIFICATO ---------- */
+const MS=[
+["推介会","tuījièhuì","incontro di presentazione"],["于","yú","in, a (lingua scritta)"],["招收","zhāoshōu","reclutare, ammettere"],
+["名","míng","classificatore per persone"],["来自","láizì","provenire da"],["其中","qízhōng","di cui, fra cui"],
+["接受","jiēshòu","ricevere, accettare"],["学历","xuélì","titolo di studio"],["教育","jiàoyù","istruzione, istruire"],
+["所有","suǒyǒu","tutto, tutti"],["门","mén","classificatore per le materie"],["课程","kèchéng","corso, materia"],
+["管理","guǎnlǐ","gestione, gestire"],["长期","chángqī","lungo termine"],["短期","duǎnqī","breve termine"],
+["全","quán","tutto, intero"],["招生","zhāoshēng","ammettere nuovi studenti"],["语言","yǔyán","lingua"],
+["丰富","fēngfù","ricco, vario"],["另外","lìngwài","inoltre"],["条件","tiáojiàn","condizione"],
+["食堂","shítáng","mensa"],["进修","jìnxiū","perfezionare (gli studi)"],["报名","bàomíng","iscriversi, fare domanda"],
+["只是","zhǐshì","solamente, solo che"],["录取","lùqǔ","ammettere (a una scuola)"],["通知","tōngzhī","comunicazione, comunicare"],
+["收到","shōudào","ricevere"],["注册","zhùcè","iscriversi, registrarsi"],["现金","xiànjīn","contanti"]
+];
+const SIMILI=[["收到","接受"],["招收","招生","录取"],["报名","注册"],["长期","短期"],["名","门"],["所有","全"]];
+let mi=0,mFirst=true,mDone=false,mOk=0;
+function opzM(i){const w=MS[i];const gruppo=(SIMILI.find(g=>g.includes(w[0]))||[]);
+ let altri=shuffle(MS.filter(x=>x[0]!==w[0]&&!gruppo.includes(x[0]))).slice(0,3).map(x=>x[2]);
+ return shuffle([w[2],...altri])}
+function drawM(){const w=MS[mi];mFirst=true;mDone=false;resetTools($("mBox"));
+ $("mProg").textContent=`Parola ${mi+1} di ${MS.length}`;$("mW").textContent=w[0];$("mPy").textContent=w[1];$("mFb").textContent="";$("mOpts").innerHTML="";
+ opzM(mi).forEach(t=>{const b=document.createElement("button");b.className="opt it";b.textContent=t;const ok=t===w[2];
+  b.onclick=()=>{if(mDone||b.disabled)return;if(!R.m[mi]){R.m[mi]={d:t,ok};salva()}
+   if(ok){b.classList.add("ok");mDone=true;if(mFirst){addPt();mOk++}$("mFb").textContent=rnd(bravo);say(w[0])}
+   else{mFirst=false;b.classList.add("no","wrong");b.disabled=true;$("mFb").textContent="再试试！Riprova."}};
+  $("mOpts").appendChild(b)})}
+function nextM(){if(mi<MS.length-1){mi++;drawM();salva()}else{R.mFin=1;salva();$("mBox").style.display="none";$("mFine").style.display="block";
+ $("mFine").innerHTML=`🎉 <b>完成了！</b><br>Giuste al primo tentativo: <b>${mOk} su ${MS.length}</b><br><br><button class="btn" onclick="mi=0;mOk=0;R.mFin=0;salva();$('mFine').style.display='none';$('mBox').style.display='block';drawM()">🔄 Ricomincia</button> <button class="btn light" onclick="vai('s2')">Vai all'esercizio 2 ➜</button>`}}
+
+/* ---------- 2. SCEGLI ---------- */
+const CH=[
+["这所大学每年＿两千名外国留学生。",["招收","收到","通知"],"Zhè suǒ dàxué měi nián ___ liǎngqiān míng wàiguó liúxuéshēng.","Questa università ogni anno ammette duemila studenti stranieri."],
+["我们班有十五＿学生。",["名","门","所"],"Wǒmen bān yǒu shíwǔ ___ xuésheng.","Nella nostra classe ci sono quindici studenti."],
+["这个学期我选了三＿课。",["门","名","所"],"Zhège xuéqī wǒ xuǎnle sān ___ kè.","Questo semestre ho scelto tre materie."],
+["我的同学＿世界各地。",["来自","接受","招生"],"Wǒ de tóngxué ___ shìjiè gèdì.","I miei compagni vengono da tutto il mondo."],
+["班里有二十个学生，＿五个是意大利人。",["其中","另外","所有"],"Bān li yǒu èrshí ge xuésheng, ___ wǔ ge shì Yìdàlìrén.","In classe ci sono venti studenti, di cui cinque italiani."],
+["对不起，这里不能刷卡，只收＿。",["现金","通知","条件"],"Duìbuqǐ, zhèlǐ bù néng shuā kǎ, zhǐ shōu ___.","Mi dispiace, qui non si può pagare con la carta: accettiamo solo contanti."],
+["你＿我昨天发的邮件了吗？",["收到","招收","录取"],"Nǐ ___ wǒ zuótiān fā de yóujiàn le ma?","Hai ricevuto l'e-mail che ti ho mandato ieri?"],
+["恭喜你！你被北京语言大学＿了！",["录取","注册","报名"],"Gōngxǐ nǐ! Nǐ bèi Běijīng Yǔyán Dàxué ___ le!","Congratulazioni! Sei stato ammesso alla Beijing Language and Culture University!"],
+["到了学校，第一件事是去办公室＿。",["注册","招收","接受"],"Dàole xuéxiào, dì yī jiàn shì shì qù bàngōngshì ___.","Arrivati a scuola, la prima cosa da fare è andare in segreteria a registrarsi."],
+["我们的汉语班＿年招生，什么时候来都可以。",["全","所有","其中"],"Wǒmen de Hànyǔ bān ___ nián zhāoshēng, shénme shíhou lái dōu kěyǐ.","I nostri corsi di cinese accettano iscrizioni tutto l'anno: puoi venire quando vuoi."],
+["这个夏天我只有一个月时间，所以参加了一个＿班。",["短期","长期","全"],"Zhège xiàtiān wǒ zhǐ yǒu yí ge yuè shíjiān, suǒyǐ cānjiāle yí ge ___ bān.","Quest'estate avevo solo un mese, quindi ho fatto un corso breve."],
+["宿舍的＿很好，每个房间都有空调。",["条件","课程","学历"],"Sùshè de ___ hěn hǎo, měi ge fángjiān dōu yǒu kōngtiáo.","Il dormitorio è attrezzato bene: ogni stanza ha l'aria condizionata."],
+["中午我们一般在学校＿吃饭。",["食堂","现金","语言"],"Zhōngwǔ wǒmen yìbān zài xuéxiào ___ chīfàn.","A pranzo di solito mangiamo nella mensa della scuola."],
+["我很想参加，＿最近太忙了。",["只是","其中","另外"],"Wǒ hěn xiǎng cānjiā, ___ zuìjìn tài máng le.","Mi piacerebbe molto partecipare, solo che ultimamente sono troppo occupato."],
+["学校的文化活动非常＿，每个周末都有。",["丰富","长期","所有"],"Xuéxiào de wénhuà huódòng fēicháng ___, měi ge zhōumò dōu yǒu.","Le attività culturali della scuola sono tantissime: ce ne sono ogni fine settimana."],
+["我打算明年去中国＿汉语。",["进修","招收","录取"],"Wǒ dǎsuàn míngnián qù Zhōngguó ___ Hànyǔ.","L'anno prossimo ho intenzione di andare in Cina a perfezionare il cinese."],
+["我已经在网上＿了，下个月开始上课。",["报名","通知","招收"],"Wǒ yǐjīng zài wǎng shang ___ le, xià ge yuè kāishǐ shàngkè.","Mi sono già iscritto online, le lezioni cominciano il mese prossimo."],
+["我们学校＿2005年开始招收留学生。",["于","另外","只是"],"Wǒmen xuéxiào ___ 2005 nián kāishǐ zhāoshōu liúxuéshēng.","La nostra scuola ha cominciato ad ammettere studenti stranieri nel 2005."],
+["＿的学生都要参加这次考试。",["所有","其中","全"],"___ de xuésheng dōu yào cānjiā zhè cì kǎoshì.","Tutti gli studenti devono sostenere questo esame."],
+["中国人非常重视孩子的＿。",["教育","食堂","现金"],"Zhōngguórén fēicháng zhòngshì háizi de ___.","I cinesi danno moltissima importanza all'istruzione dei figli."]
+];
+let ci=0,cFirst=true,cDone=false,cOk=0;
+const cFull=()=>CH[ci][0].replace("＿",CH[ci][1][0]);
+function drawC(){const q=CH[ci];cFirst=true;cDone=false;resetTools($("cBox"));
+ $("cProg").textContent=`Frase ${ci+1} di ${CH.length}`;
+ $("cFr").innerHTML=q[0].replace("＿",'<span class="blank" id="cBl">　</span>');
+ $("cPy").textContent=q[2];$("cTr").textContent=q[3];$("cFb").textContent="";$("cOpts").innerHTML="";
+ shuffle(q[1].map((t,i)=>({t,ok:i===0}))).forEach(o=>{const b=document.createElement("button");b.className="opt";b.textContent=o.t;
+  b.onclick=()=>{if(cDone||b.disabled)return;if(!R.c[ci]){R.c[ci]={d:o.t,ok:o.ok};salva()}
+   if(o.ok){b.classList.add("ok");$("cBl").textContent=o.t;cDone=true;if(cFirst){addPt();cOk++}$("cFb").textContent=rnd(bravo);say(cFull())}
+   else{cFirst=false;b.classList.add("no","wrong");b.disabled=true;$("cFb").textContent="再试试！Riprova."}};
+  $("cOpts").appendChild(b)})}
+function nextC(){if(ci<CH.length-1){ci++;drawC();salva()}else{R.cFin=1;salva();$("cBox").style.display="none";$("cFine").style.display="block";
+ $("cFine").innerHTML=`🎉 <b>完成了！</b><br>Giuste al primo tentativo: <b>${cOk} su ${CH.length}</b><br><br><button class="btn" onclick="ci=0;cOk=0;R.cFin=0;salva();$('cFine').style.display='none';$('cBox').style.display='block';drawC()">🔄 Ricomincia</button> <button class="btn light" onclick="vai('s3')">Vai all'esercizio 3 ➜</button>`}}
+
+/* ---------- 3. RICOSTRUISCI ---------- */
+const OR=[
+[[["我们学校","Wǒmen xuéxiào"],["每年","měi nián"],["招收","zhāoshōu"],["很多","hěn duō"],["外国学生。","wàiguó xuésheng."]],"Ogni anno la nostra scuola ammette molti studenti stranieri.",["每年我们学校招收很多外国学生"]],
+[[["我","Wǒ"],["已经","yǐjīng"],["在网上","zài wǎng shang"],["报名","bàomíng"],["了。","le."]],"Mi sono già iscritto online.",["我在网上已经报名了"]],
+[[["他","Tā"],["被北京大学","bèi Běijīng Dàxué"],["录取","lùqǔ"],["了！","le!"]],"È stato ammesso all'Università di Pechino!"],
+[[["我","Wǒ"],["收到了","shōudàole"],["大学的","dàxué de"],["录取通知。","lùqǔ tōngzhī."]],"Ho ricevuto la lettera di ammissione dell'università."],
+[[["我","Wǒ"],["打算","dǎsuàn"],["去北京","qù Běijīng"],["进修","jìnxiū"],["汉语。","Hànyǔ."]],"Ho intenzione di andare a Pechino a perfezionare il cinese."],
+[[["班里有十个学生，","Bān li yǒu shí ge xuésheng,"],["其中","qízhōng"],["三个","sān ge"],["是","shì"],["意大利人。","Yìdàlìrén."]],"In classe ci sono dieci studenti, di cui tre italiani."],
+[[["我很想去，","Wǒ hěn xiǎng qù,"],["只是","zhǐshì"],["没有","méiyǒu"],["时间。","shíjiān."]],"Mi piacerebbe molto andarci, solo che non ho tempo."],
+[[["这所大学","Zhè suǒ dàxué"],["有","yǒu"],["很多门","hěn duō mén"],["有意思的","yǒu yìsi de"],["课程。","kèchéng."]],"Questa università ha molti corsi interessanti."]
+];
+let oi=0,oDone=false,oFirst=true,oOk=0;
+const clean=s=>s.replace(/[，。！？,.!?\s]/g,"");
+function oPy(){const v=$("oBox").classList.toggle("showpy");$("oPyB").classList.toggle("on",v)}
+function pz(c){const s=document.createElement("span");s.className="pz";const py=c[1].replace(/[.,!?]$/,"");
+ s.innerHTML=`${c[0].replace(/[，。！？]/g,"")}<small>${py}</small>`;s.dataset.t=c[0];
+ s.onclick=()=>{if(oDone)return;(s.parentNode.id==="oBank"?$("oLine"):$("oBank")).appendChild(s)};return s}
+function drawO(){const o=OR[oi];oDone=false;oFirst=true;
+ $("oBox").classList.remove("showpy");resetTools($("oBox"));
+ $("oProg").textContent=`Frase ${oi+1} di ${OR.length}`;$("oTr").textContent="🇮🇹 "+o[1];$("oFb").textContent="";
+ $("oLine").innerHTML="";$("oLine").classList.remove("ok");$("oBank").innerHTML="";
+ let p=shuffle(o[0]);while(p.map(x=>x[0]).join("")===o[0].map(x=>x[0]).join(""))p=shuffle(o[0]);
+ p.forEach(c=>$("oBank").appendChild(pz(c)))}
+const giusta=(o,t)=>t===clean(o[0].map(x=>x[0]).join(""))||(o[2]||[]).map(clean).includes(t);
+function checkO(){if(oDone)return;const o=OR[oi];
+ if($("oBank").children.length){$("oFb").textContent="Mancano ancora dei pezzi!";return}
+ const t=clean([...$("oLine").children].map(x=>x.dataset.t).join(""));
+ if(!R.o[oi]){R.o[oi]={d:[...$("oLine").children].map(x=>x.dataset.t).join(" "),ok:giusta(o,t)};salva()}
+ if(giusta(o,t)){oDone=true;$("oLine").classList.add("ok");if(oFirst){addPt();oOk++}$("oFb").textContent=rnd(bravo);say(t)}
+ else{oFirst=false;$("oLine").classList.add("wrong");setTimeout(()=>$("oLine").classList.remove("wrong"),400);$("oFb").textContent="Non ancora… riprova!"}}
+function solO(){const o=OR[oi];if(!R.o[oi]){R.o[oi]={d:"(ha guardato la soluzione)",ok:false};salva()}oDone=true;oFirst=false;$("oBank").innerHTML="";$("oLine").innerHTML="";o[0].forEach(c=>$("oLine").appendChild(pz(c)));$("oLine").classList.add("ok");$("oFb").textContent="Ecco la soluzione: leggila ad alta voce!";say(o[0].map(x=>x[0]).join(""))}
+function nextO(){if(oi<OR.length-1){oi++;drawO();salva()}else{R.oFin=1;salva();$("oBox").style.display="none";$("oFine").style.display="block";
+ $("oFine").innerHTML=`🎉 <b>完成了！</b><br>Frasi giuste al primo tentativo: <b>${oOk} su ${OR.length}</b><br><br><button class="btn" onclick="oi=0;oOk=0;R.oFin=0;salva();$('oFine').style.display='none';$('oBox').style.display='block';drawO()">🔄 Ricomincia</button>`}}
+
+/* ---------- SALVATAGGIO E INVIO ---------- */
+function salva(){Object.assign(R,{mi,ci,oi,mOk,cOk,oOk,score});try{localStorage.setItem(CHIAVE,JSON.stringify(R))}catch(e){}aggStato()}
+const fatte=a=>a.filter(Boolean).length;
+function aggStato(){const tot=MS.length+CH.length+OR.length,f=fatte(R.m)+fatte(R.c)+fatte(R.o);
+ $("stato").textContent=`Es. 1: ${fatte(R.m)}/${MS.length} · Es. 2: ${fatte(R.c)}/${CH.length} · Es. 3: ${fatte(R.o)}/${OR.length}`+(f===tot?" ✅ tutto fatto!":"")}
+function testoRisp(){const nome=$("nome").value.trim()||"(nome?)";const s=[`📚 Compiti ${TITOLO} — ${nome}`,""];
+ const riga=(lab,arr,tot)=>s.push(`${lab}: ${arr.filter(x=>x&&x.ok).length} giuste al primo tentativo su ${fatte(arr)} fatte (totale ${tot})`);
+ riga("1️⃣ Che cosa significa?",R.m,MS.length);
+ MS.forEach((w,i)=>{const r=R.m[i];if(r&&!r.ok)s.push(`❌ ${w[0]}: ha scelto "${r.d}" → giusto: ${w[2]}`);});nonF(MS,R.m,s);
+ s.push("");riga("2️⃣ Scegli la parola giusta",R.c,CH.length);
+ CH.forEach((q,i)=>{const r=R.c[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${q[0].replace("＿","["+r.d+"]")} → giusta: ${q[1][0]}`);});nonF(CH,R.c,s);
+ s.push("");riga("3️⃣ Ricostruisci la frase",R.o,OR.length);
+ OR.forEach((q,i)=>{const r=R.o[i];if(r&&!r.ok)s.push(`❌ ${i+1}. ${r.d} → giusta: ${q[0].map(x=>x[0]).join("")}`);});nonF(OR,R.o,s);
+ return s.join("\n")}
+function nonF(A,r,s){const n=A.map((_,i)=>i+1).filter(i=>!r[i-1]);if(n.length)s.push("⬜ Non fatte: "+n.join(", "))}
+function mandaWA(){if(!$("nome").value.trim()){$("nome").focus();$("stato").textContent="Scrivi prima il tuo nome 🙂";return}
+ window.open("https://api.whatsapp.com/send?text="+encodeURIComponent(testoRisp()),"_blank")}
+function copiaRisp(){const t=testoRisp();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("stato").textContent="Copiato! Incollalo nel gruppo Compiti su WhatsApp.").catch(()=>prompt("Copia questo testo:",t))}
+function azzera(){if(!confirm("Vuoi cancellare tutte le risposte e ricominciare?"))return;try{localStorage.removeItem(CHIAVE)}catch(e){}location.reload()}
+const CHIAVE="maja-compiti-"+location.pathname,TITOLO="Parliamo cinese 3 · Lezione 2A";
+let R={m:[],c:[],o:[]};
+try{const x=JSON.parse(localStorage.getItem(CHIAVE)||"null");if(x&&x.m)R=x}catch(e){}
+try{$("nome").value=localStorage.getItem("maja-nome")||""}catch(e){}
+$("nome").addEventListener("input",()=>{try{localStorage.setItem("maja-nome",$("nome").value)}catch(e){}});
+mi=Math.min(R.mi||0,MS.length-1);mOk=R.mOk||0;ci=Math.min(R.ci||0,CH.length-1);cOk=R.cOk||0;oi=Math.min(R.oi||0,OR.length-1);oOk=R.oOk||0;
+score=R.score||0;$("score").textContent=score;
+drawM();if(R.mFin)nextM();
+drawC();if(R.cFin)nextC();
+drawO();if(R.oFin)nextO();
+aggStato();
+</script>
+<script src="../voce.js"></script>
+</body>
+</html>

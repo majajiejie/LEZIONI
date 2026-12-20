@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Il giornalino della Chinese Academy · Maja Jiejie</title>
+<meta property="og:title" content="Il giornalino della Chinese Academy 📰">
+<meta property="og:description" content="Un progetto per i ragazzi dai 13 anni: una rubrica a testa, un numero al mese.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#e8558f;--pink2:#f78fb3;--red:#d62f3a;--gold:#f2b544;--bg:#fff8f4;--ink:#3a2e2a;--soft:#7a6a62;--line:#f3dbe5;--paper:#fffdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Nunito',Arial,sans-serif;font-size:19px;line-height:1.5}
+h1,h2,h3,.fred{font-family:'Fredoka',sans-serif}
+.zh{font-family:'Noto Sans SC',sans-serif}
+ruby rt{font-family:'Nunito';font-size:.5em;color:var(--soft);font-weight:600}
+
+/* navigazione a schede */
+nav{position:sticky;top:0;z-index:5;background:rgba(255,248,244,.95);backdrop-filter:blur(6px);border-bottom:2px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 12px}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+nav a:hover{border-color:var(--pink);color:var(--pink)}
+
+section{max-width:900px;margin:0 auto;padding:46px 18px 30px;min-height:70vh}
+.tag{display:inline-block;background:#ffe3ee;color:var(--pink);font-weight:800;border-radius:999px;padding:4px 14px;font-size:15px;margin-bottom:10px}
+h2{font-size:clamp(30px,6vw,44px);color:var(--pink);line-height:1.15;margin-bottom:14px}
+h2 .zh{color:var(--ink);font-size:.8em;margin-left:6px}
+p.lead{font-size:21px;margin-bottom:18px}
+
+/* copertina */
+.cover{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.paper{background:var(--paper);border:3px solid var(--ink);border-radius:6px;box-shadow:10px 10px 0 var(--pink);padding:28px 26px 22px;max-width:620px;width:100%;transform:rotate(-1.5deg)}
+.masthead{border-bottom:3px double var(--ink);padding-bottom:10px;margin-bottom:12px}
+.masthead .zh{font-size:clamp(44px,11vw,76px);font-weight:700;line-height:1.1;letter-spacing:6px}
+.masthead .zh ruby rt{font-size:15px;letter-spacing:2px}
+.masthead .name{font-family:'Fredoka';font-size:clamp(22px,5vw,30px);font-weight:600;margin-top:6px}
+.dateline{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.cols div{height:10px;background:#e9e1d6;border-radius:4px}
+.cols div:nth-child(2n){width:80%}
+.stamp{display:inline-block;margin-top:26px;background:var(--red);color:#fff;font-family:'Fredoka';font-weight:600;font-size:22px;padding:8px 22px;border-radius:12px;transform:rotate(2deg)}
+.scroll{margin-top:28px;color:var(--soft);font-weight:800;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* card generiche */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px}
+.card .ico{font-size:34px}
+.card h3{font-size:22px;margin:6px 0 4px}
+.card p{color:var(--soft);font-size:17px}
+
+/* rubriche */
+.rub{cursor:pointer;position:relative;transition:.15s}
+.rub:hover{border-color:var(--pink);transform:translateY(-2px)}
+.rub .zhw{font-family:'Noto Sans SC';font-size:30px;font-weight:700;color:var(--red)}
+.rub .zhw ruby rt{font-size:13px}
+.rub.taken{background:#fff0f5;border-color:var(--pink)}
+.rub .who{display:none;margin-top:10px;font-weight:800;color:var(--pink)}
+.rub.taken .who{display:block}
+.hint{color:var(--soft);font-size:16px;margin:-6px 0 16px}
+
+/* passi */
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{display:flex;gap:16px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px 18px}
+.step::before{counter-increment:s;content:counter(s);flex:0 0 46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;font-family:'Fredoka';font-size:24px;display:grid;place-items:center}
+.step h3{font-size:21px}
+.step p{color:var(--soft);font-size:17px}
+
+/* calendario */
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tl{background:#fff;border:2px solid var(--line);border-radius:20px;padding:18px;text-align:center}
+.tl .when{font-family:'Fredoka';font-size:28px;color:var(--pink);font-weight:700}
+.tl .what{font-weight:800}
+.tl .sub{color:var(--soft);font-size:16px}
+@media(max-width:640px){.timeline{grid-template-columns:1fr}}
+
+/* modello articolo */
+.article{background:var(--paper);border:3px solid var(--ink);border-radius:6px;padding:20px;box-shadow:6px 6px 0 var(--gold)}
+.article .rbr{font-size:14px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:1px}
+.article h3{font-size:26px;margin:4px 0 2px}
+.article .by{color:var(--soft);font-size:15px;margin-bottom:10px}
+.article .zhbox{background:#fff3d6;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:26px}
+.article .zhbox ruby rt{font-size:13px}
+.checks{list-style:none;display:grid;gap:8px;margin-top:16px}
+.checks li{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:600}
+.checks li::before{content:"✅ "}
+
+/* voto nome */
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.name{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;text-align:center;cursor:pointer;user-select:none;transition:.15s}
+.name:hover{border-color:var(--pink)}
+.name .zh{font-size:34px;font-weight:700}
+.name .zh ruby rt{font-size:13px}
+.name .it{color:var(--soft);font-size:16px}
+.name .votes{margin-top:8px;font-family:'Fredoka';font-size:22px;color:var(--pink)}
+.name .ctrl{margin-top:6px;display:flex;justify-content:center;gap:8px}
+.name button{border:0;background:#ffe3ee;border-radius:10px;width:36px;height:32px;font:inherit;font-weight:800;cursor:pointer}
+.name.lead{border-color:var(--gold);box-shadow:0 0 0 3px #fde7b5}
+.reset{margin-top:14px;border:0;background:none;color:var(--soft);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+
+.final{text-align:center}
+.final .big{font-family:'Fredoka';font-size:clamp(30px,7vw,50px);color:var(--pink);font-weight:700;line-height:1.2}
+.final .zh{font-size:40px;margin:16px 0}
+footer{text-align:center;color:var(--soft);font-size:15px;padding:30px 0 50px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#copertina">📰 Inizio</a>
+  <a href="#cose">Cos'è</a>
+  <a href="#rubriche">Rubriche</a>
+  <a href="#come">Come funziona</a>
+  <a href="#calendario">Calendario</a>
+  <a href="#articolo">L'articolo</a>
+  <a href="#nome">Il nome</a>
+  <a href="#via">Si parte!</a>
+</nav>
+
+<!-- 1. COPERTINA -->
+<section id="copertina" class="cover">
+  <div class="paper">
+    <div class="dateline"><span>N. 1</span><span>Chinese Academy</span><span>2027</span></div>
+    <div class="masthead">
+      <div class="zh"><ruby>报<rt>bào</rt></ruby><ruby>纸<rt>zhǐ</rt></ruby></div>
+      <div class="name">Il giornalino della Chinese Academy</div>
+    </div>
+    <p style="font-size:18px">Scritto <b>da voi</b>, per tutti gli studenti della scuola.</p>
+    <div class="cols"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </div>
+  <div class="stamp">Cerchiamo redattori! ✍️</div>
+  <div class="scroll">↓ scorri</div>
+</section>
+
+<!-- 2. COS'È -->
+<section id="cose">
+  <span class="tag">Il progetto</span>
+  <h2>Cos'è il giornalino? <span class="zh"><ruby>我<rt>wǒ</rt></ruby><ruby>们<rt>men</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>报<rt>bào</rt></ruby><ruby>纸<rt>zhǐ</rt></ruby></span></h2>
+  <p class="lead">Un giornalino online della nostra scuola, fatto dai ragazzi dai 13 anni in su. Ognuno cura <b>una rubrica</b> su un tema che gli piace.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🗓️</div><h3>Un numero al mese</h3><p>Esce il primo giorno di ogni mese.</p></div>
+    <div class="card"><div class="ico">✍️</div><h3>Una rubrica a testa</h3><p>Scegli tu l'argomento e lo tieni per tutti i numeri.</p></div>
+    <div class="card"><div class="ico">🌐</div><h3>Pubblicato online</h3><p>Lo leggono studenti, genitori e amici.</p></div>
+    <div class="card"><div class="ico">🙌</div><h3>Libero</h3><p>Non è un compito e non è una gara: partecipa chi ha voglia.</p></div>
+  </div>
+</section>
+
+<!-- 3. RUBRICHE -->
+<section id="rubriche">
+  <span class="tag">Scegli la tua</span>
+  <h2>Le rubriche <span class="zh"><ruby>栏<rt>lán</rt></ruby><ruby>目<rt>mù</rt></ruby></span></h2>
+  <p class="hint">👆 Clicca su una rubrica per prenotarla e scrivi il tuo nome. Hai un'altra idea? Proponila!</p>
+  <div class="grid" id="rubgrid"></div>
+</section>
+
+<!-- 4. COME FUNZIONA -->
+<section id="come">
+  <span class="tag">Come funziona</span>
+  <h2>Facile, in 4 passi</h2>
+  <div class="steps">
+    <div class="step"><div><h3>Scegli la tua rubrica</h3><p>Oggi, o al massimo entro la prossima lezione.</p></div></div>
+    <div class="step"><div><h3>Scrivi il tuo articolo</h3><p>Breve: 5–10 righe, una parola o frase in cinese, una foto o un disegno.</p></div></div>
+    <div class="step"><div><h3>Consegnalo su Google Classroom</h3><p>Trovate il compito "Giornalino" con la scadenza: caricate lì testo e immagini.</p></div></div>
+    <div class="step"><div><h3>Maja impagina e pubblica</h3><p>Rileggo, sistemo e il primo del mese il giornalino è online!</p></div></div>
+  </div>
+</section>
+
+<!-- 5. CALENDARIO -->
+<section id="calendario">
+  <span class="tag">Ogni mese</span>
+  <h2>Il calendario <span class="zh"><ruby>日<rt>rì</rt></ruby><ruby>历<rt>lì</rt></ruby></span></h2>
+  <div class="timeline">
+    <div class="tl"><div class="when">1 → 20</div><div class="what">Scrivete ✍️</div><div class="sub">Avete quasi tre settimane</div></div>
+    <div class="tl"><div class="when">20</div><div class="what">Consegna 📥</div><div class="sub">Su Google Classroom</div></div>
+    <div class="tl"><div class="when">1°</div><div class="what">Esce il numero 🎉</div><div class="sub">Il primo del mese successivo</div></div>
+  </div>
+</section>
+
+<!-- 6. MODELLO ARTICOLO -->
+<section id="articolo">
+  <span class="tag">Esempio</span>
+  <h2>Com'è fatto un articolo</h2>
+  <div class="article">
+    <div class="rbr">Rubrica · Cucina cinese</div>
+    <h3>I ravioli del Capodanno</h3>
+    <div class="by">di Nome Cognome</div>
+    <p>A Capodanno in Cina molte famiglie preparano insieme i ravioli, perché la loro forma ricorda gli antichi lingotti d'oro e porta fortuna per il nuovo anno…</p>
+    <div class="zhbox zh"><ruby>饺<rt>jiǎo</rt></ruby><ruby>子<rt>zi</rt></ruby> <span style="font-family:Nunito;font-size:17px;color:var(--soft)">= ravioli</span></div>
+    <p style="color:var(--soft);font-size:16px">📷 + una foto o un disegno</p>
+  </div>
+  <ul class="checks">
+    <li>Un titolo</li>
+    <li>5–10 righe in italiano</li>
+    <li>Almeno una parola o frase in cinese, con pinyin</li>
+    <li>Una foto o un disegno (tuo!)</li>
+  </ul>
+</section>
+
+<!-- 7. NOME -->
+<section id="nome">
+  <span class="tag">Votiamo!</span>
+  <h2>Come lo chiamiamo? <span class="zh"><ruby>名<rt>míng</rt></ruby><ruby>字<rt>zi</rt></ruby></span></h2>
+  <p class="hint">Il nome lo scegliete voi: usate + e − per contare i voti. Avete un'idea migliore? Aggiungiamola!</p>
+  <div class="names" id="names"></div>
+  <div style="text-align:center;margin-top:14px">
+    <button class="reset" id="addName">➕ Aggiungi un nome</button> ·
+    <button class="reset" id="resetVotes">azzera i voti</button>
+  </div>
+</section>
+
+<!-- 8. FINALE -->
+<section id="via" class="final" style="min-height:60vh;display:flex;flex-direction:column;justify-content:center">
+  <div class="big">Chi c'è? 🙋</div>
+  <div class="zh"><ruby>加<rt>jiā</rt></ruby><ruby>油<rt>yóu</rt></ruby>！</div>
+  <p class="lead">Scegli la tua rubrica e il primo numero esce il <b>1° gennaio</b>.<br>Prima consegna: <b>20 dicembre</b> su Google Classroom.</p>
+</section>
+
+<footer>Maja Jiejie · Chinese Academy</footer>
+
+<script>
+const RUBRICHE=[
+ ['🌿','中医','Zhōngyī','Medicina cinese','Erbe, punti, yin e yang: la salute alla cinese.'],
+ ['🥟','美食','měishí','Cucina cinese','Una ricetta o un piatto al mese, con la sua storia.'],
+ ['🏮','节日','jiérì','Feste e tradizioni','La festa del mese: cosa si fa e perché.'],
+ ['🔤','汉字','Hànzì','Il carattere del mese','Un carattere curioso: com\'è nato, cosa significa.'],
+ ['🎵','音乐','yīnyuè','Musica','Una canzone cinese da scoprire (C-pop, tradizionale…).'],
+ ['🎬','电影','diànyǐng','Film, serie e anime','Consigli da vedere, con qualche parola imparata.'],
+ ['✈️','旅游','lǚyóu','Viaggi in Cina','Una città o un posto da sogno da raccontare.'],
+ ['🐉','故事','gùshi','Leggende e miti','Draghi, eroi e storie antiche.'],
+ ['🥋','运动','yùndòng','Sport e kung fu','Tai chi, ping pong, arti marziali…'],
+ ['😂','笑话','xiàohua','Barzellette e giochi','Indovinelli, meme e giochi di parole in cinese.'],
+];
+const SYL={'中医':['zhōng','yī'],'美食':['měi','shí'],'节日':['jié','rì'],'汉字':['hàn','zì'],'音乐':['yīn','yuè'],'电影':['diàn','yǐng'],'旅游':['lǚ','yóu'],'故事':['gù','shi'],'运动':['yùn','dòng'],'笑话':['xiào','hua']};
+function rb(zh){const s=SYL[zh];return [...zh].map((c,i)=>`<ruby>${c}<rt>${s[i]}</rt></ruby>`).join('');}
+
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// rubriche
+let presi=store.get('giorn_rub',{});
+function drawRub(){
+ document.getElementById('rubgrid').innerHTML=RUBRICHE.map((r,i)=>`
+  <div class="card rub ${presi[i]?'taken':''}" data-i="${i}">
+   <div class="ico">${r[0]}</div>
+   <div class="zhw">${rb(r[1])}</div>
+   <h3>${r[3]}</h3><p>${r[4]}</p>
+   <div class="who">✍️ ${presi[i]||''}</div>
+  </div>`).join('');
+ document.querySelectorAll('.rub').forEach(el=>el.onclick=()=>{
+  const i=el.dataset.i;
+  if(presi[i]){ if(confirm('Liberare questa rubrica?')){delete presi[i];} }
+  else{const n=prompt('Chi prende la rubrica "'+RUBRICHE[i][3]+'"?'); if(n&&n.trim()) presi[i]=n.trim();}
+  store.set('giorn_rub',presi);drawRub();
+ });
+}
+drawRub();
+
+// nomi
+const NOMI_BASE=[
+ ['月报',['yuè','bào'],'"Il mensile"'],
+ ['熊猫报',['xióng','māo','bào'],'"Il giornale del panda"'],
+ ['小龙报',['xiǎo','lóng','bào'],'"Il giornale del draghetto"'],
+ ['茶馆',['chá','guǎn'],'"La sala da tè": dove si chiacchiera'],
+ ['你好报',['nǐ','hǎo','bào'],'"Il giornale Ciao!"'],
+];
+let nomi=store.get('giorn_nomi',null)||NOMI_BASE.map(n=>({zh:n[0],py:n[1],it:n[2],v:0}));
+function drawNames(){
+ const max=Math.max(...nomi.map(n=>n.v));
+ document.getElementById('names').innerHTML=nomi.map((n,i)=>`
+  <div class="name ${max>0&&n.v===max?'lead':''}">
+   <div class="zh">${n.py?[...n.zh].map((c,j)=>`<ruby>${c}<rt>${n.py[j]||''}</rt></ruby>`).join(''):n.zh}</div>
+   <div class="it">${n.it}</div>
+   <div class="votes">${n.v} ${n.v===1?'voto':'voti'}</div>
+   <div class="ctrl"><button data-i="${i}" data-d="-1">−</button><button data-i="${i}" data-d="1">+</button></div>
+  </div>`).join('');
+ document.querySelectorAll('.name button').forEach(b=>b.onclick=()=>{
+  const n=nomi[b.dataset.i];n.v=Math.max(0,n.v+ +b.dataset.d);store.set('giorn_nomi',nomi);drawNames();});
+}
+drawNames();
+document.getElementById('addName').onclick=()=>{
+ const t=prompt('Nuovo nome per il giornalino:'); if(!t||!t.trim())return;
+ nomi.push({zh:t.trim(),py:null,it:'proposto in classe',v:0});store.set('giorn_nomi',nomi);drawNames();};
+document.getElementById('resetVotes').onclick=()=>{
+ if(confirm('Azzerare voti e nomi aggiunti?')){nomi=NOMI_BASE.map(n=>({zh:n[0],py:n[1],it:n[2],v:0}));presi={};store.set('giorn_nomi',nomi);store.set('giorn_rub',presi);drawNames();drawRub();}};
+</script>
+</body>
+</html>
