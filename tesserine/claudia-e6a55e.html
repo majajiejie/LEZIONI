@@ -80,6 +80,14 @@ a.mat:after{content:"→";color:var(--rosso)}
 .consiglio b{font-family:Fredoka,sans-serif;font-size:17px;display:block}
 .consiglio .desc{color:var(--tenue);font-size:14px;margin-top:2px}
 .consiglio .liv{display:inline-block;background:#fff5f6;color:var(--rosso);font-weight:700;font-size:12px;border-radius:8px;padding:1px 8px;margin-top:4px}
+.cal li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--linea)}
+.cal li:last-child{border:0}
+.cal .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--rosso);color:#fff;font:700 14px Fredoka,sans-serif;display:flex;align-items:center;justify-content:center}
+.cal .q{flex:1;font-weight:600}
+.cal .o{color:var(--rosso-scuro);font-weight:700}
+.cal li.fatta{opacity:.55}
+.cal li.fatta .n{background:var(--verde)}
+.cal li.fatta .q:after{content:" ✓ fatta";color:var(--verde);font-weight:700;font-size:13px}
 </style>
 </head>
 <body>
@@ -106,6 +114,9 @@ a.mat:after{content:"→";color:var(--rosso)}
   </div>
   <a class="btn meet" id="meet" target="_blank" rel="noopener" hidden>🎥 Entra in lezione (Google Meet)</a>
   <div id="avviso"></div>
+
+  <div id="seccal" hidden><h2>Le tue lezioni</h2>
+  <div class="box"><ul class="storico cal" id="calendario"></ul></div></div>
 
   <h2>Compiti da fare</h2>
   <div class="box"><div id="compiti"></div>
@@ -148,7 +159,7 @@ a.mat:after{content:"→";color:var(--rosso)}
 const DATI_APERTI = {
  "nome": "Claudia",
  "rimanenti": 9,
- "aggiornata": "17 dicembre 2026",
+ "aggiornata": "20 dicembre 2026",
  "compiti": null,
  "storico": [
   {
@@ -212,7 +223,60 @@ const DATI_APERTI = {
    "url": "https://open.spotify.com/episode/4Ewn2qkEVpoia1FwHsrrOK"
   }
  ],
- "meet": "https://meet.google.com/xca-qeho-hys"
+ "meet": "https://meet.google.com/xca-qeho-hys",
+ "calendario": [
+  {
+   "n": 1,
+   "quando": "mercoledì 16 dicembre 2026",
+   "ora": "17:00",
+   "fatta": true
+  },
+  {
+   "n": 2,
+   "quando": "mercoledì 13 gennaio 2027",
+   "ora": "17:00"
+  },
+  {
+   "n": 3,
+   "quando": "venerdì 22 gennaio 2027",
+   "ora": "11:00"
+  },
+  {
+   "n": 4,
+   "quando": "venerdì 5 febbraio 2027",
+   "ora": "11:00"
+  },
+  {
+   "n": 5,
+   "quando": "venerdì 19 febbraio 2027",
+   "ora": "11:00"
+  },
+  {
+   "n": 6,
+   "quando": "venerdì 5 marzo 2027",
+   "ora": "11:00"
+  },
+  {
+   "n": 7,
+   "quando": "venerdì 19 marzo 2027",
+   "ora": "11:00"
+  },
+  {
+   "n": 8,
+   "quando": "venerdì 2 aprile 2027",
+   "ora": "11:00"
+  },
+  {
+   "n": 9,
+   "quando": "venerdì 16 aprile 2027",
+   "ora": "11:00"
+  },
+  {
+   "n": 10,
+   "quando": "venerdì 30 aprile 2027",
+   "ora": "11:00"
+  }
+ ]
 };
 /*DATI-FINE*/
 const $ = id => document.getElementById(id);
@@ -265,6 +329,8 @@ $("diario").innerHTML = st.length
   : '<li class="vuoto">Qui trovi cosa abbiamo fatto a ogni lezione.</li>';
 const M = DATI.materiali || [];
 if (M.length) { $("materiali").innerHTML = M.map(m => '<a class="mat" target="_blank" rel="noopener" href="' + esc(m.url) + '">' + esc(m.titolo) + '</a>').join(""); $("secmat").hidden = false; }
+const CAL = DATI.calendario || [];
+if (CAL.length) { $("calendario").innerHTML = CAL.map(l => '<li class="' + (l.fatta ? 'fatta' : '') + '"><span class="n">' + esc(l.n) + '</span><span class="q">' + esc(l.quando) + '</span><span class="o">' + esc(l.ora) + '</span></li>').join(""); $("seccal").hidden = false; }
 const ICONE = {podcast:"🎧", video:"📺", app:"📱", libro:"📖", sito:"🌐"};
 const K = DATI.consigli || [];
 if (K.length) { $("consigli").innerHTML = K.map(k => '<a class="consiglio" target="_blank" rel="noopener" href="' + esc(k.url) + '"><span class="ic">' + (ICONE[k.tipo] || "🎧") + '</span><span><b>' + esc(k.titolo) + '</b>' + (k.descrizione ? '<div class="desc">' + esc(k.descrizione) + '</div>' : '') + (k.livello ? '<span class="liv">' + esc(k.livello) + '</span>' : '') + '</span></a>').join(""); $("seccons").hidden = false; }
