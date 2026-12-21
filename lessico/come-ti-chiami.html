@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你叫什么名字？ · Maja Jiejie</title>
+<script src="../voce.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#c8312b; --red-d:#9e221d; --gold:#f2b632; --cream:#fff8ec;
+    --ink:#2b2320; --green:#5aa63c; --blue:#2f7fc1; --muted:#8a7b70;
+    --t1:#2f7fc1; --t2:#5aa63c; --t3:#e08a1e; --t4:#c8312b; --t0:#8a7b70;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+    background:var(--cream);
+    background-image:radial-gradient(circle at 10% 10%,#ffe9c4 0,transparent 40%),radial-gradient(circle at 90% 90%,#ffd9cf 0,transparent 40%);
+    min-height:100vh;display:flex;flex-direction:column;
+  }
+  .han{font-family:'Noto Serif SC','Songti SC','SimSun',serif}
+  header{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:12px 20px;background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red-d);
+  }
+  header .logo{font-size:1.5rem;font-weight:900;letter-spacing:.5px}
+  header .logo span{color:var(--gold)}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+  nav button{
+    font:inherit;font-weight:800;font-size:1rem;border:0;cursor:pointer;
+    padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;transition:.15s;
+  }
+  nav button:hover{background:rgba(255,255,255,.3)}
+  nav button.on{background:var(--gold);color:var(--ink)}
+  main{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:28px 16px 40px}
+  section{display:none;width:100%;max-width:980px;animation:fade .3s}
+  section.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h2{font-size:2rem;font-weight:900;text-align:center;margin-bottom:6px}
+  .sub{text-align:center;color:var(--muted);font-size:1.15rem;margin-bottom:22px}
+  .btn{
+    font:inherit;font-weight:900;font-size:1.15rem;border:0;cursor:pointer;
+    padding:12px 24px;border-radius:16px;background:var(--red);color:#fff;
+    box-shadow:0 4px 0 var(--red-d);transition:.1s;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-d)}
+  .btn.light{background:#fff;color:var(--ink);box-shadow:0 4px 0 #e2d4c2}
+  .btn.gold{background:var(--gold);color:var(--ink);box-shadow:0 4px 0 #c48d14}
+  .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+  /* COVER */
+  .cover{text-align:center;padding:30px 10px}
+  .cover .big{font-size:clamp(3.5rem,11vw,7rem);color:var(--red);line-height:1.1}
+  .cover .py{font-size:clamp(1.3rem,3vw,2rem);color:var(--muted);font-weight:800;margin-top:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:30px}
+  .tile{
+    background:#fff;border-radius:20px;padding:14px 8px 12px;text-align:center;cursor:pointer;
+    box-shadow:0 5px 0 #eadcc9;transition:.15s;border:3px solid transparent;
+  }
+  .tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+  .tile .p{font-size:1.25rem;font-weight:800}
+  .tile .c{font-size:3rem;line-height:1.2}
+  .tile .it{font-size:.95rem;color:var(--muted);font-weight:700}
+
+  /* FLASHCARD */
+  .fc-wrap{perspective:1400px;display:flex;justify-content:center}
+  .fc{
+    width:min(520px,92vw);height:360px;position:relative;cursor:pointer;
+    transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);
+  }
+  .fc.flip{transform:rotateY(180deg)}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;border-radius:28px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#fff;box-shadow:0 8px 0 #eadcc9,0 14px 30px rgba(0,0,0,.08);
+    border:4px solid var(--gold);
+  }
+  .face.back{transform:rotateY(180deg);background:#fffdf7}
+  .face .c{font-size:clamp(6rem,20vw,9.5rem);line-height:1.1}
+  .face .hint{position:absolute;bottom:16px;color:var(--muted);font-weight:700}
+  .face .p{font-size:2.6rem;font-weight:900}
+  .face .c2{font-size:5.5rem;line-height:1.15}
+  .face .it{font-size:1.5rem;font-weight:800;color:var(--muted);margin-top:6px;text-align:center;padding:0 14px}
+  .counter{text-align:center;font-weight:800;color:var(--muted);margin-top:16px;font-size:1.1rem}
+  .speak{
+    border:0;background:var(--blue);color:#fff;width:52px;height:52px;border-radius:50%;
+    font-size:1.5rem;cursor:pointer;box-shadow:0 4px 0 #1f5d92;
+  }
+  .face .speak{position:absolute;top:16px;right:16px}
+
+  /* QUIZ */
+  .bar{height:14px;background:#f0e3d0;border-radius:999px;overflow:hidden;max-width:520px;margin:0 auto 18px}
+  .bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+  .q-card{
+    background:#fff;border-radius:28px;max-width:560px;margin:0 auto;padding:26px 20px 30px;text-align:center;
+    box-shadow:0 8px 0 #eadcc9;
+  }
+  .q-card .c{font-size:clamp(5.5rem,18vw,8rem);line-height:1.15}
+  .q-card .p{font-size:3rem;font-weight:900;margin:14px 0}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .opt{
+    font:inherit;font-weight:900;font-size:1.7rem;padding:16px 8px;border-radius:18px;cursor:pointer;
+    border:3px solid #eadcc9;background:#fffaf2;transition:.12s;color:var(--ink);
+  }
+  .opt.han{font-size:2.6rem;font-weight:700}
+  .opt:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .opt.ok{background:#e4f5dc;border-color:var(--green)}
+  .opt.no{background:#fde3e1;border-color:var(--red);animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .score{text-align:center;font-weight:900;font-size:1.2rem;margin-bottom:10px}
+  .score b{color:var(--green)}
+  .end{text-align:center;padding:30px}
+  .end .stars{font-size:3.5rem;margin:10px 0}
+
+  /* TONES */
+  .tones{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+  .tone{
+    font:inherit;font-weight:900;font-size:1.1rem;padding:12px 4px;border-radius:18px;cursor:pointer;
+    border:3px solid #eadcc9;background:#fffaf2;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;
+  }
+  .tone svg{width:56px;height:40px}
+  .tone.ok{background:#e4f5dc;border-color:var(--green)}
+  .tone.no{background:#fde3e1;border-color:var(--red);animation:shake .35s}
+
+  /* MEMORY */
+  .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:640px;margin:0 auto}
+  .mc{aspect-ratio:1/1;perspective:800px;cursor:pointer}
+  .mc .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .4s}
+  .mc.open .in,.mc.done .in{transform:rotateY(180deg)}
+  .mc .f,.mc .b{
+    position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;
+  }
+  .mc .f{background:var(--red);color:var(--gold);font-size:2.2rem;box-shadow:0 4px 0 var(--red-d)}
+  .mc .b{background:#fff;transform:rotateY(180deg);border:3px solid var(--gold);box-shadow:0 4px 0 #eadcc9}
+  .mc .b.han{font-size:clamp(2rem,7vw,3.2rem)}
+  .mc .b.pyc{font-size:clamp(1.1rem,3.6vw,1.7rem);font-weight:900}
+  .mc.done .b{background:#e4f5dc;border-color:var(--green)}
+
+  .t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}.t4{color:var(--t4)}.t0{color:var(--t0)}
+  .legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-weight:800;margin-top:8px;font-size:1rem}
+  .toggle{display:flex;justify-content:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .toggle label{font-weight:800;background:#fff;padding:8px 14px;border-radius:999px;box-shadow:0 3px 0 #eadcc9;cursor:pointer}
+  .confetti{position:fixed;top:-20px;font-size:1.8rem;pointer-events:none;animation:fall linear forwards;z-index:9}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+  @media(max-width:560px){.opts{grid-template-columns:1fr 1fr}.mem{grid-template-columns:repeat(3,1fr)}.tones{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Maja <span>Jiejie</span></div>
+  <nav id="nav">
+    <button data-s="home" class="on">🏠 Parole</button>
+    <button data-s="flash">🃏 Flashcard</button>
+    <button data-s="q1">❓ Che pinyin è?</button>
+    <button data-s="q2">🔍 Che carattere è?</button>
+    <button data-s="tone">🎵 Che tono è?</button>
+    <button data-s="mem">🧠 Memory</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home" class="on">
+    <div class="cover">
+      <div class="py">nǐ jiào shénme míngzi?</div>
+      <div class="big han">你叫什么名字？</div>
+      <p class="sub" style="margin-top:14px">Clicca su una parola per ascoltarla 🔊</p>
+      <div class="legend"><span class="t1">1° tono ā</span><span class="t2">2° tono á</span><span class="t3">3° tono ǎ</span><span class="t4">4° tono à</span><span class="t0">tono neutro a</span></div>
+      <div class="grid" id="tiles"></div>
+      <div class="row"><button class="btn" onclick="go('flash')">Iniziamo! 开始！</button></div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD -->
+  <section id="flash">
+    <h2>Flashcard</h2>
+    <p class="sub">Guarda il carattere, prova a dire il pinyin… poi gira la carta!</p>
+    <div class="fc-wrap">
+      <div class="fc" id="fc" onclick="flip()">
+        <div class="face front">
+          <div class="c han" id="fcC"></div>
+          <div class="hint">👆 tocca per girare</div>
+        </div>
+        <div class="face back">
+          <button class="speak" onclick="event.stopPropagation();say(cur().c)">🔊</button>
+          <div class="p" id="fcP"></div>
+          <div class="c2 han" id="fcC2"></div>
+          <div class="it" id="fcI"></div>
+        </div>
+      </div>
+    </div>
+    <div class="counter" id="fcN"></div>
+    <div class="row">
+      <button class="btn light" onclick="fcMove(-1)">◀ Indietro</button>
+      <button class="btn gold" onclick="fcShuffle()">🔀 Mescola</button>
+      <button class="btn" onclick="fcMove(1)">Avanti ▶</button>
+    </div>
+  </section>
+
+  <!-- QUIZ 1: carattere -> pinyin -->
+  <section id="q1">
+    <h2>Che pinyin è?</h2>
+    <p class="sub">Scegli il pinyin giusto per il carattere</p>
+    <div class="score" id="q1S"></div>
+    <div class="bar"><i id="q1B"></i></div>
+    <div id="q1Box"></div>
+  </section>
+
+  <!-- QUIZ 2: pinyin -> carattere -->
+  <section id="q2">
+    <h2>Che carattere è?</h2>
+    <p class="sub">Leggi (e ascolta) il pinyin, poi trova il carattere</p>
+    <div class="score" id="q2S"></div>
+    <div class="bar"><i id="q2B"></i></div>
+    <div id="q2Box"></div>
+  </section>
+
+  <!-- TONES -->
+  <section id="tone">
+    <h2>Che tono è?</h2>
+    <p class="sub">Ascolta e scegli il tono giusto</p>
+    <div class="score" id="tS"></div>
+    <div class="bar"><i id="tB"></i></div>
+    <div id="tBox"></div>
+  </section>
+
+  <!-- MEMORY -->
+  <section id="mem">
+    <h2>Memory</h2>
+    <p class="sub">Trova le coppie: carattere + pinyin</p>
+    <div class="score" id="mS"></div>
+    <div class="mem" id="memBox"></div>
+    <div class="row"><button class="btn gold" onclick="memNew()">🔄 Nuova partita</button></div>
+  </section>
+</main>
+
+<script>
+const W = [
+  {c:'叫',  p:'jiào',   it:'chiamarsi',            t:[4]},
+  {c:'什么',p:'shénme', it:'che cosa? / che?',      t:[2,0]},
+  {c:'名字',p:'míngzi', it:'nome',                 t:[2,0]},
+  {c:'姓',  p:'xìng',   it:'cognome / di cognome fare', t:[4]},
+  {c:'的',  p:'de',     it:'di (particella del possesso)', t:[0]},
+  {c:'对',  p:'duì',    it:'giusto, corretto',     t:[4]},
+  {c:'多',  p:'duō',    it:'molto / quanto',       t:[1]},
+  {c:'大',  p:'dà',     it:'grande',               t:[4]},
+  {c:'岁',  p:'suì',    it:'anni (di età)',        t:[4]},
+  {c:'她',  p:'tā',     it:'lei',                  t:[1]},
+  {c:'几',  p:'jǐ',     it:'quanti? (numeri piccoli)', t:[3]},
+];
+
+/* pinyin colorato per tono */
+const syl = {'什么':['shén','me'],'名字':['míng','zi']};
+function pyHTML(w){
+  const parts = syl[w.c] || [w.p];
+  return parts.map((s,i)=>`<span class="t${w.t[i]}">${s}</span>`).join('');
+}
+
+/* AUDIO */
+let zhVoice=null;
+function loadVoices(){
+  const v = speechSynthesis.getVoices();
+  zhVoice = v.find(x=>/zh[-_]CN/i.test(x.lang)) || v.find(x=>/^zh/i.test(x.lang)) || null;
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function say(t){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  u.lang='zh-CN'; u.rate=.75; if(zhVoice) u.voice=zhVoice;
+  speechSynthesis.speak(u);
+}
+
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+
+/* NAV */
+function go(id){
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  if(id==='q1') q1Start(); if(id==='q2') q2Start(); if(id==='tone') tStart(); if(id==='mem') memNew();
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
+
+/* HOME tiles */
+document.getElementById('tiles').innerHTML = W.map((w,i)=>`
+  <div class="tile" onclick="say('${w.c}')">
+    <div class="p">${pyHTML(w)}</div>
+    <div class="c han">${w.c}</div>
+    <div class="it">${w.it}</div>
+  </div>`).join('');
+
+/* FLASHCARD */
+let fcOrder=[...W.keys()], fcI=0;
+const cur=()=>W[fcOrder[fcI]];
+function fcShow(){
+  const w=cur(), fc=document.getElementById('fc');
+  fc.classList.remove('flip');
+  setTimeout(()=>{
+    document.getElementById('fcC').textContent=w.c;
+    document.getElementById('fcC2').textContent=w.c;
+    document.getElementById('fcP').innerHTML=pyHTML(w);
+    document.getElementById('fcI').textContent=w.it;
+  }, fc.classList.contains('flip')?0:150);
+  document.getElementById('fcN').textContent=`${fcI+1} / ${W.length}`;
+}
+function flip(){const fc=document.getElementById('fc');fc.classList.toggle('flip');if(fc.classList.contains('flip'))say(cur().c);}
+function fcMove(d){fcI=(fcI+d+W.length)%W.length;fcShow();}
+function fcShuffle(){fcOrder=shuffle(fcOrder);fcI=0;fcShow();}
+fcShow();
+
+/* generic quiz engine */
+function makeQuiz(cfg){
+  let order,i,score,locked;
+  function start(){order=shuffle(W);i=0;score=0;render();}
+  function render(){
+    const bar=document.getElementById(cfg.bar), box=document.getElementById(cfg.box), sc=document.getElementById(cfg.score);
+    bar.style.width=(i/order.length*100)+'%';
+    sc.innerHTML=`⭐ <b>${score}</b> / ${order.length}`;
+    if(i>=order.length){ return finish(box,score,order.length,start); }
+    locked=false; box.dataset.miss='';
+    const w=order[i];
+    const opts=cfg.options(w);
+    box.innerHTML=`<div class="q-card">${cfg.prompt(w)}<div class="${cfg.gridClass||'opts'}">${opts.map((o,k)=>`<button class="${cfg.optClass(o)}" data-k="${k}">${cfg.label(o)}</button>`).join('')}</div></div>`;
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+      if(locked) return;
+      const o=opts[+b.dataset.k];
+      if(cfg.isRight(o,w)){
+        locked=true; b.classList.add('ok'); say(w.c);
+        if(!b.dataset.wrong && !box.dataset.miss) score++;
+        setTimeout(()=>{i++;box.dataset.miss='';render();},1100);
+      }else{ b.classList.add('no'); box.dataset.miss='1'; }
+    });
+    if(cfg.autoSay) setTimeout(()=>say(w.c),300);
+  }
+  return start;
+}
+function distract(w,key,n=3){ return shuffle(W.filter(x=>x!==w)).slice(0,n); }
+
+const q1Start = makeQuiz({
+  bar:'q1B',box:'q1Box',score:'q1S',
+  prompt:w=>`<div class="c han">${w.c}</div>`,
+  options:w=>shuffle([w,...distract(w)]),
+  optClass:()=> 'opt', label:o=>o.p, isRight:(o,w)=>o===w
+});
+const q2Start = makeQuiz({
+  bar:'q2B',box:'q2Box',score:'q2S',autoSay:true,
+  prompt:w=>`<div class="p">${pyHTML(w)}</div><button class="speak" onclick="say('${w.c}')">🔊</button>`,
+  options:w=>shuffle([w,...distract(w)]),
+  optClass:()=> 'opt han', label:o=>o.c, isRight:(o,w)=>o===w
+});
+
+/* TONES: solo parole di una sillaba */
+const toneSvg = {
+  1:'<svg viewBox="0 0 56 40"><path d="M6 10 H50" stroke="#2f7fc1" stroke-width="6" stroke-linecap="round" fill="none"/></svg>',
+  2:'<svg viewBox="0 0 56 40"><path d="M8 32 L48 8" stroke="#5aa63c" stroke-width="6" stroke-linecap="round" fill="none"/></svg>',
+  3:'<svg viewBox="0 0 56 40"><path d="M8 14 Q26 44 48 8" stroke="#e08a1e" stroke-width="6" stroke-linecap="round" fill="none"/></svg>',
+  4:'<svg viewBox="0 0 56 40"><path d="M8 8 L48 32" stroke="#c8312b" stroke-width="6" stroke-linecap="round" fill="none"/></svg>',
+  0:'<svg viewBox="0 0 56 40"><circle cx="28" cy="20" r="7" fill="#8a7b70"/></svg>'
+};
+const toneName={1:'1° tono',2:'2° tono',3:'3° tono',4:'4° tono',0:'neutro'};
+const plain={jiào:'jiao',xìng:'xing',de:'de',duì:'dui',duō:'duo',dà:'da',suì:'sui',tā:'ta',jǐ:'ji'};
+let tOrder,tI,tScore,tLock,tMiss;
+function tStart(){tOrder=shuffle(W.filter(w=>w.t.length===1));tI=0;tScore=0;tRender();}
+function tRender(){
+  const box=document.getElementById('tBox');
+  document.getElementById('tB').style.width=(tI/tOrder.length*100)+'%';
+  document.getElementById('tS').innerHTML=`⭐ <b>${tScore}</b> / ${tOrder.length}`;
+  if(tI>=tOrder.length) return finish(box,tScore,tOrder.length,tStart);
+  const w=tOrder[tI]; tLock=false; tMiss=false;
+  box.innerHTML=`<div class="q-card"><div class="c han">${w.c}</div>
+    <div class="p" style="font-size:2.2rem;color:var(--muted)">${plain[w.p]} <button class="speak" onclick="say('${w.c}')">🔊</button></div>
+    <div class="tones">${[1,2,3,4].map(t=>`<button class="tone" data-t="${t}">${toneSvg[t]}${toneName[t]}</button>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="tone" data-t="0" style="flex-direction:row;padding:10px 20px">${toneSvg[0]} tono neutro</button></div></div>`;
+  setTimeout(()=>say(w.c),300);
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+    if(tLock) return;
+    if(+b.dataset.t===w.t[0]){
+      tLock=true;b.classList.add('ok');if(!tMiss)tScore++;
+      box.querySelector('.p').innerHTML=pyHTML(w);
+      setTimeout(()=>{tI++;tRender();},1200);
+    }else{b.classList.add('no');tMiss=true;}
+  });
+}
+
+function finish(box,s,n,again){
+  const r=s/n; const stars=r===1?'⭐⭐⭐':r>=.7?'⭐⭐':r>=.4?'⭐':'💪';
+  const msg=r===1?'太棒了！Bravissimo!':r>=.7?'很好！Molto bene!':'加油！Riproviamo!';
+  box.innerHTML=`<div class="q-card end"><div class="stars">${stars}</div><h2>${msg}</h2><p class="sub">Hai fatto ${s} su ${n}</p><button class="btn">🔄 Ancora!</button></div>`;
+  box.querySelector('.btn').onclick=again;
+  if(r>=.7) confetti();
+}
+function confetti(){
+  const e=['🏮','⭐','🧧','🎉','✨'];
+  for(let k=0;k<26;k++){const d=document.createElement('div');d.className='confetti';d.textContent=e[k%e.length];
+    d.style.left=Math.random()*100+'vw';d.style.animationDuration=(1.8+Math.random()*1.8)+'s';d.style.animationDelay=Math.random()*.6+'s';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),4500);}
+}
+
+/* MEMORY */
+let mOpen=[],mPairs=0,mMoves=0,mTotal=6,mLock=false;
+function memNew(){
+  const pick=shuffle(W).slice(0,mTotal);
+  const cards=shuffle(pick.flatMap((w,k)=>[{k,txt:w.c,type:'han',w},{k,txt:pyHTML(w),type:'pyc',w}]));
+  mOpen=[];mPairs=0;mMoves=0;mLock=false;
+  const box=document.getElementById('memBox');
+  box.innerHTML=cards.map((c,i)=>`<div class="mc" data-i="${i}"><div class="in"><div class="f han">福</div><div class="b ${c.type==='han'?'han':'pyc'}">${c.txt}</div></div></div>`).join('');
+  memScore();
+  box.querySelectorAll('.mc').forEach(el=>el.onclick=()=>{
+    const c=cards[+el.dataset.i];
+    if(mLock||el.classList.contains('open')||el.classList.contains('done')) return;
+    el.classList.add('open'); mOpen.push({el,c});
+    if(c.type==='han') say(c.w.c);
+    if(mOpen.length===2){
+      mMoves++; const [a,b]=mOpen;
+      if(a.c.k===b.c.k){
+        setTimeout(()=>{a.el.classList.add('done');b.el.classList.add('done');say(a.c.w.c);},350);
+        mPairs++; mOpen=[];
+        if(mPairs===mTotal) setTimeout(()=>{confetti();},700);
+      }else{
+        mLock=true;
+        setTimeout(()=>{a.el.classList.remove('open');b.el.classList.remove('open');mOpen=[];mLock=false;},1100);
+      }
+      memScore();
+    }
+  });
+}
+function memScore(){document.getElementById('mS').innerHTML=`Coppie: <b>${mPairs}</b> / ${mTotal} &nbsp;·&nbsp; Mosse: ${mMoves}`;}
+</script>
+</body>
+</html>
