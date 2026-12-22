@@ -64,6 +64,7 @@ main{flex:1;width:100%;max-width:1150px;margin:0 auto;padding:4px 16px 24px;disp
 </header>
 <nav id="nav"></nav>
 <main><div class="card" id="card"></div>
+<div class="cons hid" id="torna" style="text-align:center;margin-top:12px">&nbsp;</div>
 <div class="piede"><button class="b2" id="prev">◀ Indietro</button><b id="cnt"></b><button class="b1" id="next">Avanti ▶</button><button class="b2" id="bpy">Pinyin sì / no</button></div></main>
 <script src="../voce.js"></script>
 <script>
@@ -138,12 +139,13 @@ function indovina(){const s=PG[Math.random()*PG.length|0];const T=[['Sei italian
  C.querySelectorAll('.q button').forEach((b,n)=>b.onclick=()=>{const t=T[n],v=!!t[2](s),r=t[v?3:4],d=b.querySelector('.r');d.innerHTML=f(...r);d.classList.remove('hid');say(r[0]);pb.forEach((x,m)=>{if(!!t[2](PG[m])!==v)x.classList.add('out')})});
  pb.forEach((b,n)=>b.onclick=()=>{const ok=PG[n]===s;$('es').innerHTML=ok?`<b><span class="zh">${s[1]}</span>! Indovinato!</b>`:'No, riprovate!';if(ok)pb.forEach((x,m)=>x.classList.toggle('out',m!=n));else b.classList.add('out')});$('alt').onclick=indovina}
 SEZ.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{sez=k;i=0;draw()};$('nav').appendChild(b)});
-function draw(){[...$('nav').children].forEach((b,k)=>b.classList.toggle('on',k==sez));SEZ[sez][2](i);$('cnt').textContent=(i+1)+' / '+SEZ[sez][1]();$('prev').disabled=!sez&&!i}
+function draw(){[...$('nav').children].forEach((b,k)=>b.classList.toggle('on',k==sez));SEZ[sez][2](i);$('cnt').textContent=(i+1)+' / '+SEZ[sez][1]();$('prev').disabled=!sez&&!i;const u=i==SEZ[sez][1]()-1,t=u&&(sez==3?8:sez==7?11:0);$('torna').textContent=t?'Fine del gioco! Torniamo alla presentazione, pagina '+t:'\u00a0';$('torna').classList.toggle('hid',!t)}
 $('next').onclick=()=>{if(i<SEZ[sez][1]()-1)i++;else if(sez<SEZ.length-1){sez++;i=0}else return;draw()};
 $('prev').onclick=()=>{if(i)i--;else if(sez){sez--;i=SEZ[sez][1]()-1}draw()};
 $('bpy').onclick=()=>document.body.classList.toggle('nopy');
 document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')$('next').click();if(e.key=='ArrowLeft')$('prev').click()});
-draw();
+const vai=()=>{const k={'#frase':3,'#personaggi':6}[location.hash];if(k){sez=k;i=0}draw()};
+window.addEventListener('hashchange',vai);vai();
 </script>
 </body>
 </html>
