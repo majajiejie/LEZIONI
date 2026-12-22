@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Il Linguaggio dell'Energia · Ripasso</title>
+<style>
+:root{--rosso:#d9443a;--verde:#2a7d72;--oro:#b57d12;--crema:#fdf1dc;--testo:#3a2a1e;--linea:#f0dcc0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans","Segoe UI",system-ui,sans-serif;background:var(--crema);color:var(--testo);min-height:100vh;display:flex;flex-direction:column}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif;font-weight:700;line-height:1.3}
+.py{color:var(--oro);line-height:1.35}
+.nopy .py{visibility:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+button:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;padding:10px 20px;background:#fff;border-bottom:3px solid var(--rosso)}
+header h1{font-size:1.15rem}
+.sq{display:flex;gap:10px;align-items:center;font-weight:700}
+.sq span{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;color:#fff}
+.sq .a{background:var(--rosso)}.sq .b{background:var(--verde)}
+.sq button{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--testo);font-weight:800}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
+nav button{padding:9px 16px;border-radius:22px;background:#fff;border:2px solid var(--linea);font-weight:700}
+nav button.on{background:var(--rosso);border-color:var(--rosso);color:#fff}
+main{flex:1;width:100%;max-width:1150px;margin:0 auto;padding:4px 16px 24px;display:flex;flex-direction:column}
+.card{flex:1;background:#fff;border:2px solid var(--linea);border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;min-height:430px}
+.cons{font-size:1.15rem;font-weight:600;color:var(--verde)}
+.big .zh{font-size:clamp(2.2rem,6vw,4.2rem)}.big .py{font-size:clamp(1.2rem,2.6vw,1.9rem)}
+.mid .zh{font-size:clamp(1.6rem,4vw,2.5rem)}.mid .py{font-size:clamp(1rem,2vw,1.35rem)}
+.it{font-size:1.3rem}
+.hid{visibility:hidden}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.b1{background:var(--verde);color:#fff;font-weight:700;padding:12px 22px;border-radius:26px;font-size:1.05rem}
+.b2{border:2px solid var(--verde);color:var(--verde);font-weight:700;padding:10px 20px;border-radius:26px}
+.op{border:2px solid var(--linea);background:var(--crema);border-radius:16px;padding:14px 22px;font-size:1.25rem;font-weight:600;min-width:200px}
+.op.ok{background:#dff1e4;border-color:#2f8f4e}.op.no{background:#fbe0dd;border-color:var(--rosso)}
+.tile{border:2px solid var(--oro);background:var(--crema);border-radius:14px;padding:8px 16px}
+.slot{min-height:104px;min-width:60%;border-bottom:3px dashed var(--oro);padding:6px}
+.num{font-size:clamp(4rem,14vw,8rem);font-weight:800;color:var(--rosso);line-height:1;font-variant-numeric:tabular-nums}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;width:100%}
+.pg button{background:var(--crema);border:2px solid var(--linea);border-radius:18px;padding:12px}
+.pg button.out{opacity:.25}
+.em{font-size:3.6rem;line-height:1.15}
+.carta{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:left}
+.carta .em{font-size:6rem}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.q button{border:2px solid var(--linea);border-radius:16px;padding:10px 14px;text-align:left;background:var(--crema)}
+.q .zh{font-size:1.4rem}.q .r{color:var(--verde);margin-top:6px;border-top:2px dashed var(--linea);padding-top:6px}
+.dl{width:100%;max-width:760px;display:flex;flex-direction:column;gap:8px;text-align:left}
+.dl button{display:flex;gap:14px;align-items:center;text-align:left;border-radius:16px;padding:8px 16px;background:var(--crema)}
+.dl .chi{flex:none;width:38px;height:38px;border-radius:50%;background:var(--rosso);color:#fff;font-weight:800;display:grid;place-items:center}
+.dl .B .chi{background:var(--verde)}.dl .zh{font-size:1.5rem}
+.fut .bat{visibility:hidden}
+.piede{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:14px}
+@media(max-width:760px){.pg{grid-template-columns:repeat(2,1fr)}.q{grid-template-columns:1fr}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Il Linguaggio dell'Energia · Ripasso <span class="zh">复习</span></h1>
+<div class="sq"><span class="a">Squadra <b class="zh">气</b> <button data-s="0,-1" aria-label="Togli un punto a Qi">−</button><b id="p0">0</b><button data-s="0,1" aria-label="Aggiungi un punto a Qi">+</button></span>
+<span class="b">Squadra <b class="zh">安</b> <button data-s="1,-1" aria-label="Togli un punto ad An">−</button><b id="p1">0</b><button data-s="1,1" aria-label="Aggiungi un punto ad An">+</button></span></div>
+</header>
+<nav id="nav"></nav>
+<main><div class="card" id="card"></div>
+<div class="piede"><button class="b2" id="prev">◀ Indietro</button><b id="cnt"></b><button class="b1" id="next">Avanti ▶</button><button class="b2" id="bpy">Pinyin sì / no</button></div></main>
+<script src="../voce.js"></script>
+<script>
+const $=id=>document.getElementById(id),C=$('card');
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+const f=(z,p)=>`<div class="py">${p}</div><div class="zh">${z}</div>`;
+const pt=[0,0];
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const[s,d]=b.dataset.s.split(',').map(Number);pt[s]=Math.max(0,pt[s]+d);$('p'+s).textContent=pt[s]});
+
+const SALUTI=[['老师好！','Lǎoshī hǎo!','Salve, insegnante!','你们好！','Nǐmen hǎo!','Salve a voi!'],['谢谢！','Xièxie!','Grazie!','不客气！','Bú kèqi!','Prego!'],['对不起！','Duìbuqǐ!','Scusa!','没关系！','Méi guānxi!','Non importa!'],['您好！','Nín hǎo!','Buongiorno! (cortesia)','您好！','Nín hǎo!','Buongiorno!'],['你好吗？','Nǐ hǎo ma?','Come stai?','我很好，谢谢！你呢？','Wǒ hěn hǎo, xièxie! Nǐ ne?','Sto bene, grazie! E tu?'],['你妈妈好吗？','Nǐ māma hǎo ma?','Tua mamma sta bene?','她很好，谢谢！','Tā hěn hǎo, xièxie!','Sta bene, grazie!'],['再见！','Zàijiàn!','Arrivederci!','再见！','Zàijiàn!','Arrivederci!']];
+const PAROLE=mix([['老师','lǎoshī','insegnante'],['学生','xuésheng','studente'],['大夫','dàifu','medico'],['兽医','shòuyī','veterinario'],['秘书','mìshū','segretaria'],['病人','bìngrén','paziente'],['动物','dòngwù','animale'],['中医','zhōngyī','medicina cinese'],['针灸','zhēnjiǔ','agopuntura'],['推拿','tuīná','massaggio cinese'],['学习','xuéxí','studiare'],['教','jiāo','insegnare'],['忙','máng','impegnato'],['妈妈','māma','mamma'],['我们','wǒmen','noi'],['他们','tāmen','loro'],['都','dōu','tutti'],['也','yě','anche'],['汉语','Hànyǔ','lingua cinese'],['意大利语','Yìdàlìyǔ','lingua italiana'],['意大利人','Yìdàlìrén','italiano (persona)'],['中国人','Zhōngguórén','cinese (persona)']]);
+const FRASI=[[['我','wǒ'],['也','yě'],['是','shì'],['学生','xuésheng']],[['我们','wǒmen'],['都','dōu'],['很','hěn'],['忙','máng']],[['我','wǒ'],['不','bú'],['是','shì'],['老师','lǎoshī']],[['你','nǐ'],['妈妈','māma'],['好','hǎo'],['吗','ma']],[['你','nǐ'],['是','shì'],['意大利人','Yìdàlìrén'],['吗','ma']],[['她','tā'],['也','yě'],['学习','xuéxí'],['中医','zhōngyī']],[['他们','tāmen'],['都','dōu'],['是','shì'],['大夫','dàifu']],[['我','wǒ'],['不','bù'],['学习','xuéxí'],['推拿','tuīná']]];
+const FIT=['Anch’io sono studente.','Siamo tutti impegnati.','Non sono insegnante.','Tua mamma sta bene?','Sei italiano?','Anche lei studia medicina cinese.','Sono tutti medici.','Non studio il massaggio cinese.'];
+const TRASF=[['Fai la domanda con 吗','他是学生。','Tā shì xuésheng.','他是学生吗？','Tā shì xuésheng ma?'],['Fai la domanda con 吗','她学习针灸。','Tā xuéxí zhēnjiǔ.','她学习针灸吗？','Tā xuéxí zhēnjiǔ ma?'],['Fai la domanda alternata','你很忙。','Nǐ hěn máng.','你忙不忙？','Nǐ máng bu máng?'],['Fai la domanda alternata','她是老师。','Tā shì lǎoshī.','她是不是老师？','Tā shì bu shì lǎoshī?'],['Trasforma in negativo','我是大夫。','Wǒ shì dàifu.','我不是大夫。','Wǒ bú shì dàifu.'],['Trasforma in negativo','我很忙。','Wǒ hěn máng.','我不忙。','Wǒ bù máng.'],['Aggiungi “anche”','我学习汉语。','Wǒ xuéxí Hànyǔ.','我也学习汉语。','Wǒ yě xuéxí Hànyǔ.'],['Aggiungi “tutti”','我们是意大利人。','Wǒmen shì Yìdàlìrén.','我们都是意大利人。','Wǒmen dōu shì Yìdàlìrén.']];
+const ERR=[['我是忙。','Wǒ shì máng.',0,'我很忙。','Wǒ hěn máng.','Con gli aggettivi si usa 很, non 是.'],['他也是大夫。','Tā yě shì dàifu.',1,'','','也 sta tra il soggetto e il verbo.'],['都我们很好。','Dōu wǒmen hěn hǎo.',0,'我们都很好。','Wǒmen dōu hěn hǎo.','都 va dopo il soggetto.'],['你忙不忙吗？','Nǐ máng bu máng ma?',0,'你忙不忙？','Nǐ máng bu máng?','Nella domanda alternata 吗 non serve.'],['我不忙，你呢？','Wǒ bù máng, nǐ ne?',1,'','','呢 rimanda la domanda all’altro.'],['也我是学生。','Yě wǒ shì xuésheng.',0,'我也是学生。','Wǒ yě shì xuésheng.','也 va dopo il soggetto.'],['我们都是意大利人。','Wǒmen dōu shì Yìdàlìrén.',1,'','','都 sta prima del verbo.'],['老师王很忙。','Lǎoshī Wáng hěn máng.',0,'王老师很忙。','Wáng lǎoshī hěn máng.','Prima il cognome, poi il titolo.']];
+const DIAL=[['你是老师吗？',[['A','你好！','Nǐ hǎo!'],['B','你好！你好吗？','Nǐ hǎo! Nǐ hǎo ma?'],['A','我很好，谢谢！','Wǒ hěn hǎo, xièxie!'],['B','你是老师吗？','Nǐ shì lǎoshī ma?'],['A','我不是老师，我是学生。','Wǒ bú shì lǎoshī, wǒ shì xuésheng.'],['B','我也是学生。再见！','Wǒ yě shì xuésheng. Zàijiàn!']]],['你忙不忙？',[['A','你好吗？','Nǐ hǎo ma?'],['B','我很好，谢谢。你呢？','Wǒ hěn hǎo, xièxie. Nǐ ne?'],['A','我也很好。你妈妈好吗？','Wǒ yě hěn hǎo. Nǐ māma hǎo ma?'],['B','她也很好。我们都很好。','Tā yě hěn hǎo. Wǒmen dōu hěn hǎo.'],['A','你忙吗？','Nǐ máng ma?'],['B','我不忙。你忙不忙？','Wǒ bù máng. Nǐ máng bu máng?'],['A','我很忙。再见！','Wǒ hěn máng. Zàijiàn!']]]];
+const LAV={l:['老师','lǎoshī','insegnante'],s:['学生','xuésheng','studente'],d:['大夫','dàifu','medico'],v:['兽医','shòuyī','veterinario'],m:['秘书','mìshū','segretaria']};
+const STU={h:['汉语','Hànyǔ','cinese'],y:['意大利语','Yìdàlìyǔ','italiano'],z:['中医','zhōngyī','medicina cinese'],a:['针灸','zhēnjiǔ','agopuntura'],t:['推拿','tuīná','massaggio cinese']};
+// emoji, nome, pinyin, italiano?, lavoro, studia, impegnato?
+const PG=[['👩‍🏫','王老师','Wáng lǎoshī',0,'l','y',1],['👨‍⚕️','李大夫','Lǐ dàifu',0,'d','a',1],['🧔','法比奥','Fǎbǐ’ào',1,'v','a',1],['👩‍💼','张太太','Zhāng tàitai',0,'m','y',0],['👧','安娜','Ānnà',1,'s','h',0],['👨‍🦱','马可','Mǎkě',1,'l','t',0],['👦','小王','Xiǎo Wáng',0,'s','z',1],['👩‍⚕️','保拉','Bǎolā',1,'d','z',0]];
+function domande(p){const[,,,it,l,s,m]=p,L=LAV[l],S=STU[s];const r=[];
+ r.push(['你好吗？','Nǐ hǎo ma?','我很好，谢谢！你呢？','Wǒ hěn hǎo, xièxie! Nǐ ne?']);
+ r.push(['你是意大利人吗？','Nǐ shì Yìdàlìrén ma?',it?'我是意大利人。':'我不是意大利人，我是中国人。',it?'Wǒ shì Yìdàlìrén.':'Wǒ bú shì Yìdàlìrén, wǒ shì Zhōngguórén.']);
+ r.push(['你是不是老师？','Nǐ shì bu shì lǎoshī?',l=='l'?'我是老师。':`我不是老师，我是${L[0]}。`,l=='l'?'Wǒ shì lǎoshī.':`Wǒ bú shì lǎoshī, wǒ shì ${L[1]}.`]);
+ r.push(['你忙不忙？','Nǐ máng bu máng?',m?'我很忙。':'我不忙。',m?'Wǒ hěn máng.':'Wǒ bù máng.']);
+ r.push(['你学习汉语吗？','Nǐ xuéxí Hànyǔ ma?',s=='h'?'我学习汉语。':`我不学习汉语，我学习${S[0]}。`,s=='h'?'Wǒ xuéxí Hànyǔ.':`Wǒ bù xuéxí Hànyǔ, wǒ xuéxí ${S[1]}.`]);
+ r.push(['你也学习中医吗？','Nǐ yě xuéxí zhōngyī ma?',s=='z'?'我也学习中医。':'我不学习中医。',s=='z'?'Wǒ yě xuéxí zhōngyī.':'Wǒ bù xuéxí zhōngyī.']);
+ return r}
+const Z='零一二三四五六七八九',Y=['líng','yī','èr','sān','sì','wǔ','liù','qī','bā','jiǔ'];
+function numero(n){let z='',p=[];const c=n/100|0,d=(n%100)/10|0,u=n%10;
+ if(c){z+=(c==2?'两':Z[c])+'百';p.push((c==1?'yì':c==2?'liǎng':Y[c])+'bǎi')}
+ if(d){const uno=d==1&&!c;z+=(uno?'':Z[d])+'十';p.push((uno?'':Y[d])+'shí'+(u&&Y[u]=='èr'?'’'+Y[u]:u?Y[u]:''))}
+ else if(u){if(c){z+='零';p.push('líng')}p.push(Y[u])}
+ if(u)z+=Z[u];return[z,p.join(' ')]}
+
+let sez=0,i=0;
+function scopri(testa,z,p,it,rz,rp,rit){C.innerHTML=`<div class="cons">${testa}</div><button class="big" id="q">${f(z,p)}</button>${it?`<div class="it">${it}</div>`:''}<button class="big hid" id="r" style="color:var(--verde)">${f(rz,rp)}${rit?`<div class="it">${rit}</div>`:''}</button><button class="b1" id="v">Mostra la risposta</button>`;
+ $('q').onclick=()=>say(z);$('r').onclick=()=>say(rz);$('v').onclick=()=>{$('r').classList.remove('hid');$('v').classList.add('hid');say(rz)}}
+const SEZ=[
+['Saluti',()=>SALUTI.length,k=>{const s=SALUTI[k];scopri('Come rispondi?',s[0],s[1],s[2],s[3],s[4],s[5])}],
+['Parole',()=>PAROLE.length,k=>{const w=PAROLE[k],o=mix([w,...mix(PAROLE.filter(x=>x!==w)).slice(0,3)]);
+ C.innerHTML=`<div class="cons">Che cosa significa?</div><button class="big" id="q">${f(w[0],w[1])}</button><div class="row">${o.map(x=>`<button class="op">${x[2]}</button>`).join('')}</div>`;
+ $('q').onclick=()=>say(w[0]);C.querySelectorAll('.op').forEach((b,n)=>b.onclick=()=>{const ok=o[n]===w;b.classList.add(ok?'ok':'no');if(ok)say(w[0])})}],
+['Numeri',()=>3,k=>{const[a,b,t]=[[1,10,'da 1 a 10'],[11,99,'da 11 a 99'],[100,999,'da 100 a 999']][k];
+ (function g(){const n=a+Math.random()*(b-a+1)|0,[z,p]=numero(n);C.innerHTML=`<div class="cons">Leggi il numero in cinese: ${t}</div><div class="num">${n}</div><button class="big hid" id="r">${f(z,p)}</button><div class="row"><button class="b1" id="v">Mostra la risposta</button><button class="b2" id="g">Un altro numero</button></div>`;
+ $('r').onclick=()=>say(z);$('v').onclick=()=>{$('r').classList.remove('hid');say(z)};$('g').onclick=g})()}],
+['Costruisci la frase',()=>FRASI.length,k=>{const s=FRASI[k],fine=s[3][0]=='吗'?'？':'。';let m;do{m=mix(s)}while(m.every((x,n)=>x===s[n]));let scelti=[];
+ (function d(){const pieno=scelti.length==s.length,ok=pieno&&scelti.every((x,n)=>x===s[n]);
+ const T=(x,c)=>`<button class="tile mid ${c}">${f(x[0],x[1])}</button>`;
+ C.innerHTML=`<div class="cons">Metti in ordine: “${FIT[k]}”</div><div class="row slot">${scelti.map(x=>T(x,'su')).join('')}</div><div class="row">${m.map(x=>T(x,scelti.includes(x)?'giu hid':'giu')).join('')}</div><div class="it" role="status" style="font-weight:700;color:${ok?'var(--verde)':'var(--rosso)'}">${pieno?(ok?'<span class="zh">很好！</span> Giusto!':'Quasi! Tocca una parola per toglierla.'):'&nbsp;'}</div>`;
+ C.querySelectorAll('.su').forEach((b,n)=>b.onclick=()=>{scelti.splice(n,1);d()});
+ C.querySelectorAll('.giu').forEach((b,n)=>b.onclick=()=>{if(!scelti.includes(m[n])){scelti.push(m[n]);d()}});
+ if(ok)say(s.map(x=>x[0]).join('')+fine)})()}],
+['Trasforma',()=>TRASF.length,k=>{const t=TRASF[k];scopri(t[0],t[1],t[2],'',t[3],t[4],'')}],
+['Dialoghi',()=>2,k=>{const[t,r]=DIAL[k];C.innerHTML=`<div class="cons">In coppia: chi fa A, chi fa B? Prova a dire la battuta, poi toccala per scoprirla.</div><div class="mid"><div class="zh">${t}</div></div><div class="dl">${r.map(x=>`<button class="${x[0]} fut"><span class="chi">${x[0]}</span><span class="bat">${f(x[1],x[2])}</span></button>`).join('')}</div>`;
+ C.querySelectorAll('.dl button').forEach((b,n)=>b.onclick=()=>{b.classList.remove('fut');say(r[n][1])})}],
+['Personaggi',()=>2,k=>{if(k==0)scegli();else indovina()}],
+['Giusto o sbagliato?',()=>ERR.length,k=>{const e=ERR[k];C.innerHTML=`<div class="cons">Sfida a squadre: la frase è giusta?</div><button class="big" id="q">${f(e[0],e[1])}</button><div class="row"><button class="op">Giusta</button><button class="op">Sbagliata</button></div><div class="mid hid" id="r" style="color:var(--verde)">${e[3]?f(e[3],e[4]):'<div class="zh">对！</div>'}<div class="it">${e[5]}</div></div>`;
+ $('q').onclick=()=>say(e[0]);C.querySelectorAll('.op').forEach((b,n)=>b.onclick=()=>{b.classList.add((n==0)==!!e[2]?'ok':'no');$('r').classList.remove('hid');say(e[3]||e[0])})}]
+];
+const griglia=()=>`<div class="pg">${PG.map(p=>`<button><div class="em">${p[0]}</div><div class="py">${p[2]}</div><div class="zh" style="font-size:1.5rem">${p[1]}</div></button>`).join('')}</div>`;
+function scegli(){C.innerHTML=`<div class="cons">Scegli chi vuoi essere: la classe ti intervista!</div>${griglia()}`;
+ C.querySelectorAll('.pg button').forEach((b,n)=>b.onclick=()=>intervista(PG[n]))}
+function intervista(p){const q=domande(p),L=LAV[p[4]],S=STU[p[5]];
+ C.innerHTML=`<div class="carta"><div class="em">${p[0]}</div><div><div class="mid">${f(p[1],p[2])}</div><div class="it">${p[3]?'italiano/a':'cinese'} · ${L[2]} · studia ${S[2]} · ${p[6]?'impegnato/a':'non impegnato/a'}</div></div></div><div class="cons">La classe legge una domanda, tu rispondi. Tocca la domanda per controllare.</div><div class="q">${q.map(x=>`<button>${f(x[0],x[1])}<div class="r hid">${f(x[2],x[3])}</div></button>`).join('')}</div><button class="b2" id="alt">Cambia personaggio</button>`;
+ C.querySelectorAll('.q button').forEach((b,n)=>b.onclick=()=>{b.querySelector('.r').classList.remove('hid');say(q[n][2])});$('alt').onclick=scegli}
+function indovina(){const s=PG[Math.random()*PG.length|0];const T=[['Sei italiano?','意大利人','Yìdàlìrén',p=>p[3]],['Sei insegnante?','老师','lǎoshī',p=>p[4]=='l'],['Sei studente?','学生','xuésheng',p=>p[4]=='s'],['Sei medico?','大夫','dàifu',p=>p[4]=='d']].map(x=>[`你是${x[1]}吗？`,`Nǐ shì ${x[2]} ma?`,x[3],['是。','Shì.'],['不是。','Bú shì.']]);
+ T.push(['你忙吗？','Nǐ máng ma?',p=>p[6],['我很忙。','Wǒ hěn máng.'],['我不忙。','Wǒ bù máng.']],['你学习中医吗？','Nǐ xuéxí zhōngyī ma?',p=>p[5]=='z',['我学习中医。','Wǒ xuéxí zhōngyī.'],['我不学习中医。','Wǒ bù xuéxí zhōngyī.']]);
+ C.innerHTML=`<div class="cons">Chi sono? Fate le domande ad alta voce, poi toccate il personaggio giusto.</div>${griglia()}<div class="q">${T.map(x=>`<button>${f(x[0],x[1])}<div class="r hid"></div></button>`).join('')}</div><div class="it" id="es" role="status">Dopo ogni risposta, chi non c’entra scompare.</div><button class="b2" id="alt">Nuovo personaggio misterioso</button>`;
+ const pb=[...C.querySelectorAll('.pg button')];
+ C.querySelectorAll('.q button').forEach((b,n)=>b.onclick=()=>{const t=T[n],v=!!t[2](s),r=t[v?3:4],d=b.querySelector('.r');d.innerHTML=f(...r);d.classList.remove('hid');say(r[0]);pb.forEach((x,m)=>{if(!!t[2](PG[m])!==v)x.classList.add('out')})});
+ pb.forEach((b,n)=>b.onclick=()=>{const ok=PG[n]===s;$('es').innerHTML=ok?`<b><span class="zh">${s[1]}</span>! Indovinato!</b>`:'No, riprovate!';if(ok)pb.forEach((x,m)=>x.classList.toggle('out',m!=n));else b.classList.add('out')});$('alt').onclick=indovina}
+SEZ.forEach((s,k)=>{const b=document.createElement('button');b.textContent=s[0];b.onclick=()=>{sez=k;i=0;draw()};$('nav').appendChild(b)});
+function draw(){[...$('nav').children].forEach((b,k)=>b.classList.toggle('on',k==sez));SEZ[sez][2](i);$('cnt').textContent=(i+1)+' / '+SEZ[sez][1]();$('prev').disabled=!sez&&!i}
+$('next').onclick=()=>{if(i<SEZ[sez][1]()-1)i++;else if(sez<SEZ.length-1){sez++;i=0}else return;draw()};
+$('prev').onclick=()=>{if(i)i--;else if(sez){sez--;i=SEZ[sez][1]()-1}draw()};
+$('bpy').onclick=()=>document.body.classList.toggle('nopy');
+document.addEventListener('keydown',e=>{if(e.key=='ArrowRight')$('next').click();if(e.key=='ArrowLeft')$('prev').click()});
+draw();
+</script>
+</body>
+</html>
