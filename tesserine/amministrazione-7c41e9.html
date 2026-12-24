@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lezioni rimanenti · Chinese Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--rosso:#a92e2b;--scuro:#8f0c21;--oro:#e8b04a;--crema:#fff8ec;--testo:#3a2a22;--tenue:#7a6557;--linea:#f0dfc6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema);color:var(--testo);font-family:Nunito,system-ui,sans-serif;line-height:1.45}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+header{background:var(--rosso);color:#fff;border-radius:20px;padding:20px}
+header small{letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+h1{font-family:Fredoka,sans-serif;font-size:28px;margin:2px 0 6px;line-height:1.15}
+#stato{font-size:14px}
+.strumenti{display:flex;gap:8px;margin:14px 0}
+input,button{font:600 16px Nunito,sans-serif;border:2px solid var(--linea);border-radius:12px;padding:10px 12px;background:#fff;color:var(--testo)}
+input{flex:1;min-width:0}button{cursor:pointer}
+h2{font-family:Fredoka,sans-serif;font-size:19px;color:var(--scuro);margin:22px 0 8px}
+.riga{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px 14px;margin-bottom:8px;color:inherit;text-decoration:none}
+.n{font:700 28px Fredoka,sans-serif;min-width:46px;text-align:center;border-radius:10px;padding:2px 4px;background:#f6eee2}
+.finite .n{background:var(--rosso);color:#fff}.una .n{background:var(--oro)}
+.chi{flex:1;min-width:0}.chi b{font-size:17px}.chi div{font-size:14px;color:var(--tenue)}
+.errore{background:#ffe3e3;border:1px solid var(--rosso);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><small>Chinese Academy · Maja Jiejie</small><h1>Lezioni rimanenti</h1><div id="stato" role="status">Carico le tesserine…</div></header>
+<div class="strumenti"><input id="cerca" type="search" placeholder="Cerca un nome" aria-label="Cerca un nome"><button id="aggiorna" type="button">Aggiorna</button></div>
+<div id="errori"></div>
+<main id="lista"></main>
+</div>
+<script>
+/* Nessun dato qui: legge le tesserine elencate in maja-archivio.html (corso "Tesserine"). Le nuove compaiono da sole. */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let righe=[],occupato=false,ultimo=0;
+async function prendi(u){
+  const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error(r.status);
+  return r.text();
+}
+function ultimaLezione(st){
+  const d=(st||[]).filter(s=>!s.assente).map(s=>s.data).filter(x=>/^\d\d\/\d\d\/\d{4}$/.test(x||""));
+  return d.sort((a,b)=>a.split("/").reverse().join("").localeCompare(b.split("/").reverse().join(""))).pop()||"";
+}
+function leggi(html,file){
+  const m=html.match(/const DATI_APERTI = ([\s\S]*?);\n\/\*DATI-FINE\*\//);
+  if(!m)throw new Error("dati");
+  const D=JSON.parse(m[1]);
+  if(D.rimanenti===99)return[]; /* Annalaura: collaboratrice, senza conteggio */
+  const riga=(k,corso)=>({nome:D.nome,corso,r:k.rimanenti,agg:k.aggiornata||D.aggiornata,ult:ultimaLezione(k.storico),no:!!D.senza_rinnovo,file});
+  return[riga(D,D.corso||(D.solo_cucina?"Cucina cinese":""))]
+    .concat((D.corsi_extra||[]).filter(k=>typeof k.rimanenti==="number").map(k=>riga(k,k.corso||k.titolo||k.nome||"Altro corso")));
+}
+function disegna(){
+  const q=$("cerca").value.toLowerCase().trim();
+  const v=righe.filter(x=>!q||(x.nome+" "+x.corso).toLowerCase().includes(q)).sort((a,b)=>a.r-b.r||a.nome.localeCompare(b.nome));
+  const gruppi=[["Pacchetto finito","finite",x=>x.r<=0],["Resta 1 lezione","una",x=>x.r===1],["Tutti gli altri","",x=>x.r>1]];
+  $("lista").innerHTML=gruppi.map(([t,c,f])=>{
+    const g=v.filter(f);
+    return g.length?"<h2>"+t+" ("+g.length+")</h2>"+g.map(x=>'<a class="riga '+c+'" href="'+esc(x.file)+'" target="_blank" rel="noopener"><span class="n">'+esc(x.r)+'</span><span class="chi"><b>'+esc(x.nome)+'</b>'+(x.corso?'<div>'+esc(x.corso)+'</div>':'')+'<div>'+(x.ult?'Ultima lezione: '+x.ult+' · ':'')+'Tesserina aggiornata il '+esc(x.agg)+'</div>'+(x.no&&x.r<=1?'<div><b style="font-size:14px">Senza opzione di rinnovo sulla tesserina</b></div>':'')+'</span></a>').join(""):"";
+  }).join("")||(righe.length?"<p>Nessun nome trovato.</p>":"");
+}
+async function carica(){
+  if(occupato)return;occupato=true;$("stato").textContent="Controllo le tesserine…";
+  try{
+    const ar=await prendi("../maja-archivio.html");
+    const file=[...ar.matchAll(/corso:'Tesserine',titolo:'((?:[^'\\]|\\.)*)',file:'tesserine\/([^']+)'/g)];
+    if(!file.length)throw new Error("elenco");
+    const non=[];
+    const esiti=await Promise.all(file.map(async([,t,f])=>{try{return leggi(await prendi(f),f)}catch(e){non.push(t);return[]}}));
+    righe=esiti.flat();ultimo=Date.now();
+    $("errori").innerHTML=non.length?'<div class="errore">Non riesco a leggere: '+esc(non.join(", "))+'. Premi Aggiorna per riprovare.</div>':"";
+    $("stato").textContent="Controllato alle "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"})+" · si aggiorna da solo";
+    disegna();
+  }catch(e){
+    $("stato").textContent="Collegamento non riuscito";
+    $("errori").innerHTML='<div class="errore">Non riesco a leggere le tesserine'+(righe.length?': i numeri qui sotto potrebbero non essere aggiornati':'')+'. Premi Aggiorna per riprovare.</div>';
+  }
+  occupato=false;
+}
+$("cerca").oninput=disegna;$("aggiorna").onclick=carica;
+setInterval(()=>{if(!document.hidden)carica()},180000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-ultimo>30000)carica()});
+carica();
+</script>
+</body>
+</html>
