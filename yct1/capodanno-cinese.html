@@ -34,9 +34,9 @@ h1{font-size:clamp(27px,4.2vw,44px);font-weight:700;color:var(--gold);line-heigh
 /* carte color carta */
 .card{border:5px solid transparent;background:var(--cream);color:var(--ink);border-radius:22px;padding:8px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2;transition:transform .15s,opacity .3s}
 .card:hover{transform:translateY(-3px)}
-.card svg{width:clamp(76px,min(9.4vw,16vh),124px);height:clamp(76px,min(9.4vw,16vh),124px)}
+.card img{width:clamp(76px,min(9.4vw,16vh),124px);height:clamp(76px,min(9.4vw,16vh),124px)}
 .slide>*{flex-shrink:0}
-#nOpts svg{width:clamp(56px,10vh,84px);height:clamp(56px,10vh,84px)}#nOpts .card{padding:5px 12px}#nOpts .zh{font-size:30px}
+#nOpts img{width:clamp(56px,10vh,84px);height:clamp(56px,10vh,84px)}#nOpts .card{padding:5px 12px}#nOpts .zh{font-size:30px}
 .card .py{font-size:21px;color:var(--red)}.card .zh{font-size:36px}.card .i{font-size:19px}
 .card.ok{border-color:var(--ok);background:#dff5e3}
 .card.no{border-color:var(--no);animation:shake .35s}
@@ -47,19 +47,23 @@ h1{font-size:clamp(27px,4.2vw,44px);font-weight:700;color:var(--gold);line-heigh
 /* slide parola */
 .word{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,70px)}
 .word .pic{background:var(--cream);border-radius:50%;width:min(40vw,50vh,400px);height:min(40vw,50vh,400px);padding:4%;cursor:pointer;flex:none}
-.word .pic svg{width:100%;height:100%}
+.word .pic img{width:100%;height:100%;object-fit:contain;display:block}.word .pic:not(.foto){overflow:hidden;padding:2%}
+.word .foto img{object-fit:cover}.word .foto{border-radius:26px;padding:0;overflow:hidden;width:min(46vw,66vh,600px);height:auto;aspect-ratio:4/3}.word .foto.q{aspect-ratio:1;width:min(40vw,58vh,460px)}
+#g4s{align-items:center}#g4s span{overflow:hidden}#g4s img{width:72px;height:72px;display:block}.over .pic img{width:190px;height:190px}
 .word .tx{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:480px}
-@media(max-width:700px){#nOpts .card{width:29vw;padding:4px}#nOpts .zh{font-size:27px}#zod .card{width:86px!important;padding:4px}#zod .card span:first-child{font-size:32px!important}.word{flex-direction:column}.word .pic{width:min(60vw,34vh);height:min(60vw,34vh)}}
-.scene{width:min(94vw,900px,calc(46vh*2.1));border-radius:24px;display:block}
+@media(max-width:700px){#nOpts .card{width:27vw;padding:4px}#nOpts .zh{font-size:27px}#zod .card{width:86px!important;padding:4px}#zod img{width:62px!important;height:62px!important}.yp img{width:96px!important;height:96px!important}.word{flex-direction:column}.word .pic{width:min(60vw,34vh);height:min(60vw,34vh)}.word .foto{width:min(86vw,44vh)}.word .foto.q{width:min(70vw,34vh)}}
+.scene{width:min(94vw,900px,calc(48vh*1.78));aspect-ratio:16/9;object-fit:contain;background:var(--cream);border-radius:24px;display:block}
 .flip{transition:transform .8s cubic-bezier(.5,1.5,.5,1)}
 /* nian */
-.nianbox{position:relative;width:min(94vw,900px);height:clamp(130px,25vh,240px);background:#1d2350;border-radius:24px;overflow:hidden}
+.nianbox{position:relative;width:min(94vw,900px);height:clamp(130px,27vh,250px);background:var(--cream);border-radius:24px;overflow:hidden}
+.nianbox .btn{background:#4b15121c;color:var(--ink)}
 .nianbox .n{position:absolute;bottom:4px;height:88%;transition:left .8s ease,transform .3s;left:52%}
-.nianbox .h{position:absolute;left:2%;bottom:0;height:78%}
-.nianbox svg{height:100%;width:auto;display:block}
+.nianbox img{height:100%;width:auto;display:block}
 .ans{min-height:104px;min-width:min(640px,92vw);border-bottom:4px dashed #ffffff66;padding-bottom:8px}
 .ans.no{animation:shake .35s}
+#vE{height:clamp(84px,17vh,140px);line-height:1.2}#vE img{height:100%;border-radius:20px;display:block}
 .big{font-size:clamp(90px,17vw,170px);line-height:1.1}
+#zod .card{padding:4px 8px 6px}#zod img{width:clamp(62px,13vh,104px);height:clamp(62px,13vh,104px)}.yp{background:var(--cream);border-radius:28px;padding:8px}.yp img{width:clamp(120px,22vh,190px);height:clamp(120px,22vh,190px);display:block}
 .yr{font-size:23px;font-weight:600;padding:9px 17px;border-radius:14px;border:0;background:#ffffff24;cursor:pointer}
 .yr.sel{background:var(--gold);color:var(--ink)}
 .tzg{background:var(--cream);border-radius:18px;width:min(40vw,34vh,270px);height:min(40vw,34vh,270px)}
@@ -74,7 +78,6 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;a
 .over.on{display:flex}
 .over .box{background:var(--cream);color:var(--ink);border-radius:26px;padding:22px 30px;max-height:92vh;overflow:auto;max-width:640px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .over .z .py{color:var(--red)}.over .z .zh{color:var(--ink)}
-.over .pic svg{width:170px;height:170px}
 .over .btn.g{background:#4b15121c;color:var(--ink)}
 #idx .box{align-items:stretch;gap:6px}
 #idx button{border:0;background:#4b151212;border-radius:12px;padding:10px 16px;font-size:20px;text-align:left;cursor:pointer}
@@ -86,7 +89,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;a
 
 <section class="slide on" data-t="Inizio">
   <div class="word">
-    <div class="pic" onclick="say('羊')" data-art="yang"></div>
+    <div class="pic foto" onclick="say('羊')" data-art="copertina"></div>
     <div class="tx">
       <span data-z="春节|Chūnjié"></span>
       <div class="it">Capodanno cinese</div>
@@ -115,7 +118,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;a
 <section class="slide" data-t="Gioco: manda via Nián!">
   <h1>Manda via Nián!</h1>
   <div class="hint">Di che cosa ha paura? Trova le 3 cose giuste e di' la parola in cinese.</div>
-  <div class="nianbox"><div class="h" id="nH"></div><div class="n" id="nN"></div><button class="btn g" style="position:absolute;top:10px;right:10px;font-size:18px;padding:7px 16px" onclick="nNew()">↻ Ancora</button></div>
+  <div class="nianbox"><div class="n" id="nN"></div><button class="btn g" style="position:absolute;top:10px;right:10px;font-size:18px;padding:7px 16px" onclick="nNew()">↻ Ancora</button></div>
   <div class="grid" id="nOpts"></div>
   <div class="fb" id="nFb"></div>
 </section>
@@ -153,10 +156,12 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;a
 
 <section class="slide" data-t="Gli auguri e la busta rossa">
   <h1>Chiudi un pugno nell'altra mano e di'…</h1>
+  <div class="word"><div class="pic foto q" data-art="auguri" onclick="say('恭喜发财')"></div><div class="tx">
   <span data-z="恭喜发财！|Gōngxǐ fācái!|m"></span>
   <div class="it">Tanti auguri di ricchezza!</div>
   <button class="btn" id="naBtn">E poi, per scherzo… 😜</button>
   <div id="na" style="visibility:hidden"><span data-z="红包拿来！|Hóngbāo nálái!|m"></span><div class="it">Dammi la busta rossa!</div></div>
+  </div></div>
 </section>
 
 <section class="slide" data-t="Vero o falso?">
@@ -228,7 +233,7 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;a
 </section>
 
 <section class="slide" data-t="Fine">
-  <div class="row" style="gap:30px"><span data-art="denglong" class="end"></span><span data-art="yang" class="end"></span><span data-art="denglong" class="end"></span></div>
+  <div class="row" style="gap:30px"><span data-art="denglong" class="end"></span><span data-art="auguri" class="end"></span><span data-art="denglong" class="end"></span></div>
   <span data-z="新年快乐！|Xīnnián kuàilè!"></span>
   <span data-z="再见！|Zàijiàn!|m"></span>
 </section>
@@ -250,61 +255,14 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const Z=(zh,py,c='')=>`<span class="z ${c}" onclick="say('${zh}')"><span class="py">${py}</span><span class="zh">${zh}</span></span>`;
 
 /* ---------- disegni ---------- */
-const S=(b,v='0 0 200 200')=>`<svg viewBox="${v}" aria-hidden="true">${b}</svg>`;
-const FU='<text x="100" y="128" text-anchor="middle" font-family="Noto Sans SC,PingFang SC,Microsoft YaHei,sans-serif" font-weight="700" font-size="78" fill="#4b1512">福</text>';
-const lant='<path d="M100 8v26" stroke="#b9791a" stroke-width="5"/><rect x="72" y="32" width="56" height="13" rx="4" fill="#f0ae2b"/><ellipse cx="100" cy="91" rx="70" ry="49" fill="#d8242e"/><g fill="none" stroke="#f2a33a" stroke-width="3.5"><ellipse cx="100" cy="91" rx="44" ry="49"/><ellipse cx="100" cy="91" rx="16" ry="49"/></g><path d="M44 75q10-20 28-26" stroke="#ff8f86" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="72" y="137" width="56" height="13" rx="4" fill="#f0ae2b"/><g stroke="#d8242e" stroke-width="5" stroke-linecap="round"><path d="M84 152v34M95 152v40M106 152v40M117 152v34"/></g>';
-const goat=`<ellipse cx="104" cy="186" rx="62" ry="7" fill="#e9d3ac"/>
-<g stroke="#5b3a2c" stroke-width="10" stroke-linecap="round"><path d="M80 150v30M98 154v27M124 154v27M142 150v30"/></g>
-<g fill="#fff" stroke="#d9bd96" stroke-width="3"><circle cx="152" cy="118" r="21"/><circle cx="140" cy="140" r="22"/><circle cx="112" cy="146" r="23"/><circle cx="82" cy="140" r="22"/><circle cx="130" cy="101" r="23"/></g><ellipse cx="112" cy="124" rx="42" ry="28" fill="#fff"/>
-<path d="M168 104q15-6 15 8q-7 7-17 5z" fill="#fff" stroke="#d9bd96" stroke-width="3"/>
-<path d="M56 48Q42 14 12 27Q30 32 38 60z" fill="#c98a3a"/><path d="M88 48Q102 12 132 25Q114 31 106 60z" fill="#c98a3a"/>
-<path d="M41 69Q16 63 12 81Q27 92 44 84zM103 69Q128 63 132 81Q117 92 100 84z" fill="#f4dcc0" stroke="#d9bd96" stroke-width="2"/>
-<path d="M42 62Q72 32 102 62Q107 98 88 119Q72 131 56 119Q37 98 42 62z" fill="#fff7ea" stroke="#d9bd96" stroke-width="3"/>
-<g fill="#fff" stroke="#d9bd96" stroke-width="2.5"><circle cx="58" cy="52" r="11"/><circle cx="86" cy="52" r="11"/><circle cx="72" cy="46" r="13"/></g>
-<circle cx="57" cy="82" r="6" fill="#3a1d16"/><circle cx="87" cy="82" r="6" fill="#3a1d16"/><circle cx="59" cy="80" r="2" fill="#fff"/><circle cx="89" cy="80" r="2" fill="#fff"/>
-<circle cx="48" cy="96" r="7" fill="#f7a99b"/><circle cx="96" cy="96" r="7" fill="#f7a99b"/>
-<path d="M66 102h12l-6 6zM72 108q-8 9-14 2M72 108q8 9 14 2" fill="#a3594a" stroke="#a3594a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64 124q8 22 16 0" fill="#f4dcc0"/>
-<path d="M52 131q26 17 56-3l5 11q-34 22-66 3z" fill="#d8242e"/><circle cx="76" cy="150" r="9" fill="#f0ae2b" stroke="#b9791a" stroke-width="2"/>`;
-const nianB=(m)=>{const calm=m==='ok',sc=m==='paura';return `
-<path d="M196 150q34-6 30-46q-16 6-22 24q-8-12-20-8z" fill="#e8913a"/>
-<g fill="#3f7f8f"><path d="M58 168h30v26H58zM146 168h30v26h-30z"/></g><g fill="#fff4de"><circle cx="62" cy="194" r="5"/><circle cx="73" cy="195" r="5"/><circle cx="84" cy="194" r="5"/><circle cx="150" cy="194" r="5"/><circle cx="161" cy="195" r="5"/><circle cx="172" cy="194" r="5"/></g>
-<path d="M40 128Q36 176 78 182h80Q206 176 198 122Q180 84 120 84T40 128z" fill="#4f9aab"/>
-<path d="M116 12l17 12 20-7 8 19 21 3-1 21 17 13-11 18 7 20-20 8-4 21-21-2-14 16-18-11-20 8-9-19-21-5 3-21-16-14 13-16-5-21 21-6 6-20 21 5z" fill="#e8913a"/>
-<ellipse cx="118" cy="84" rx="53" ry="49" fill="#62b3c2"/>
-<path d="M106 42Q116 4 134 2Q126 22 131 42z" fill="#fff4de" stroke="#d9bd96" stroke-width="2"/>
-<circle cx="97" cy="72" r="15" fill="#fff"/><circle cx="139" cy="72" r="15" fill="#fff"/>
-<circle cx="${sc?103:95}" cy="${sc?76:74}" r="${sc?4:7}" fill="#2b1420"/><circle cx="${sc?145:137}" cy="${sc?76:74}" r="${sc?4:7}" fill="#2b1420"/>
-${sc?'<path d="M82 56q8-10 20-9M154 56q-8-10-20-9" stroke="#2b5a66" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M170 62q9 13 0 18q-9-5 0-18z" fill="#cfeeff"/>':'<path d="M80 50l26 9M156 50l-26 9" stroke="#2b5a66" stroke-width="7" stroke-linecap="round"/>'}
-<ellipse cx="118" cy="90" rx="9" ry="6" fill="#2b5a66"/>
-${sc?'<path d="M96 116q6-10 11 0t11 0t11 0t11 0" stroke="#2b1420" stroke-width="5" fill="none" stroke-linecap="round"/>':'<path d="M86 101Q118 112 150 101Q148 130 118 131Q88 130 86 101z" fill="#7a1526"/><path d="M92 103l7 11 7-8zM130 106l7 8 7-11zM106 130l5-9 6 10zM119 131l6-10 5 9z" fill="#fff"/>'}`};
-const house=(x,y,s,lit=1,red=0)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="14" y="50" width="112" height="70" fill="#f3e2c4"/><path d="M-6 54Q18 44 30 16H110Q122 44 146 54z" fill="#5a4a63"/><rect x="26" y="66" width="26" height="24" rx="2" fill="${lit?'#ffcf5c':'#574a6b'}"/><rect x="88" y="66" width="26" height="24" rx="2" fill="${lit?'#ffcf5c':'#574a6b'}"/><rect x="56" y="70" width="28" height="50" fill="#8b4a34"/>${red?'<path d="M52 66h36v9H52zM50 78h7v36h-7zM83 78h7v36h-7z" fill="#e2242f"/>':''}</g>`;
-const ART={
- hongbao:S('<g transform="rotate(-7 100 100)"><rect x="44" y="18" width="112" height="164" rx="12" fill="#d8242e"/><path d="M44 30q0-12 12-12h88q12 0 12 12v20q-56 46-112 0z" fill="#b5121e"/><circle cx="100" cy="74" r="20" fill="#f0ae2b"/><circle cx="100" cy="74" r="14" fill="none" stroke="#b9791a" stroke-width="3"/><rect x="94" y="68" width="12" height="12" fill="#b5121e"/><path d="M66 150q10-16 20 0t20 0t20 0" fill="none" stroke="#f0ae2b" stroke-width="5" stroke-linecap="round"/><path d="M72 124h56" stroke="#f0ae2b" stroke-width="5" stroke-linecap="round"/></g>'),
- denglong:S(lant),
- bianpao:S('<path d="M100 8V176" stroke="#b9791a" stroke-width="5"/>'+[0,1,2,3,4].map(i=>`<g transform="translate(0 ${26+i*27})"><g transform="rotate(24 100 10)"><rect x="50" y="0" width="46" height="21" rx="5" fill="#d8242e"/><path d="M57 0v21M89 0v21" stroke="#f0ae2b" stroke-width="5"/></g><g transform="rotate(-24 100 10)"><rect x="104" y="0" width="46" height="21" rx="5" fill="#d8242e"/><path d="M111 0v21M143 0v21" stroke="#f0ae2b" stroke-width="5"/></g></g>`).join('')+'<path d="M100 150l7 14 15-6-4 15 15 6-14 6 5 13-15-5-8 9-6-10-15 5 5-14-14-6 15-5-4-15 14 6z" fill="#ffb52e"/><circle cx="101" cy="177" r="8" fill="#fff2b8"/><g fill="#ff8a2b"><circle cx="54" cy="184" r="5"/><circle cx="150" cy="188" r="5"/><circle cx="160" cy="164" r="4"/><circle cx="44" cy="164" r="4"/></g>'),
- jiaozi:S('<ellipse cx="100" cy="146" rx="90" ry="32" fill="#3f7f9c"/><ellipse cx="100" cy="139" rx="90" ry="31" fill="#e8f3f5"/><ellipse cx="100" cy="139" rx="71" ry="22" fill="#cfe3e8"/>'+[[52,108],[108,108],[80,84]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-36 24Q-34-20 8-22Q50-18 48 24Q8 42-36 24z" fill="#fbe9c6" stroke="#d6b27a" stroke-width="3"/><path d="M-34 14Q-28-22 8-24Q44-20 47 14" fill="none" stroke="#e7c78f" stroke-width="7"/><path d="M-19-9l9 11M-4-18l5 13M14-20l-2 13M31-12l-8 11" stroke="#cfa669" stroke-width="3" stroke-linecap="round"/></g>`).join('')+'<g fill="none" stroke="#c9b79a" stroke-width="5" stroke-linecap="round"><path d="M70 48q-9-10 0-19t0-18M100 44q-9-10 0-19t0-18M130 48q-9-10 0-19t0-18"/></g>'),
- fu:S('<rect x="34" y="34" width="132" height="132" rx="5" fill="#d8242e" transform="rotate(45 100 100)"/><rect x="43" y="43" width="114" height="114" fill="none" stroke="#f0ae2b" stroke-width="4" transform="rotate(45 100 100)"/>'+FU),
- yang:S(goat),
- rosso:S('<rect x="40" y="14" width="46" height="172" rx="4" fill="#d8242e"/><rect x="114" y="14" width="46" height="172" rx="4" fill="#d8242e"/><g fill="none" stroke="#f0ae2b" stroke-width="3"><rect x="46" y="20" width="34" height="160"/><rect x="120" y="20" width="34" height="160"/></g><g fill="#f0ae2b"><circle cx="63" cy="50" r="10"/><circle cx="63" cy="83" r="10"/><circle cx="63" cy="116" r="10"/><circle cx="63" cy="149" r="10"/><circle cx="137" cy="50" r="10"/><circle cx="137" cy="83" r="10"/><circle cx="137" cy="116" r="10"/><circle cx="137" cy="149" r="10"/></g>'),
- mela:S('<path d="M100 66Q60 38 36 76Q22 124 66 172Q84 184 100 172Q116 184 134 172Q178 124 164 76Q140 38 100 66z" fill="#7cbf4b"/><path d="M100 66q0-26 14-42" stroke="#7a4a2a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M110 42q22-24 46-12q-16 26-46 12z" fill="#3f8a3c"/><path d="M52 88q4-14 16-16" stroke="#d5f0b4" stroke-width="7" stroke-linecap="round" fill="none"/>'),
- gatto:S('<path d="M46 94L48 30L84 58H116L152 30L154 94Q160 158 100 164Q40 158 46 94z" fill="#8d8f9c"/><circle cx="76" cy="98" r="8" fill="#26202c"/><circle cx="124" cy="98" r="8" fill="#26202c"/><path d="M93 114h14l-7 8z" fill="#f2a0a0"/><path d="M100 122q-9 13-19 4M100 122q9 13 19 4" fill="none" stroke="#26202c" stroke-width="4" stroke-linecap="round"/><path d="M24 108l36 6M24 128l36-4M176 108l-36 6M176 128l-36-4" stroke="#5b5c68" stroke-width="3"/>'),
- pesce:S('<path d="M140 100L186 62Q178 100 186 138z" fill="#2f86b8"/><ellipse cx="88" cy="100" rx="70" ry="44" fill="#4aa8d8"/><circle cx="48" cy="90" r="8" fill="#fff"/><circle cx="47" cy="91" r="4" fill="#1c2a38"/><path d="M76 70q18 30 0 60M102 70q18 30 0 60" stroke="#2f86b8" stroke-width="5" fill="none"/>')
-};
-const NI=m=>S(nianB(m),'0 0 235 202');
-const sky='<rect width="840" height="400" fill="#1d2350"/><circle cx="730" cy="70" r="34" fill="#ffe9a8"/><circle cx="716" cy="62" r="30" fill="#1d2350"/>'+[[60,50],[160,90],[250,36],[380,70],[470,28],[560,100],[640,44],[800,140],[320,120]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff4de"/>`).join('');
-const hill='<path d="M0 330Q200 290 420 320T840 310V400H0z" fill="#37406f"/>';
-const N=(x,y,s,m)=>`<g transform="translate(${x} ${y}) scale(${s})">${nianB(m)}</g>`;
-const lan=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="100" cy="91" r="96" fill="#ffb84a" opacity=".22"/>${lant}</g>`;
-const kidS=(x,y,c,h)=>`<g transform="translate(${x} ${y})"><path d="M-20 74Q-22 30 0 28T20 74z" fill="${c}"/><path d="M-16 42L-32 22M16 42L32 22" stroke="${c}" stroke-width="10" stroke-linecap="round"/><circle r="22" cy="10" fill="#f8d3ae"/><path d="M-23 10Q-24-16 0-16T23 10Q10-4-23 10z" fill="#2c1b18"/>${h?'<circle cx="-20" cy="-10" r="8" fill="#2c1b18"/><circle cx="20" cy="-10" r="8" fill="#2c1b18"/>':''}<circle cx="-8" cy="13" r="3" fill="#2c1b18"/><circle cx="8" cy="13" r="3" fill="#2c1b18"/><path d="M-7 21q7 7 14 0" stroke="#a33" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
-const V='0 0 840 400';
-const boom=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-width="7" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map((a,i)=>`<path d="M0 -20V-52" stroke="${i%2?'#ff7a4a':'#ffd35c'}" transform="rotate(${a})"/>`).join('')}</g>`;
+const IM=(n,c='')=>`<img class="${c}" src="../img/capodanno/${n}.webp" alt="" draggable="false">`;
+const ART={};['hongbao','denglong','bianpao','jiaozi','fu','yang','rosso','gou','tu','copertina','auguri'].forEach(n=>ART[n]=IM(n));
 const STORY=[
- ['这是年。','Zhè shì Nián.','Tanto tempo fa c\'era un mostro di nome Nián.',sky+hill+N(290,85,1.35,'')],
- ['年很大！','Nián hěn dà!','Nián era grandissimo e aveva sempre fame.',sky+hill+house(30,240,.8)+house(170,250,.7)+N(330,-10,2,'')],
- ['年来了！','Nián lái le!','Ogni Capodanno arrivava al villaggio e tutti scappavano sulle montagne.',sky+'<path d="M0 260L120 120L250 270z" fill="#4a5488"/>'+hill+house(210,200,1,0)+house(370,225,.85,0)+N(545,125,1.2,'')],
- ['年怕红色！','Nián pà hóngsè!','Un giorno scoprirono il segreto: Nián ha paura (怕 pà) del rosso, della luce e del rumore!',sky+hill+house(20,195,1.15,1,1)+house(200,225,.95,1,1)+lan(320,60,.75)+boom(400,310,.9)+boom(500,270,.7)+N(570,120,1.2,'paura')],
- ['年走了！','Nián zǒu le!','Nián scappò via. Per questo a Capodanno tutto è rosso e si fanno i fuochi d\'artificio!',sky+hill+house(20,195,1.15,1,1)+house(530,205,1.05,1,1)+lan(170,20,.6)+lan(560,20,.6)+boom(330,90,1.1)+boom(470,120,.9)+kidS(260,292,'#d8242e',1)+kidS(350,300,'#f0ae2b',0)+kidS(440,292,'#3f9a78',1)+N(745,235,.42,'paura')]
+ ['这是年。','Zhè shì Nián.','Tanto tempo fa c\'era un mostro di nome Nián.','nian'],
+ ['年很大！','Nián hěn dà!','Nián era grandissimo e aveva sempre fame.','nian-grande'],
+ ['年来了！','Nián lái le!','Ogni Capodanno arrivava al villaggio e tutti scappavano sulle montagne.','nian-arriva'],
+ ['年怕红色！','Nián pà hóngsè!','Un giorno scoprirono il segreto: Nián ha paura (怕 pà) del rosso, della luce e del rumore!','nian-paura'],
+ ['年走了！','Nián zǒu le!','Nián scappò via. Per questo a Capodanno tutto è rosso e si fanno i fuochi d\'artificio!','nian-scappa']
 ];
 
 /* ---------- parole ---------- */
@@ -316,7 +274,7 @@ const WORDS=[
  {a:'fu',zh:'福',py:'fú',it:'fortuna',n:'Si appende alla porta… anche a testa in giù!'},
  {a:'yang',zh:'羊',py:'yáng',it:'capra',n:'È l\'animale del 2027.'}
 ];
-const ZOD=[['🐀','鼠','shǔ','topo'],['🐂','牛','niú','bue'],['🐅','虎','hǔ','tigre'],['🐇','兔','tù','coniglio'],['🐉','龙','lóng','drago'],['🐍','蛇','shé','serpente'],['🐎','马','mǎ','cavallo'],['🐐','羊','yáng','capra'],['🐒','猴','hóu','scimmia'],['🐓','鸡','jī','gallo'],['🐕','狗','gǒu','cane'],['🐖','猪','zhū','maiale']];
+const ZOD=[['shu','鼠','shǔ','topo'],['niu','牛','niú','bue'],['hu','虎','hǔ','tigre'],['tu','兔','tù','coniglio'],['long','龙','lóng','drago'],['she','蛇','shé','serpente'],['ma','马','mǎ','cavallo'],['yang-zod','羊','yáng','capra'],['hou','猴','hóu','scimmia'],['ji','鸡','jī','gallo'],['gou','狗','gǒu','cane'],['zhu','猪','zhū','maiale']];
 const NEWY={2012:'23 gennaio',2013:'10 febbraio',2014:'31 gennaio',2015:'19 febbraio',2016:'8 febbraio',2017:'28 gennaio',2018:'16 febbraio',2019:'5 febbraio',2020:'25 gennaio',2021:'12 febbraio'};
 const KIDS=['Ettore','Sveva','Judith','Melissa'];
 
@@ -344,10 +302,10 @@ function card(html,fn){const b=document.createElement('button');b.className='car
 const face=w=>`${ART[w.a]}<span class="py">${w.py}</span><span class="zh">${w.zh}</span>`;
 document.querySelectorAll('[data-z]').forEach(e=>{const[z,p,c]=e.dataset.z.split('|');e.outerHTML=Z(z,p,c||'')});
 document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=ART[e.dataset.art]);
-document.querySelectorAll('.end svg').forEach(s=>s.style.cssText='width:min(24vw,22vh);height:min(24vw,22vh);background:#fff4de;border-radius:50%;padding:8px');
-$('story').outerHTML=STORY.map((s,i)=>`<section class="slide" data-t="${i?'':'La leggenda di Nián'}">${i?'':'<h1>La leggenda di Nián</h1>'}<svg class="scene" viewBox="${V}" aria-hidden="true">${s[3]}</svg>${Z(s[0],s[1],'m')}<div class="it">${s[2]}</div></section>`).join('');
+document.querySelectorAll('.end img').forEach(s=>s.style.cssText='width:min(24vw,22vh);height:min(24vw,22vh);background:#fff4de;border-radius:50%;padding:0;display:block;object-fit:contain');
+$('story').outerHTML=STORY.map((s,i)=>`<section class="slide" data-t="${i?'':'La leggenda di Nián'}">${i?'':'<h1>La leggenda di Nián</h1>'}${IM(s[3],'scene')}${Z(s[0],s[1],'m')}<div class="it">${s[2]}</div></section>`).join('');
 $('words').outerHTML=WORDS.map((w,i)=>`<section class="slide" data-t="${i?'':'Le parole della festa'}"><div class="word"><div class="pic" ${w.a==='fu'?'id="fuP"':`onclick="say('${w.zh}')"`}>${ART[w.a]}</div><div class="tx">${Z(w.zh,w.py)}<div class="it"><b>${w.it}</b></div><div class="hint">${w.n}</div>${w.a==='fu'?'<button class="btn" id="fuB">🙃 Giralo!</button>':`<button class="btn" onclick="say('${w.zh}')">🔊 Ascolta</button>`}</div></div>${w.a==='fu'?`<div id="fuT" style="visibility:hidden" class="row">${Z('福到了！','Fú dào le!','m')}<div class="hint" style="max-width:430px">“Capovolto” (倒 dào) e “arrivato” (到 dào) hanno lo stesso suono: la fortuna è arrivata!</div></div>`:''}</section>`).join('');
-let fuOn=false;const fuS=$('fuP').querySelector('svg');fuS.classList.add('flip');
+let fuOn=false;const fuS=$('fuP').querySelector('img');fuS.classList.add('flip');
 $('fuB').onclick=$('fuP').onclick=()=>{fuOn=!fuOn;fuS.style.transform=fuOn?'rotate(180deg)':'none';$('fuT').style.visibility=fuOn?'visible':'hidden';say(fuOn?'福到了':'福')};
 
 /* data */
@@ -357,35 +315,35 @@ $('whenBtn').onclick=()=>{$('when').style.visibility='visible';say('二月六号
 $('naBtn').onclick=()=>{$('na').style.visibility='visible';say('红包拿来')};
 
 /* manda via nian */
-const NO_=[{a:'denglong',zh:'灯笼',py:'dēnglong',ok:1},{a:'bianpao',zh:'鞭炮',py:'biānpào',ok:1},{a:'rosso',zh:'红色',py:'hóngsè',ok:1},{a:'mela',zh:'苹果',py:'píngguǒ'},{a:'gatto',zh:'猫',py:'māo'},{a:'pesce',zh:'鱼',py:'yú'}];
-let nK=0;$('nH').innerHTML=S(house(8,2,1,1,1),'0 0 155 124');
-function nNew(){nK=0;$('nN').innerHTML=NI('');$('nN').style.left='30%';$('nFb').textContent='';$('nOpts').innerHTML='';
+const NO_=[{a:'denglong',zh:'灯笼',py:'dēnglong',ok:1},{a:'bianpao',zh:'鞭炮',py:'biānpào',ok:1},{a:'rosso',zh:'红色',py:'hóngsè',ok:1},{a:'gou',zh:'狗',py:'gǒu'},{a:'tu',zh:'兔子',py:'tùzi'},{a:'jiaozi',zh:'饺子',py:'jiǎozi'}];
+let nK=0;
+function nNew(){nK=0;$('nN').innerHTML=IM('nian');$('nN').style.left='4%';$('nFb').textContent='';$('nOpts').innerHTML='';
  shuffle(NO_).forEach(o=>$('nOpts').appendChild(card(face(o),b=>{if(b.classList.contains('ok')||nK>2)return;say(o.zh);
-  if(o.ok){b.classList.add('ok');nK++;$('nN').innerHTML=NI('paura');$('nN').style.left=[0,48,68,110][nK]+'%';
+  if(o.ok){b.classList.add('ok');nK++;$('nN').innerHTML=IM('nian-paura');$('nN').style.left=[0,28,52,110][nK]+'%';
    $('nFb').innerHTML=nK<3?`Ha paura! Ne ${nK===1?'mancano 2':'manca 1'}.`:`🎉 ${Z('年走了！','Nián zǒu le!','s')}`;if(nK===3)setTimeout(()=>say('年走了'),1300)}
-  else{shake(b);$('nN').innerHTML=NI('');$('nFb').textContent='Ah ah! Di questo Nián non ha paura.'}})))}
+  else{shake(b);$('nN').innerHTML=IM('nian');$('nFb').textContent='Ah ah! Di questo Nián non ha paura.'}})))}
 nNew();
 
 WORDS.forEach(w=>$('review').appendChild(card(face(w)+`<span class="i">${w.it}</span>`,()=>say(w.zh))));
 
 /* zodiaco */
-ZOD.forEach(z=>{const c=card(`<span style="font-size:clamp(38px,5vw,56px)">${z[0]}</span><span class="py">${z[2]}</span><span class="zh" style="font-size:31px">${z[1]}</span><span class="i">${z[3]}</span>`,()=>say(z[1]));c.style.width='clamp(94px,14vw,150px)';if(z[1]==='羊')c.classList.add('sel');$('zod').appendChild(c)});
+ZOD.forEach(z=>{const c=card(`${IM(z[0])}<span class="py">${z[2]}</span><span class="zh" style="font-size:31px">${z[1]}</span><span class="i">${z[3]}</span>`,()=>say(z[1]));c.style.width='clamp(94px,14vw,150px)';if(z[1]==='羊')c.classList.add('sel');$('zod').appendChild(c)});
 Object.keys(NEWY).forEach(y=>{const b=document.createElement('button');b.className='yr';b.textContent=y;b.onclick=()=>{
  [...$('years').children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const i=(y-2008+1200)%12,z=ZOD[i],p=ZOD[(i+11)%12];
- $('yOut').innerHTML=`<span class="big" style="font-size:clamp(80px,13vw,140px)">${z[0]}</span>${Z('我属'+z[1]+'。','Wǒ shǔ '+z[2]+'.','m')}`;
- $('yNote').textContent=(z[1]==='羊'?'Il 2027 è proprio il tuo anno! ':'')+`Se sei nato prima del ${NEWY[y]} ${y}, il tuo animale è quello prima: ${p[3]} ${p[0]}`;say('我属'+z[1])};$('years').appendChild(b)});
+ $('yOut').innerHTML=`<span class="yp">${IM(z[0])}</span>${Z('我属'+z[1]+'。','Wǒ shǔ '+z[2]+'.','m')}`;
+ $('yNote').textContent=(z[1]==='羊'?'Il 2027 è proprio il tuo anno! ':'')+`Se sei nato prima del ${NEWY[y]} ${y}, il tuo animale è quello prima: ${p[3]}`;say('我属'+z[1])};$('years').appendChild(b)});
 
 /* vero o falso */
-const VF=[['🧧','Nella busta rossa ci sono i soldi.',1,'Sì! La danno i grandi ai bambini, come augurio.'],
+const VF=[[ART.hongbao,'Nella busta rossa ci sono i soldi.',1,'Sì! La danno i grandi ai bambini, come augurio.'],
 ['🧹','La mattina di Capodanno si scopa bene il pavimento.',0,'No! Si spazzerebbe via la fortuna. Si pulisce nei giorni prima.'],
-['👕','A Capodanno ci si veste di rosso.',1,'Sì! Il rosso porta fortuna e fa scappare Nián.'],
+[ART.yang,'A Capodanno ci si veste di rosso.',1,'Sì! Il rosso porta fortuna e fa scappare Nián.'],
 ['🕰️','Un grande orologio è un bel regalo di Capodanno.',0,'No! In cinese “regalare un orologio” suona come una frase molto triste.'],
-['🥟','La sera prima si cena con tutta la famiglia.',1,'Sì! È la cena più importante dell\'anno. In tante case si mangiano i ravioli.'],
-['🏮','La festa dura un giorno solo.',0,'No! Dura 15 giorni e finisce con la Festa delle Lanterne.']];
+[ART.jiaozi,'La sera prima si cena con tutta la famiglia.',1,'Sì! È la cena più importante dell\'anno. In tante case si mangiano i ravioli.'],
+[ART.denglong,'La festa dura un giorno solo.',0,'No! Dura 15 giorni e finisce con la Festa delle Lanterne.']];
 let vI=-1;
 [['对','Duì',1],['不对','Bú duì',0]].forEach(o=>$('vB').appendChild(card(`<span class="py">${o[1]}</span><span class="zh">${o[0]}</span><span class="i">${o[2]?'vero':'falso'}</span>`,b=>{
  say(o[0]);const q=VF[vI];if(o[2]===q[2]){b.classList.add('ok');$('vA').textContent='🎉 '+q[3]}else{shake(b);if(!$('vB').querySelector('.ok'))$('vA').textContent=NO}})));
-function vNext(){vI=(vI+1)%VF.length;$('vE').textContent=VF[vI][0];$('vQ').textContent=VF[vI][1];$('vA').textContent='';[...$('vB').children].forEach(b=>b.classList.remove('ok','no'))}vNext();
+function vNext(){vI=(vI+1)%VF.length;$('vE').innerHTML=VF[vI][0];$('vQ').textContent=VF[vI][1];$('vA').textContent='';[...$('vB').children].forEach(b=>b.classList.remove('ok','no'))}vNext();
 
 /* frasi */
 const FR=[['Io amo il Capodanno cinese.',[['我','wǒ'],['爱','ài'],['春节','Chūnjié']]],
@@ -421,7 +379,7 @@ function g3Show(){if(!g3)return;clearTimeout(g3T);[...$('g3g').children].forEach
 const NUM=[['三','sān'],['四','sì'],['五','wǔ'],['六','liù'],['七','qī'],['八','bā'],['九','jiǔ'],['十','shí']];let g4=0;
 NUM.forEach((n,i)=>$('g4b').appendChild(card(`<span class="py">${n[1]}</span><span class="zh">${n[0]}</span>`,b=>{if(i+3===g4){b.classList.add('ok');$('g4f').innerHTML='🎉 '+Z(n[0]+'个红包',n[1]+' ge hóngbāo','s');say(n[0]+'个红包')}else{shake(b);if(!$('g4b').querySelector('.ok'))$('g4f').textContent='Conta ancora! 💪'}})));
 function g4New(){let n;do{n=3+Math.floor(Math.random()*8)}while(n===g4);g4=n;$('g4f').textContent='';[...$('g4b').children].forEach(b=>b.classList.remove('ok','no'));
- $('g4s').innerHTML=Array(n).fill(`<span style="background:#fff4de;border-radius:14px;line-height:0">${ART.hongbao.replace('<svg','<svg width="72" height="72"')}</span>`).join('')}g4New();
+ $('g4s').innerHTML=Array(n).fill(`<span style="background:#fff4de;border-radius:14px;line-height:0">${ART.hongbao}</span>`).join('')}g4New();
 
 /* tratti */
 const HD={"羊":{"strokes":["M 366 769 Q 391 745 419 716 Q 432 703 448 703 Q 458 703 465 717 Q 469 732 462 761 Q 453 791 362 818 Q 346 822 340 819 Q 336 815 336 802 Q 339 792 366 769 Z","M 637 819 Q 624 797 551 711 Q 541 693 558 697 Q 609 724 637 743 Q 707 791 726 798 Q 748 808 738 827 Q 725 846 697 861 Q 672 876 659 874 Q 646 873 649 858 Q 653 839 637 819 Z","M 539 604 Q 731 640 737 645 Q 747 654 743 663 Q 736 676 705 685 Q 671 692 583 665 Q 441 632 316 623 Q 276 619 304 599 Q 349 572 409 583 Q 445 589 482 595 L 539 604 Z","M 539 445 Q 584 455 631 463 Q 679 473 686 479 Q 696 486 691 496 Q 684 508 654 516 Q 623 523 593 512 Q 565 503 539 495 L 480 481 Q 414 468 339 461 Q 302 457 328 438 Q 364 416 444 428 Q 460 431 479 434 L 539 445 Z","M 539 289 Q 746 313 903 296 Q 936 296 941 300 Q 941 301 942 301 Q 949 314 937 327 Q 864 393 799 371 Q 715 356 539 336 L 478 329 Q 354 317 290 309 Q 217 299 109 298 Q 96 298 94 286 Q 93 273 112 258 Q 130 245 162 233 Q 174 229 192 237 Q 210 243 286 255 Q 373 274 478 285 L 539 289 Z","M 478 285 Q 478 -40 499 -62 Q 511 -74 522 -49 Q 538 -10 539 195 Q 539 243 539 289 L 539 336 Q 539 391 539 445 L 539 495 Q 539 550 539 604 C 539 634 483 625 482 595 Q 481 540 480 481 L 479 434 Q 478 382 478 329 L 478 285 Z"],"medians":[[[345,813],[421,760],[446,723]],[[659,863],[685,822],[633,769],[577,720],[564,715],[563,708]],[[307,613],[330,605],[383,604],[576,635],[668,658],[730,657]],[[331,451],[371,444],[414,447],[482,457],[608,488],[680,490]],[[107,285],[171,266],[413,301],[824,339],[885,329],[935,307]],[[533,596],[510,571],[507,-54]]]},"年":{"strokes":["M 383 704 Q 387 722 447 795 Q 457 808 443 824 Q 401 861 373 859 Q 360 856 362 841 Q 371 739 255 617 Q 239 610 206 569 Q 196 553 213 557 Q 232 560 258 578 Q 328 629 374 691 L 383 704 Z","M 540 678 Q 732 714 742 721 Q 752 730 747 739 Q 740 752 708 761 Q 681 767 571 735 Q 480 714 395 707 Q 386 706 383 704 C 359 698 359 698 374 691 Q 425 666 459 665 Q 469 666 483 668 L 540 678 Z","M 569 502 Q 576 505 723 521 Q 735 520 744 532 Q 745 545 722 556 Q 683 580 599 554 Q 584 553 570 547 L 513 535 Q 455 525 402 520 Q 371 519 338 513 C 308 508 334 461 363 467 Q 430 480 513 494 L 569 502 Z","M 338 513 Q 320 523 301 529 Q 288 533 278 527 Q 271 521 278 506 Q 294 481 303 453 Q 310 426 326 323 C 331 293 371 296 368 326 Q 362 386 363 467 C 363 497 363 500 338 513 Z","M 566 300 Q 683 327 910 303 Q 935 299 941 308 Q 950 321 937 335 Q 864 401 799 379 Q 699 361 566 347 L 511 341 Q 426 337 368 326 L 326 323 Q 295 322 272 317 Q 197 307 86 306 Q 71 306 70 294 Q 69 281 88 266 Q 133 233 171 245 Q 190 252 265 263 Q 421 296 510 297 L 566 300 Z","M 508 -43 Q 514 -71 521 -81 Q 527 -88 535 -86 Q 550 -77 559 -12 Q 569 78 567 166 Q 566 205 566 300 L 566 347 Q 566 414 569 502 L 570 547 Q 571 580 583 630 Q 587 649 571 659 Q 553 672 540 678 C 514 693 469 694 483 668 Q 483 664 499 640 Q 512 613 513 535 L 513 494 Q 512 425 511 341 L 510 297 Q 498 66 508 -43 Z"],"medians":[[[375,845],[402,804],[358,712],[298,635],[267,604],[216,567]],[[385,693],[473,691],[689,735],[735,733]],[[345,510],[379,494],[665,542],[733,534]],[[287,518],[318,492],[328,470],[342,358],[346,345],[361,332]],[[83,293],[109,281],[158,275],[451,316],[815,347],[872,341],[929,318]],[[490,668],[536,641],[544,630],[531,-76]]],"radStrokes":[1,4,5]}};
@@ -433,7 +391,7 @@ async function wPlay(){const r=++wRun;if(!wBuild())return;say('羊年');const w=
 function wQuiz(){wRun++;if(!wBuild())return;let k=0;$('wF').textContent='Scrivi con il dito o con il mouse';W.forEach(x=>x.quiz({onComplete:()=>{if(++k===2){$('wF').textContent='🎉 Bravissimi!';say('羊年')}}}))}
 
 /* buste fortunate */
-function g5New(){$('g5').innerHTML='';shuffle([...WORDS,...WORDS.slice(0,4),null,null]).forEach(w=>$('g5').appendChild(card(ART.hongbao.replace('<svg','<svg style="width:clamp(60px,9vw,104px);height:clamp(60px,9vw,104px)"'),b=>{b.classList.add('open');openM(w)})))}
+function g5New(){$('g5').innerHTML='';shuffle([...WORDS,...WORDS.slice(0,4),null,null]).forEach(w=>$('g5').appendChild(card(ART.hongbao.replace('<img','<img style="width:clamp(60px,9vw,104px);height:clamp(60px,9vw,104px)"'),b=>{b.classList.add('open');openM(w)})))}
 function openM(w){const sol=()=>{$('mZ').innerHTML=Z(w.zh,w.py,'m');$('mI').textContent=w.it;$('mB').style.display='none';say(w.zh)};
  if(!w){$('mP').innerHTML=ART.yang;$('mZ').innerHTML=Z('羊年快乐！','Yángnián kuàilè!','m');$('mI').textContent='La Capra fortunata: 2 punti!';$('mB').style.display='none';say('羊年快乐')}
  else{$('mP').innerHTML=ART[w.a];$('mZ').innerHTML='';$('mI').textContent='Come si dice in cinese?';$('mB').style.display='';$('mB').onclick=sol}
