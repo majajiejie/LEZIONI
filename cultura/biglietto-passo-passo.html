@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新年快乐 · Il biglietto passo passo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8c0f1a;--red2:#560710;--gold:#ffc94a;--cream:#fff4de;--ink:#4b1512;--pale:#a8141f;--ok:#2f9e63;--no:#e2553f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:#fff;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;color:inherit}
+.zh{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:700}
+.py{font-family:'Noto Sans','Segoe UI',Arial,sans-serif;font-weight:500}
+.slide{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;padding:18px 16px 92px;text-align:center;gap:clamp(8px,1.8vh,16px);overflow-y:auto}
+.slide.on{display:flex;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(27px,4.2vw,44px);font-weight:700;color:#c81e28;line-height:1.15}
+.it{font-size:clamp(21px,2.9vw,32px);line-height:1.3;max-width:900px}
+.hint{font-size:clamp(18px,2.1vw,22px);color:#6b4a45;max-width:820px}
+/* cinese con il pinyin sopra */
+.z{display:inline-flex;flex-direction:column;align-items:center;cursor:pointer;line-height:1.15}
+.z .py{font-size:clamp(25px,4.2vw,46px);color:var(--pale)}
+.z .zh{font-size:clamp(54px,10vw,116px);color:var(--ink)}
+.z.m .py{font-size:clamp(21px,3vw,33px)}.z.m .zh{font-size:clamp(38px,6.4vw,70px)}
+.z.s .py{font-size:18px}.z.s .zh{font-size:32px}
+.btn{font-size:21px;font-weight:600;border:0;border-radius:999px;padding:11px 24px;background:var(--gold);color:#4b1512;cursor:pointer}
+.btn:active{transform:scale(.96)}
+.btn.g{background:#f3e6d8;color:var(--ink)}
+.btn:focus-visible,.card:focus-visible{outline:4px solid #c81e28;outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.grid{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:1060px}
+/* carte color carta */
+.card{border:5px solid #f3dfc2;background:var(--cream);color:var(--ink);border-radius:22px;padding:8px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.2;transition:transform .15s,opacity .3s}
+.card:hover{transform:translateY(-3px)}
+.card svg{width:clamp(76px,min(9.4vw,16vh),124px);height:clamp(76px,min(9.4vw,16vh),124px)}
+.slide>*{flex-shrink:0}
+#nOpts svg{width:clamp(56px,10vh,84px);height:clamp(56px,10vh,84px)}#nOpts .card{padding:5px 12px}#nOpts .zh{font-size:30px}
+.card .py{font-size:21px;color:#a8141f}.card .zh{font-size:36px}.card .i{font-size:19px}
+.card.ok{border-color:var(--ok);background:#dff5e3}
+.card.no{border-color:var(--no);animation:shake .35s}
+.card.sel{border-color:var(--gold)}
+.card.gone{opacity:0}.card.open{opacity:.28;pointer-events:none}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fb{font-size:clamp(21px,2.8vw,28px);min-height:1.6em;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+/* slide parola */
+.word{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,70px)}
+.word .pic{background:var(--cream);border-radius:50%;width:min(40vw,50vh,400px);height:min(40vw,50vh,400px);padding:4%;cursor:pointer;flex:none}
+.word .pic svg{width:100%;height:100%}
+.word .tx{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:480px}
+@media(max-width:700px){#nOpts .card{width:29vw;padding:4px}#nOpts .zh{font-size:27px}#zod .card{width:86px!important;padding:4px}#zod .card span:first-child{font-size:32px!important}.word{flex-direction:column}.word .pic{width:min(60vw,34vh);height:min(60vw,34vh)}}
+.scene{width:min(94vw,900px,calc(46vh*2.1));border-radius:24px;display:block}
+.flip{transition:transform .8s cubic-bezier(.5,1.5,.5,1)}
+/* nian */
+.nianbox{position:relative;width:min(94vw,900px);height:clamp(130px,25vh,240px);background:#1d2350;border-radius:24px;overflow:hidden}
+.nianbox .n{position:absolute;bottom:4px;height:88%;transition:left .8s ease,transform .3s;left:52%}
+.nianbox .h{position:absolute;left:2%;bottom:0;height:78%}
+.nianbox svg{height:100%;width:auto;display:block}
+.ans{min-height:104px;min-width:min(640px,92vw);border-bottom:4px dashed #d9b98c;padding-bottom:8px}
+.ans.no{animation:shake .35s}
+.big{font-size:clamp(90px,17vw,170px);line-height:1.1}
+.yr{font-size:23px;font-weight:600;padding:9px 17px;border-radius:14px;border:0;background:#f3e6d8;cursor:pointer}
+.yr.sel{background:var(--gold);color:var(--ink)}
+.tzg{background:var(--cream);border-radius:18px;width:min(40vw,34vh,270px);height:min(40vw,34vh,270px)}
+.tzg svg{width:100%;height:100%}
+.kid{background:#ffffff1f;border-radius:16px;padding:6px 12px;display:flex;align-items:center;gap:9px;font-size:21px}
+.kid b{color:var(--gold);min-width:1.2em}
+.kid button{font-size:21px;border:0;border-radius:50%;width:36px;height:36px;cursor:pointer;background:var(--gold);color:var(--ink);font-weight:700}
+.kid button.m{background:#ffffff33;color:var(--cream)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;z-index:5;padding:12px;background:linear-gradient(#fff0,#fff 40%)}
+#count{border:0;background:none;font-size:18px;color:var(--ink);min-width:104px;cursor:pointer;padding:10px 4px}
+.over{position:fixed;inset:0;background:#4b151299;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+.over.on{display:flex}
+.over .box{background:var(--cream);color:var(--ink);border-radius:26px;padding:22px 30px;max-height:92vh;overflow:auto;max-width:640px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.over .z .py{color:var(--red)}.over .z .zh{color:var(--ink)}
+.over .pic svg{width:170px;height:170px}
+.over .btn.g{background:#4b15121c;color:var(--ink)}
+#idx .box{align-items:stretch;gap:6px}
+#idx button{border:0;background:#4b151212;border-radius:12px;padding:10px 16px;font-size:20px;text-align:left;cursor:pointer}
+#audioOk{font-size:16px;color:#6b4a45}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+a.btn{text-decoration:none;display:inline-block}
+.list{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:1180px}
+.th{background:var(--cream);border-radius:20px;padding:12px 18px;font-size:22px;width:clamp(150px,19vw,210px)}
+.th span{display:block;font-size:54px;line-height:1.3}
+.step{background:var(--cream);color:var(--ink);border-radius:20px;padding:12px;width:clamp(150px,15.5vw,215px);font-size:20px;line-height:1.25}
+.step svg{width:100%;height:auto;display:block;margin-bottom:6px}
+.lab{display:flex;gap:clamp(14px,4vw,56px);align-items:center;justify-content:center;flex-wrap:wrap}
+.pad{width:min(80vw,46vh,400px);height:min(80vw,46vh,400px);background:var(--cream);border-radius:20px;touch-action:none;cursor:crosshair;display:block}
+.cardv svg{height:min(76vh,640px);width:auto;border-radius:16px;display:block;box-shadow:0 8px 24px #4b151240}
+.tab{border:4px solid transparent;border-radius:14px;background:#f3e6d8;font-size:32px;line-height:1.2;padding:4px 14px;cursor:pointer}
+.tab.sel{background:var(--gold);color:var(--ink)}.tab.fatto{border-color:var(--ok)}
+.col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.sw{width:42px;height:42px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #e3cdb0;cursor:pointer}.sw.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--ink)}
+.col{max-width:92vw}#cv svg{height:min(58vh,560px)}#c0 svg{height:min(62vh,560px)}
+input{font:inherit;font-size:20px;border:2px solid #e3cdb0;border-radius:12px;padding:9px 12px;width:min(38vw,170px);background:var(--cream);color:var(--ink);user-select:text;-webkit-user-select:text}
+.small{font-size:18px;padding:9px 17px}
+@media(max-width:700px){#c0 svg{height:46vh}.step{width:43vw;font-size:18px;padding:8px}.step svg{width:78%;margin:0 auto 4px}.th{width:42vw}.th span{font-size:42px}}
+/* una pagina per carattere e una per passaggio */
+.due{display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vw,80px);width:100%}
+.due img{height:min(72vh,46vw,600px);width:auto;max-width:92vw;object-fit:contain;display:block}
+.due .tx{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:460px}
+.car img{cursor:pointer}
+.car .z .py{font-size:clamp(36px,5.4vw,64px)}.car .z .zh{font-size:clamp(110px,19vw,230px);line-height:1.1}
+.car .it{font-size:clamp(30px,4.4vw,50px);font-weight:600}
+.num{width:74px;height:74px;border-radius:50%;background:#c81e28;color:#fff;font-size:42px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pas h1{color:var(--ink);font-size:clamp(28px,4vw,48px)}
+.mini img{height:min(17vh,150px)}
+@media(max-width:700px),(max-aspect-ratio:1/1){.due{flex-direction:column;gap:10px}.due img{height:min(46vh,92vw)}.num{width:52px;height:52px;font-size:30px}.car .z .zh{font-size:clamp(90px,26vw,150px)}.mini img{height:11vh}}
+.dl{height:min(72vh,46vw,600px);width:auto;max-width:92vw;display:block;flex:none;overflow:visible}
+@media(max-width:700px),(max-aspect-ratio:1/1){.dl{height:min(46vh,92vw)}}
+.tre{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3.6vw,56px);width:100%}
+.tre>img{height:min(50vh,30vw,430px);width:auto;display:block}
+.tre .tx{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tre .z .py{font-size:clamp(30px,4.2vw,54px)}.tre .z .zh{font-size:clamp(80px,12vw,160px)}
+.tre .it{font-size:clamp(26px,3.4vw,42px)}
+.str{display:flex;flex-direction:column;align-items:center;gap:4px}
+.st{width:min(44vh,27vw,380px);height:min(44vh,27vw,380px);background:var(--cream);border:3px solid #e3cdb0;border-radius:18px;display:block}
+.cnt{font-size:20px;color:#6b4a45;min-height:1.4em}
+.strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1080px}
+.strip button{border:2px solid #e3cdb0;background:#fff;border-radius:10px;padding:0;width:clamp(42px,5vw,64px);height:clamp(42px,5vw,64px);cursor:pointer}
+.strip button.on{border-color:#c81e28;background:var(--cream)}.strip svg{width:100%;height:100%;display:block}
+.vel{display:inline-flex;background:#f3e6d8;border-radius:999px;padding:4px}
+.vel button{border:0;background:none;border-radius:999px;font-size:18px;font-weight:600;padding:8px 14px;cursor:pointer}
+.vel button.sel{background:#c81e28;color:#fff}
+.pl{min-width:200px}
+@media(max-width:700px),(max-aspect-ratio:1/1){.car{gap:8px}.tre{flex-wrap:wrap;gap:4px 18px}.tre>img{height:min(23vh,44vw)}.str{width:100%}.st{width:min(30vh,70vw);height:min(30vh,70vw)}.tre .z .zh{font-size:clamp(70px,20vw,130px)}.tre .z .py{font-size:28px}.tre .it{font-size:25px}.cnt{font-size:17px}.strip{gap:4px}.strip button{width:38px;height:38px}.ctl{gap:7px}.vel button{font-size:16px;padding:7px 10px}.ctl .btn{font-size:16px;padding:8px 13px;min-width:0}}
+.qn{font-size:clamp(22px,2.8vw,32px)}
+</style>
+</head>
+<body>
+
+<section class="slide on" data-t="Inizio">
+  <div class="word"><div id="c0" class="cardv"></div>
+  <div class="tx"><h1>Facciamo il biglietto di Capodanno!</h1><span data-z="新年快乐！|Xīnnián kuàilè!|m"></span><div class="it">Buon anno nuovo!</div>
+  <div class="hint">Segui le pagine una alla volta e fai il tuo biglietto con le tue mani!</div><div id="audioOk">🔊 Controllo audio…</div></div></div>
+</section>
+
+<section class="slide" data-t="Che cosa serve">
+  <h1>Che cosa serve</h1>
+  <div class="list"><div class="th"><span>📄</span>un cartoncino</div><div class="th"><span>✏️</span>matita e gomma</div><div class="th"><span>🖌️</span>pennarello o pennello</div><div class="th"><span>🖍️</span>colori</div></div>
+  <div class="hint">Se hai la stampante, stampa i fogli: 1 per esercitarsi e 1 biglietto da ricalcare e colorare.</div>
+  <a class="btn" href="../materiali/biglietto-xinnian-kuaile.pdf" target="_blank">🖨️ Apri i fogli da stampare</a>
+</section>
+
+<section class="slide pas" data-t="Passo 1: Piega a metà">
+  <div class="due"><img src="../img/biglietto/passo1.webp" alt="due mani piegano a metà il cartoncino">
+  <div class="tx"><div class="num">1</div><h1>Piega a metà il cartoncino.</h1></div></div>
+</section>
+
+<section class="slide pas" data-t="Passo 2: Disegna i quadratini">
+  <div class="due"><img src="../img/biglietto/passo2.webp" alt="una mano disegna i quadratini con la matita">
+  <div class="tx"><div class="num">2</div><h1>Disegna 4 quadratini a matita.</h1></div></div>
+</section>
+
+<section class="slide pas" data-t="Passo 3: Scrivi a matita">
+  <div class="due"><img src="../img/biglietto/passo3.webp" alt="una mano scrive i caratteri con la matita">
+  <div class="tx"><div class="num">3</div><h1>Scrivi i 4 caratteri a matita, un tratto alla volta.</h1><div class="hint">Nelle prossime 4 pagine guarda come si scrive ogni carattere, poi copialo nel suo quadratino.</div></div></div>
+</section>
+
+<section class="slide car" data-c="新" data-t="Scrivi 新 nel quadratino 1">
+  <h1 class="qn">Quadratino 1</h1>
+  <div class="tre"><img src="../img/biglietto/xin.webp" alt="una bicicletta nuova con il fiocco" onclick="say('新')">
+  <div class="tx"><span data-z="新|xīn"></span><div class="it">nuovo</div></div>
+  <div class="str"><svg class="st" viewBox="0 0 1024 1024" role="img" aria-label="ordine dei tratti di 新"></svg><div class="cnt"></div></div></div>
+  <div class="strip"></div>
+  <div class="row ctl"><button class="btn small pl" onclick="sPlay()">▶ Guarda i tratti</button><button class="btn g small" onclick="sStep()">Un tratto alla volta</button>
+  <span class="vel" role="group" aria-label="Velocità"><button data-v="4.5" onclick="sVel(4.5)">🐢 Molto lento</button><button data-v="2.2" onclick="sVel(2.2)">Lento</button><button data-v="1" onclick="sVel(1)">Normale</button></span></div>
+</section>
+
+<section class="slide car" data-c="年" data-t="Scrivi 年 nel quadratino 2">
+  <h1 class="qn">Quadratino 2</h1>
+  <div class="tre"><img src="../img/biglietto/nian.webp" alt="un albero nelle quattro stagioni" onclick="say('年')">
+  <div class="tx"><span data-z="年|nián"></span><div class="it">anno</div></div>
+  <div class="str"><svg class="st" viewBox="0 0 1024 1024" role="img" aria-label="ordine dei tratti di 年"></svg><div class="cnt"></div></div></div>
+  <div class="strip"></div>
+  <div class="row ctl"><button class="btn small pl" onclick="sPlay()">▶ Guarda i tratti</button><button class="btn g small" onclick="sStep()">Un tratto alla volta</button>
+  <span class="vel" role="group" aria-label="Velocità"><button data-v="4.5" onclick="sVel(4.5)">🐢 Molto lento</button><button data-v="2.2" onclick="sVel(2.2)">Lento</button><button data-v="1" onclick="sVel(1)">Normale</button></span></div>
+</section>
+
+<section class="slide car" data-c="快" data-t="Scrivi 快 nel quadratino 3">
+  <h1 class="qn">Quadratino 3</h1>
+  <div class="tre"><img src="../img/biglietto/kuai.webp" alt="una lepre che corre veloce" onclick="say('快')">
+  <div class="tx"><span data-z="快|kuài"></span><div class="it">veloce</div></div>
+  <div class="str"><svg class="st" viewBox="0 0 1024 1024" role="img" aria-label="ordine dei tratti di 快"></svg><div class="cnt"></div></div></div>
+  <div class="strip"></div>
+  <div class="row ctl"><button class="btn small pl" onclick="sPlay()">▶ Guarda i tratti</button><button class="btn g small" onclick="sStep()">Un tratto alla volta</button>
+  <span class="vel" role="group" aria-label="Velocità"><button data-v="4.5" onclick="sVel(4.5)">🐢 Molto lento</button><button data-v="2.2" onclick="sVel(2.2)">Lento</button><button data-v="1" onclick="sVel(1)">Normale</button></span></div>
+</section>
+
+<section class="slide car" data-c="乐" data-t="Scrivi 乐 nel quadratino 4">
+  <h1 class="qn">Quadratino 4</h1>
+  <div class="tre"><img src="../img/biglietto/le.webp" alt="una bambina che salta di gioia" onclick="say('乐')">
+  <div class="tx"><span data-z="乐|lè"></span><div class="it">gioia</div></div>
+  <div class="str"><svg class="st" viewBox="0 0 1024 1024" role="img" aria-label="ordine dei tratti di 乐"></svg><div class="cnt"></div></div></div>
+  <div class="strip"></div>
+  <div class="row ctl"><button class="btn small pl" onclick="sPlay()">▶ Guarda i tratti</button><button class="btn g small" onclick="sStep()">Un tratto alla volta</button>
+  <span class="vel" role="group" aria-label="Velocità"><button data-v="4.5" onclick="sVel(4.5)">🐢 Molto lento</button><button data-v="2.2" onclick="sVel(2.2)">Lento</button><button data-v="1" onclick="sVel(1)">Normale</button></span></div>
+</section>
+
+<section class="slide pas" data-t="Passo 4: Ripassa con il pennarello">
+  <div class="due"><img src="../img/biglietto/passo4.webp" alt="una mano ripassa i caratteri con il pennarello rosso">
+  <div class="tx"><div class="num">4</div><h1>Ripassa i caratteri con il pennarello.</h1></div></div>
+</section>
+
+<section class="slide pas" data-t="Passo 5: Cancella la matita">
+  <div class="due"><img src="../img/biglietto/passo5.webp" alt="una mano cancella i quadratini con la gomma">
+  <div class="tx"><div class="num">5</div><h1>Cancella i quadratini con la gomma.</h1><div class="hint">Aspetta che il pennarello sia asciutto!</div></div></div>
+</section>
+
+<section class="slide pas" data-t="Passo 6: Decora">
+  <div class="due"><img src="../img/biglietto/passo6.webp" alt="una mano decora il biglietto con stelle e lanterne">
+  <div class="tx"><div class="num">6</div><h1>Decora con stelle e lanterne!</h1></div></div>
+</section>
+
+<section class="slide lan" data-n="0" data-t="Come si disegna una lanterna">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="una lanterna rossa finita"></svg>
+  <div class="tx"><h1>Come si disegna una lanterna?</h1><span data-z="灯笼|dēnglong"></span><div class="it">lanterna</div></div></div>
+</section>
+
+<section class="slide pas lan" data-n="1" data-t="Lanterna 1: Un ovale">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Disegna un ovale."></svg>
+  <div class="tx"><div class="num">1</div><h1>Disegna un ovale.</h1><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="2" data-t="Lanterna 2: Due rettangolini">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Aggiungi due rettangolini: uno sopra e uno sotto."></svg>
+  <div class="tx"><div class="num">2</div><h1>Aggiungi due rettangolini: uno sopra e uno sotto.</h1><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="3" data-t="Lanterna 3: Le linee curve">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Dentro, fai le linee curve."></svg>
+  <div class="tx"><div class="num">3</div><h1>Dentro, fai le linee curve.</h1><div class="hint">Sembrano gli spicchi di un mandarino!</div><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="4" data-t="Lanterna 4: Il filo">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Sopra, disegna il filo per appenderla."></svg>
+  <div class="tx"><div class="num">4</div><h1>Sopra, disegna il filo per appenderla.</h1><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="5" data-t="Lanterna 5: Le frange">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Sotto, disegna le frange."></svg>
+  <div class="tx"><div class="num">5</div><h1>Sotto, disegna le frange.</h1><div class="hint">Sono tante lineette dritte.</div><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="6" data-t="Lanterna 6: Colora">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Colora di rosso e di giallo!"></svg>
+  <div class="tx"><div class="num">6</div><h1>Colora di rosso e di giallo!</h1><div class="hint">Il rosso porta fortuna.</div><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide" data-t="Che cosa scrivo dentro?">
+  <h1>Che cosa scrivo dentro?</h1>
+  <div class="row" style="gap:16px 44px"><div><span data-z="亲爱的妈妈：|Qīn'ài de māma:|m"></span><div class="hint">Cara mamma,</div></div><div><span data-z="亲爱的爸爸：|Qīn'ài de bàba:|m"></span><div class="hint">Caro papà,</div></div></div>
+  <div class="row" style="gap:16px 44px"><div><span data-z="新年快乐！|Xīnnián kuàilè!|m"></span><div class="hint">Buon anno nuovo!</div></div><div><span data-z="我爱你！|Wǒ ài nǐ!|m"></span><div class="hint">Ti voglio bene!</div></div></div>
+  <div class="hint">In fondo, a destra, scrivi il tuo nome.</div>
+</section>
+
+<section class="slide" data-t="Fine">
+  <h1>Finito! Ora leggi il biglietto a voce alta e regalalo a chi vuoi bene.</h1>
+  <span data-z="新年快乐！|Xīnnián kuàilè!"></span>
+  <span data-z="再见！|Zàijiàn!|m"></span>
+</section>
+
+<nav>
+  <button class="btn g" onclick="go(-1)" aria-label="Indietro">◀</button>
+  <button id="count" onclick="$('idx').classList.add('on')"></button>
+  <button class="btn" onclick="go(1)" aria-label="Avanti">▶</button>
+</nav>
+<div class="over" id="idx" onclick="this.classList.remove('on')"><div class="box" id="idxB"></div></div>
+
+<script src="../voce.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const Z=(zh,py,c='')=>`<span class="z ${c}" onclick="say('${zh}')"><span class="py">${py}</span><span class="zh">${zh}</span></span>`;
+/* forme dei tratti (dati Make Me a Hanzi / hanzi-writer) */
+const HD={"新":{"strokes":["M 335 790 Q 360 771 385 747 Q 401 735 417 737 Q 429 738 433 752 Q 437 768 425 799 Q 413 827 327 840 Q 311 843 304 839 Q 298 835 301 821 Q 305 811 335 790 Z","M 216 662 Q 183 656 207 641 Q 246 620 296 631 Q 387 650 481 670 Q 524 680 531 686 Q 538 693 535 701 Q 528 711 502 719 Q 475 723 365 688 Q 310 673 216 662 Z","M 234 570 Q 255 530 280 509 Q 290 505 300 513 Q 307 522 307 535 Q 304 569 251 596 Q 250 597 249 597 Q 239 604 230 602 Q 226 602 225 592 Q 224 583 234 570 Z","M 411 501 Q 414 505 418 511 Q 436 533 455 564 Q 462 577 478 594 Q 491 604 484 613 Q 477 628 452 646 Q 442 656 426 652 Q 417 648 422 638 Q 429 611 386 513 Q 380 503 378 494 C 370 465 393 477 411 501 Z","M 360 452 Q 424 467 505 477 Q 521 478 521 486 Q 522 498 506 506 Q 473 521 411 501 L 378 494 Q 171 449 81 441 Q 68 440 66 432 Q 63 422 77 411 Q 114 384 153 397 Q 249 428 312 443 Q 313 444 319 444 L 360 452 Z","M 384 331 Q 393 337 502 355 Q 511 354 518 365 Q 519 375 499 383 Q 475 401 394 373 Q 390 372 386 370 L 333 355 Q 275 340 146 317 Q 122 313 142 299 Q 172 278 195 285 Q 255 303 333 320 L 384 331 Z","M 383 284 Q 383 309 384 331 L 386 370 Q 386 383 388 397 Q 394 421 388 430 Q 381 440 360 452 C 335 468 308 472 319 444 Q 332 417 333 355 L 333 320 Q 333 263 333 172 Q 332 147 323 137 Q 317 134 256 151 Q 246 155 245 148 Q 245 141 253 132 Q 299 83 329 45 Q 339 36 352 50 Q 394 105 387 204 Q 386 228 384 256 L 383 284 Z","M 197 255 Q 178 207 150 165 Q 132 135 149 104 Q 156 88 176 99 Q 221 138 222 203 Q 226 233 219 255 Q 215 262 209 264 Q 202 263 197 255 Z","M 384 256 Q 411 243 451 214 Q 463 205 475 208 Q 482 209 485 220 Q 486 232 477 254 Q 470 269 443 277 Q 386 287 383 284 C 353 279 357 269 384 256 Z","M 634 602 Q 683 621 716 638 Q 791 677 821 683 Q 843 689 837 709 Q 827 728 803 748 Q 782 767 769 766 Q 756 767 758 753 Q 755 720 685 668 Q 654 646 621 619 C 598 600 606 591 634 602 Z","M 625 478 Q 625 553 632 585 Q 636 595 634 602 C 635 610 635 610 621 619 Q 576 650 553 642 Q 543 635 550 621 Q 593 560 555 312 Q 551 296 547 277 Q 525 196 465 82 Q 461 75 459 69 Q 458 59 467 62 Q 483 65 511 109 Q 601 217 623 447 L 625 478 Z","M 786 467 Q 789 470 932 492 Q 947 495 947 502 Q 947 515 923 530 Q 884 557 818 526 Q 767 510 728 500 Q 676 491 625 478 C 596 471 593 451 623 447 Q 627 447 632 446 Q 645 443 670 446 Q 701 452 729 457 L 786 467 Z","M 754 -33 Q 758 -58 766 -69 Q 770 -76 779 -74 Q 806 -53 808 114 Q 807 165 812 360 Q 812 384 821 425 Q 824 444 810 453 Q 797 463 786 467 C 759 481 717 484 729 457 Q 750 412 750 381 Q 751 275 750 111 Q 749 3 754 -33 Z"],"medians":[[[311,831],[382,794],[415,755]],[[209,653],[219,648],[271,648],[473,693],[524,696]],[[234,594],[271,556],[287,526]],[[434,642],[451,608],[409,525],[383,497]],[[77,428],[129,419],[444,490],[485,494],[510,489]],[[142,308],[186,304],[448,368],[508,366]],[[327,441],[360,415],[358,143],[349,117],[335,99],[252,146]],[[208,253],[193,182],[164,111]],[[386,277],[453,244],[469,223]],[[767,757],[776,745],[782,711],[666,632],[639,617],[630,619]],[[560,631],[585,611],[599,586],[597,440],[583,332],[559,240],[533,177],[496,108],[467,71]],[[628,454],[643,463],[878,514],[937,504]],[[738,450],[782,425],[775,-66]]],"radStrokes":[9,10,11,12]},"年":{"strokes":["M 383 704 Q 387 722 447 795 Q 457 808 443 824 Q 401 861 373 859 Q 360 856 362 841 Q 371 739 255 617 Q 239 610 206 569 Q 196 553 213 557 Q 232 560 258 578 Q 328 629 374 691 L 383 704 Z","M 540 678 Q 732 714 742 721 Q 752 730 747 739 Q 740 752 708 761 Q 681 767 571 735 Q 480 714 395 707 Q 386 706 383 704 C 359 698 359 698 374 691 Q 425 666 459 665 Q 469 666 483 668 L 540 678 Z","M 569 502 Q 576 505 723 521 Q 735 520 744 532 Q 745 545 722 556 Q 683 580 599 554 Q 584 553 570 547 L 513 535 Q 455 525 402 520 Q 371 519 338 513 C 308 508 334 461 363 467 Q 430 480 513 494 L 569 502 Z","M 338 513 Q 320 523 301 529 Q 288 533 278 527 Q 271 521 278 506 Q 294 481 303 453 Q 310 426 326 323 C 331 293 371 296 368 326 Q 362 386 363 467 C 363 497 363 500 338 513 Z","M 566 300 Q 683 327 910 303 Q 935 299 941 308 Q 950 321 937 335 Q 864 401 799 379 Q 699 361 566 347 L 511 341 Q 426 337 368 326 L 326 323 Q 295 322 272 317 Q 197 307 86 306 Q 71 306 70 294 Q 69 281 88 266 Q 133 233 171 245 Q 190 252 265 263 Q 421 296 510 297 L 566 300 Z","M 508 -43 Q 514 -71 521 -81 Q 527 -88 535 -86 Q 550 -77 559 -12 Q 569 78 567 166 Q 566 205 566 300 L 566 347 Q 566 414 569 502 L 570 547 Q 571 580 583 630 Q 587 649 571 659 Q 553 672 540 678 C 514 693 469 694 483 668 Q 483 664 499 640 Q 512 613 513 535 L 513 494 Q 512 425 511 341 L 510 297 Q 498 66 508 -43 Z"],"medians":[[[375,845],[402,804],[358,712],[298,635],[267,604],[216,567]],[[385,693],[473,691],[689,735],[735,733]],[[345,510],[379,494],[665,542],[733,534]],[[287,518],[318,492],[328,470],[342,358],[346,345],[361,332]],[[83,293],[109,281],[158,275],[451,316],[815,347],[872,341],[929,318]],[[490,668],[536,641],[544,630],[531,-76]]],"radStrokes":[1,4,5]},"快":{"strokes":["M 143 510 Q 130 449 107 392 Q 95 355 118 323 Q 130 307 148 323 Q 193 377 181 456 Q 180 490 168 515 Q 161 522 155 522 Q 146 519 143 510 Z","M 312 518 Q 319 511 333 502 Q 357 483 382 461 Q 395 451 408 452 Q 418 453 421 464 Q 425 477 415 503 Q 409 519 383 530 Q 323 546 313 543 C 288 540 290 538 312 518 Z","M 313 543 Q 313 646 334 716 Q 349 741 323 759 Q 307 771 278 789 Q 254 807 233 791 Q 229 787 234 770 Q 265 722 266 674 Q 267 604 268 523 Q 264 384 259 231 Q 255 155 234 85 Q 222 45 248 -18 Q 254 -36 262 -39 Q 268 -46 276 -37 Q 303 -21 304 45 Q 303 93 312 518 L 313 543 Z","M 749 404 Q 773 506 815 544 Q 833 565 816 584 Q 734 641 679 613 Q 640 598 606 587 L 556 575 Q 501 563 443 555 Q 424 554 427 543 Q 430 533 450 528 Q 478 516 515 529 Q 534 533 555 537 L 603 547 Q 697 574 712 562 Q 724 550 721 526 Q 709 453 693 394 C 685 365 742 375 749 404 Z","M 543 372 Q 459 362 368 349 Q 347 348 363 331 Q 376 318 394 313 Q 413 307 430 312 Q 481 327 539 334 L 589 343 Q 643 361 919 361 Q 938 361 943 370 Q 949 380 932 394 Q 875 436 803 415 Q 778 411 749 404 L 693 394 Q 630 388 592 379 L 543 372 Z","M 555 537 Q 552 455 543 372 L 539 334 Q 518 181 434 103 Q 394 70 334 35 Q 321 28 321 23 Q 322 19 334 19 Q 350 15 389 29 Q 524 72 566 218 Q 576 251 582 290 L 588 336 Q 588 340 589 343 L 592 379 Q 598 466 603 547 L 606 587 Q 609 648 634 729 Q 641 744 631 755 Q 607 774 567 787 Q 542 794 532 787 Q 522 780 530 767 Q 552 728 555 679 Q 556 627 556 575 L 555 537 Z","M 582 290 Q 759 2 812 0 Q 882 4 942 9 Q 967 10 968 17 Q 969 24 941 39 Q 791 105 732 167 Q 648 257 588 336 C 570 360 566 316 582 290 Z"],"medians":[[[157,510],[153,429],[133,333]],[[316,537],[329,525],[378,502],[407,466]],[[245,784],[297,729],[283,212],[267,62],[267,-26]],[[438,544],[503,544],[611,566],[695,592],[734,587],[765,558],[728,427],[699,399]],[[365,340],[413,332],[625,369],[843,392],[889,388],[931,376]],[[539,776],[566,758],[590,728],[568,375],[547,245],[521,174],[473,105],[405,55],[328,23]],[[589,328],[605,284],[663,205],[716,139],[790,67],[818,47],[962,18]]],"radStrokes":[0,1,2]},"乐":{"strokes":["M 340 603 Q 497 651 596 702 Q 644 721 685 731 Q 704 732 707 740 Q 711 752 698 763 Q 676 779 628 798 Q 612 805 598 804 Q 591 800 589 788 Q 589 742 331 622 C 304 609 311 594 340 603 Z","M 331 622 Q 309 647 277 659 Q 261 665 252 655 Q 246 649 257 630 Q 276 599 273 555 Q 270 447 232 395 Q 219 379 225 367 Q 232 345 252 328 Q 265 316 283 331 Q 346 374 511 392 L 566 398 Q 669 408 799 396 Q 823 392 833 399 Q 840 405 835 418 Q 829 431 788 456 Q 764 471 690 458 Q 656 457 565 445 L 510 438 Q 422 428 334 408 Q 315 402 312 408 Q 303 415 308 435 Q 324 558 338 592 Q 339 598 340 603 C 342 612 342 612 331 622 Z","M 511 392 Q 517 116 494 97 Q 484 90 469 94 Q 423 104 379 116 Q 366 117 367 110 Q 368 103 380 94 Q 471 24 504 -19 Q 520 -38 537 -22 Q 577 20 573 94 Q 569 137 566 398 L 565 445 Q 566 491 578 523 Q 588 544 569 558 Q 541 580 508 592 Q 489 599 479 590 Q 473 583 485 566 Q 510 524 509 478 Q 509 459 510 438 L 511 392 Z","M 292 261 Q 249 203 196 154 Q 166 124 175 84 Q 179 63 204 71 Q 232 81 255 111 Q 291 153 303 194 Q 318 227 317 255 Q 314 265 308 268 Q 299 269 292 261 Z","M 692 252 Q 752 185 822 90 Q 838 65 854 59 Q 864 56 873 67 Q 889 80 880 131 Q 871 200 696 287 Q 687 294 683 280 Q 682 265 692 252 Z"],"medians":[[[696,746],[620,754],[508,686],[362,621],[348,621],[347,612]],[[263,648],[284,630],[304,599],[276,380],[321,379],[447,407],[636,429],[767,431],[824,408]],[[489,584],[517,561],[541,528],[540,169],[533,83],[524,58],[514,48],[448,71],[375,109]],[[305,257],[268,185],[208,112],[194,86]],[[695,274],[790,191],[830,147],[847,117],[858,76]]],"radStrokes":[0]}};
+const CH=['新','年','快','乐'];
+const glyph=(c,x,y,s,fill,n=99)=>`<g transform="translate(${x} ${y}) scale(${s/1024}) translate(0 900) scale(1 -1)" fill="${fill}">${HD[c].strokes.slice(0,n).map(d=>`<path d="${d}"/>`).join('')}</g>`;
+const lant='<path d="M100 8v26" stroke="#b9791a" stroke-width="5"/><rect x="72" y="32" width="56" height="13" rx="4" fill="#f0ae2b"/><ellipse cx="100" cy="91" rx="70" ry="49" fill="#d8242e"/><g fill="none" stroke="#f2a33a" stroke-width="3.5"><ellipse cx="100" cy="91" rx="44" ry="49"/><ellipse cx="100" cy="91" rx="16" ry="49"/></g><path d="M44 75q10-20 28-26" stroke="#ff8f86" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="72" y="137" width="56" height="13" rx="4" fill="#f0ae2b"/><g stroke="#d8242e" stroke-width="5" stroke-linecap="round"><path d="M84 152v34M95 152v40M106 152v40M117 152v34"/></g>';
+
+const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+/* ---------- biglietto: opts {guida,ink,tr,per,da,stampa} ---------- */
+const stella=(x,y,k,st)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-22L6-8 21-7 9 3 13 18 0 10-13 18-9 3-21-7-6-8z" fill="${st?'#fff':'#ffc94a'}" ${st?`stroke="#444" stroke-width="${(2.6/k).toFixed(1)}"`:''} stroke-linejoin="round"/>`;
+const lantS=(x,y,k,st)=>`<g transform="translate(${x} ${y}) scale(${k}) translate(-100 -91)">${st?lant.replace(/fill="#[0-9a-f]+"/g,'fill="#fff"').replace(/stroke="#[0-9a-f]+"/g,'stroke="#444"').replace(/<ellipse cx="100" cy="91" rx="70"/,'<ellipse stroke="#444" stroke-width="5" cx="100" cy="91" rx="70"').replace(/<rect /g,'<rect stroke="#444" stroke-width="5" ').replace(/<path d="M44 75[^>]*>/,''):lant.replace(/#d8242e/g,'#ef3f3a')}</g>`;
+function linea(t){if(!t.length)return'';if(t.length===1)return`M${t[0][0]} ${t[0][1]}l.1 0`;let d=`M${t[0][0]} ${t[0][1]}`;for(let i=1;i<t.length-1;i++)d+=`Q${t[i][0]} ${t[i][1]} ${((t[i][0]+t[i+1][0])/2).toFixed(1)} ${((t[i][1]+t[i+1][1])/2).toFixed(1)}`;const l=t[t.length-1];return d+`L${l[0]} ${l[1]}`}
+const tratti=(tr,ink)=>tr.map(t=>`<path d="${linea(t)}" fill="none" stroke="${ink}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+function carta(o){const st=o.stampa,T=st?'#333':'#fff4de',F="font-family=\"'Noto Sans','Segoe UI',Arial,sans-serif\" text-anchor=\"middle\"";
+ let b=`<rect width="600" height="850" fill="${st?'#fff':'#b81c28'}"/><rect x="18" y="18" width="564" height="814" rx="18" fill="none" stroke="${st?'#444':'#ffc94a'}" stroke-width="4"/>`;
+ b+=`<text x="300" y="76" ${F} font-size="40" font-weight="700" fill="${st?'#333':'#ffc94a'}">Xīnnián kuàilè!</text><path d="M300 92V640" stroke="${st?'#444':'#ffc94a'}" stroke-width="4"/>`;
+ [[66,150,1.2],[140,215,.8],[78,470,.9],[160,560,1.2],[534,150,1.2],[460,215,.8],[522,470,.9],[440,560,1.2],[70,610,.8],[530,610,.8],[165,120,.7],[435,120,.7]].forEach(p=>b+=stella(p[0],p[1],p[2],st));
+ b+=lantS(108,345,.72,st)+lantS(492,345,.72,st);
+ CH.forEach((c,i)=>{const y=168+i*140;
+  b+=`<rect x="262" y="${y-73}" width="76" height="13" rx="4" fill="${st?'#fff':'#ffc94a'}" ${st?'stroke="#444" stroke-width="3"':''}/><rect x="262" y="${y+60}" width="76" height="13" rx="4" fill="${st?'#fff':'#ffc94a'}" ${st?'stroke="#444" stroke-width="3"':''}/><ellipse cx="300" cy="${y}" rx="88" ry="62" fill="${st?'#fff':'#fff4de'}" stroke="${st?'#444':'#ffc94a'}" stroke-width="${st?3:7}"/>`;
+  if(o.guida&&!(o.tr&&o.tr[i].length))b+=glyph(c,248,y-52,104,o.guida);
+  if(o.tr)b+=`<g transform="translate(248 ${y-52}) scale(1.04)">${tratti(o.tr[i],o.ink)}</g>`});
+ b+=`<text x="300" y="734" ${F} font-size="42" font-weight="700" fill="${T}">Buon anno nuovo!</text>`;
+ const a=esc(o.per||''),z=esc(o.da||'');
+ if(a||z)b+=`<text x="300" y="802" ${F} font-size="27" fill="${T}">${[a&&'Per '+a,z&&'da '+z].filter(Boolean).join('  ·  ')}</text>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 850" width="600" height="850">${b}</svg>`}
+
+/* ---------- voce ---------- */
+let zhVoice=null;
+function loadVoice(){try{const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}catch(e){}}
+try{loadVoice();speechSynthesis.addEventListener('voiceschanged',loadVoice)}catch(e){}
+const FONTI=[t=>'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-CN&q='+encodeURIComponent(t),
+ t=>'https://fanyi.baidu.com/gettts?lan=zh&spd=3&source=web&text='+encodeURIComponent(t),
+ t=>'https://dict.youdao.com/dictvoice?le=zh&audio='+encodeURIComponent(t)];
+const player=new Audio();player.setAttribute('referrerpolicy','no-referrer');player.style.display='none';document.body.appendChild(player);
+let fonte=0,playId=0;
+function sayDev(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.7;if(zhVoice)u.voice=zhVoice;speechSynthesis.speak(u)}catch(e){}
+ $('audioOk').textContent='🔊 Clicca sui caratteri per ascoltarli'}
+function play(t,f,id){if(id!==playId)return;if(f>=FONTI.length){sayDev(t);return}
+ let done=false;const fail=()=>{if(done||id!==playId)return;done=true;play(t,f+1,id)};
+ player.onerror=fail;player.onended=()=>{fonte=f};player.src=FONTI[f](t);player.playbackRate=.85;try{player.preservesPitch=true}catch(e){}
+ const p=player.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name==='AbortError')return;fail()})}
+function say(t){if(!t)return;playId++;try{player.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}play(t,fonte,playId)}
+
+
+document.querySelectorAll('[data-z]').forEach(e=>{const[z,p,c]=e.dataset.z.split('|');e.outerHTML=Z(z,p,c||'')});
+$('c0').innerHTML=carta({guida:'#4b1512'});
+
+/* lanterna passo passo */
+const LAN=[['M200 110C290 110 330 160 330 205S290 300 200 300S70 250 70 205S110 110 200 110'],
+ ['M150 84H250V112H150Z','M150 298H250V326H150Z'],
+ ['M176 112C116 150 116 260 176 298','M224 112C284 150 284 260 224 298','M200 112V298'],
+ ['M200 84V44C200 18 232 18 230 42'],
+ ['M160 326V392','M180 326V404','M200 326V410','M220 326V404','M240 326V392'],
+ ['M110 180L290 150L110 205L300 200L110 235L290 250L140 270L260 285']];
+let lRun=0;
+function lanPlay(){const s=slides[idx],v=s.querySelector('.dl');if(!v)return;const r=++lRun,n=+s.dataset.n,fine=!n||n===6;
+ const L=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const vecchi=LAN.slice(0,fine?5:n-1).flat();
+ const col=`<g class="col6"><path d="${LAN[0][0]}" fill="#e0353c"/>${LAN[1].map(d=>`<path d="${d}" fill="#ffc94a"/>`).join('')}</g>`;
+ const frange=fine?`<g class="col6">${LAN[4].map(d=>L(d,'#e0353c')).join('')}</g>`:'';
+ v.innerHTML=(fine?col:'')+vecchi.map(d=>L(d,'#4b1512')).join('')+frange+(n&&n<6?LAN[n-1].map(d=>L(d,'#c81e28')).join(''):'')+(n===6?`<path class="zz" d="${LAN[5][0]}" fill="none"/>`:'')+(n?'<image class="mn" href="../img/biglietto/mano.webp" width="182" height="238"/>':'');
+ if(!n)return;
+ const mn=v.querySelector('.mn'),c6=[...v.querySelectorAll('.col6')],nuovi=n===6?[v.querySelector('.zz')]:[...v.querySelectorAll('path')].slice(-LAN[n-1].length);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){mn.remove();return}
+ const len=nuovi.map(p=>p.getTotalLength()),tot=len.reduce((a,b)=>a+b),dur=n===6?3200:Math.max(1500,tot*4.2);
+ if(n<6)nuovi.forEach((p,i)=>{p.style.strokeDasharray=len[i]+' '+(len[i]+20);p.style.strokeDashoffset=len[i];p.style.opacity=0});
+ let t0=0;const f=t=>{if(r!==lRun||slides[idx]!==s)return;t0=t0||t;const k=Math.min(1,Math.max(0,(t-t0-400)/dur));let d=k*tot,i=0;
+  while(i<len.length-1&&d>len[i]){d-=len[i];if(n<6){nuovi[i].style.strokeDashoffset=0;nuovi[i].style.opacity=1}i++}
+  if(n<6){nuovi[i].style.strokeDashoffset=len[i]-d;nuovi[i].style.opacity=d>0?1:0}else c6.forEach(g=>g.style.opacity=k);
+  const p=nuovi[i].getPointAtLength(d);mn.setAttribute('transform',`translate(${p.x-5} ${p.y-4})`);
+  if(k<1)requestAnimationFrame(f);else{mn.style.transition='opacity .6s';mn.style.opacity=0}};
+ requestAnimationFrame(f)}
+
+/* ordine dei tratti nelle pagine dei caratteri */
+let sN=0,sK=0,sOn=false,sOne=false,sWait=0,sV=2.2,sLast=0,sLoop=0;
+const Tg='translate(0 900) scale(1 -1)';
+const sH=()=>HD[slides[idx].dataset.c];
+function sDraw(){const s=slides[idx],h=sH(),tot=h.strokes.length,v=s.querySelector('.st'),fine=sN>=tot;
+ v.innerHTML='<path d="M512 20V1004M20 512H1004" stroke="#d9bd96" stroke-width="5" stroke-dasharray="22 18"/><g transform="'+Tg+'"><clipPath id="sc'+idx+'">'+(fine?'':`<path d="${h.strokes[sN]}"/>`)+'</clipPath>'
+  +h.strokes.map((d,i)=>`<path d="${d}" fill="${i<sN?(i===sN-1&&!fine&&!sK?'#c81e28':'#4b1512'):'#ead6b8'}"/>`).join('')
+  +(fine||!sK?'':`<g clip-path="url(#sc${idx})"><path class="md" d="M${h.medians[sN].map(p=>p.join(' ')).join('L')}" fill="none" stroke="#c81e28" stroke-width="200" stroke-linecap="round" stroke-linejoin="round"/></g>`)+'</g>';
+ const m=v.querySelector('.md');if(m){const l=m.getTotalLength();m.style.strokeDasharray=l+' '+(l+400);m.style.strokeDashoffset=l*(1-sK)}
+ const n=Math.min(tot,sN+(sK?1:0));s.querySelector('.cnt').textContent=n&&!(fine&&!sOn&&!sTouched)?`tratto ${n} di ${tot}`:`${tot} tratti`;
+ [...s.querySelector('.strip').children].forEach((b,i)=>b.classList.toggle('on',sTouched&&i===n-1));
+ s.querySelector('.pl').textContent=sOn&&!sOne?'⏸ Pausa':(sTouched&&!fine?'▶ Continua':sTouched?'↻ Rivedi':'▶ Guarda i tratti')}
+let sTouched=false;
+function sInit(){sLoop++;const s=slides[idx],h=sH();sN=h.strokes.length;sK=0;sOn=sOne=sTouched=false;
+ s.querySelector('.strip').innerHTML=h.strokes.map((_,i)=>`<button aria-label="tratto ${i+1}" onclick="sGo(${i+1})"><svg viewBox="0 0 1024 1024"><g transform="${Tg}">${h.strokes.slice(0,i+1).map((d,j)=>`<path d="${d}" fill="${j===i?'#c81e28':'#4b1512'}"/>`).join('')}</g></svg></button>`).join('');
+ sVel(sV);sDraw()}
+function sVel(v){sV=v;document.querySelectorAll('.vel button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v))}
+function sGo(n){sLoop++;sOn=sOne=false;sTouched=true;sN=n;sK=0;sDraw()}
+function sRun(){const r=++sLoop;sLast=0;sWait=0;sOn=sTouched=true;const f=t=>{if(r!==sLoop)return;const dt=Math.min(60,sLast?t-sLast:0);sLast=t;
+  if(sWait>0)sWait-=dt/sV;else{const p=sH().medians[sN];let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+   sK+=dt/((l+500)/1.6*sV);if(sK<=0)sK=.001;
+   if(sK>=1){sK=0;sN++;sWait=300;if(sOne||sN>=sH().strokes.length){sOn=sOne=false;sDraw();return}}sDraw()}
+  requestAnimationFrame(f)};requestAnimationFrame(f)}
+function sPlay(){if(sOn&&!sOne){sLoop++;sOn=false;sDraw();return}
+ if(sN>=sH().strokes.length){sN=0;sK=0;say(slides[idx].dataset.c)}sOne=false;sRun()}
+function sStep(){if(sOn&&sOne)return;if(sN>=sH().strokes.length){sN=0;sK=0}sOne=true;sRun()}
+
+/* navigazione */
+const slides=[...document.querySelectorAll('.slide')];let idx=0;
+function show(){slides.forEach((s,i)=>s.classList.toggle('on',i===idx));$('count').textContent=`☰ ${idx+1} / ${slides.length}`;if(slides[idx].dataset.n)lanPlay();sLoop++;if(slides[idx].dataset.c)sInit()}
+function go(d){idx=Math.max(0,Math.min(slides.length-1,idx+d));show()}
+slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=`${i+1} · ${s.dataset.t}`;b.onclick=()=>{idx=i;show()};$('idxB').appendChild(b)});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);if(e.key==='Escape')$('idx').classList.remove('on')});
+show();
+(async()=>{const prova=u=>new Promise(r=>{const a=new Audio();a.setAttribute('referrerpolicy','no-referrer');let d=0;const f=x=>{if(!d){d=1;r(x)}};a.oncanplaythrough=()=>f(true);a.onerror=()=>f(false);setTimeout(()=>f(false),7000);a.src=u;a.load()});
+ for(let i=0;i<FONTI.length;i++)if(await prova(FONTI[i]('你好'))){fonte=i;$('audioOk').textContent='🔊 Clicca sui caratteri per ascoltarli';return}
+ $('audioOk').textContent='⚠️ Audio online non disponibile: controlla internet'})();
+</script>
+</body>
+</html>
