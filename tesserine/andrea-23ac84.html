@@ -80,6 +80,8 @@ a.mat:after{content:"→";color:var(--rosso)}
 .consiglio b{font-family:Fredoka,sans-serif;font-size:17px;display:block}
 .consiglio .desc{color:var(--tenue);font-size:14px;margin-top:2px}
 .consiglio .liv{display:inline-block;background:#fff5f6;color:var(--rosso);font-weight:700;font-size:12px;border-radius:8px;padding:1px 8px;margin-top:4px}
+.premio{margin-top:18px;border-radius:16px;padding:16px;background:#fff1d6;border:2px solid var(--oro);text-align:center}
+.premio b{display:block;font-family:Fredoka,sans-serif;font-size:21px;color:var(--rosso-scuro);margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -106,6 +108,7 @@ a.mat:after{content:"→";color:var(--rosso)}
   </div>
   <a class="btn meet" id="meet" target="_blank" rel="noopener" hidden>🎥 Entra in lezione (Google Meet)</a>
   <div id="avviso"></div>
+  <div class="premio" id="premio" hidden></div>
 
   <h2>Compiti da fare</h2>
   <div class="box"><div id="compiti"></div>
@@ -147,8 +150,8 @@ a.mat:after{content:"→";color:var(--rosso)}
 /*DATI-INIZIO*/
 const DATI_APERTI = {
  "nome": "Andrea",
- "rimanenti": 3,
- "aggiornata": "20 dicembre 2026",
+ "rimanenti": 13,
+ "aggiornata": "28 dicembre 2026",
  "compiti": {
   "data": "10/12/2026",
   "testo": "Per giovedì 7/1:\n1. Fai gli esercizi di ripasso sulla lezione 9: li trovi qui sotto nei Materiali, \"HSK1 lezione 9 – esercizi di ripasso\". Le risposte restano salvate; alla fine scrivi il tuo nome e premi \"Manda a Maja\" per mandarle nel gruppo Compiti.\n2. Allenati a scrivere i vocaboli della lezione 10: l'ordine dei tratti lo trovi qui sotto nei Materiali. 📅 La lezione di giovedì 17 dicembre non si è fatta: la recuperiamo giovedì 7 gennaio, quindi questi compiti valgono per quella lezione."
@@ -228,7 +231,11 @@ const DATI_APERTI = {
    "url": "https://open.spotify.com/episode/4Ewn2qkEVpoia1FwHsrrOK"
   }
  ],
- "meet": "https://meet.google.com/tzq-tkih-nrg"
+ "meet": "https://meet.google.com/tzq-tkih-nrg",
+ "premio": {
+  "titolo": "1° premio alla Lotteria di Natale!",
+  "testo": "Complimenti Andrea! Hai vinto un pacchetto di 10 lezioni gratuito, già aggiunto alla tua tesserina 🎁"
+ }
 };
 /*DATI-FINE*/
 const $ = id => document.getElementById(id);
@@ -262,6 +269,7 @@ function disegna(){
 disegna();
 if (r > 2) $("secrin").hidden = true;
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+if (DATI.premio) { $("premio").innerHTML = "<b>🏆 " + esc(DATI.premio.titolo) + "</b>" + esc(DATI.premio.testo); $("premio").hidden = false; }
 const C = DATI.contatti || {};
 const wa = (testo) => C.whatsapp ? "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(testo) : null;
 function link(el, url){ if (url) { el.href = url; el.removeAttribute("aria-disabled"); } else { el.removeAttribute("href"); el.setAttribute("aria-disabled","true"); } }
