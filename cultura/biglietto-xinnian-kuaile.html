@@ -109,6 +109,8 @@ input{font:inherit;font-size:20px;border:2px solid #e3cdb0;border-radius:12px;pa
 .pas h1{color:var(--ink);font-size:clamp(28px,4vw,48px)}
 .mini img{height:min(17vh,150px)}
 @media(max-width:700px),(max-aspect-ratio:1/1){.due{flex-direction:column;gap:10px}.due img{height:min(46vh,92vw)}.num{width:52px;height:52px;font-size:30px}.car .z .zh{font-size:clamp(90px,26vw,150px)}.mini img{height:11vh}}
+.dl{height:min(72vh,46vw,600px);width:auto;max-width:92vw;display:block;flex:none;overflow:visible}
+@media(max-width:700px),(max-aspect-ratio:1/1){.dl{height:min(46vh,92vw)}}
 </style>
 </head>
 <body>
@@ -216,6 +218,41 @@ input{font:inherit;font-size:20px;border:2px solid #e3cdb0;border-radius:12px;pa
 <section class="slide pas" data-t="Passo 6: Decora">
   <div class="due"><img src="../img/biglietto/passo6.webp" alt="una mano decora il biglietto con stelle e lanterne">
   <div class="tx"><div class="num">6</div><h1>Decora con stelle e lanterne!</h1></div></div>
+</section>
+
+<section class="slide lan" data-n="0" data-t="Come si disegna una lanterna">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="una lanterna rossa finita"></svg>
+  <div class="tx"><h1>Come si disegna una lanterna?</h1><span data-z="灯笼|dēnglong"></span><div class="it">lanterna</div></div></div>
+</section>
+
+<section class="slide pas lan" data-n="1" data-t="Lanterna 1: Un ovale">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Disegna un ovale."></svg>
+  <div class="tx"><div class="num">1</div><h1>Disegna un ovale.</h1><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="2" data-t="Lanterna 2: Due rettangolini">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Aggiungi due rettangolini: uno sopra e uno sotto."></svg>
+  <div class="tx"><div class="num">2</div><h1>Aggiungi due rettangolini: uno sopra e uno sotto.</h1><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="3" data-t="Lanterna 3: Le linee curve">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Dentro, fai le linee curve."></svg>
+  <div class="tx"><div class="num">3</div><h1>Dentro, fai le linee curve.</h1><div class="hint">Sembrano gli spicchi di un mandarino!</div><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="4" data-t="Lanterna 4: Il filo">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Sopra, disegna il filo per appenderla."></svg>
+  <div class="tx"><div class="num">4</div><h1>Sopra, disegna il filo per appenderla.</h1><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="5" data-t="Lanterna 5: Le frange">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Sotto, disegna le frange."></svg>
+  <div class="tx"><div class="num">5</div><h1>Sotto, disegna le frange.</h1><div class="hint">Sono tante lineette dritte.</div><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
+</section>
+
+<section class="slide pas lan" data-n="6" data-t="Lanterna 6: Colora">
+  <div class="due"><svg class="dl" viewBox="0 0 400 440" role="img" aria-label="Colora di rosso e di giallo!"></svg>
+  <div class="tx"><div class="num">6</div><h1>Colora di rosso e di giallo!</h1><div class="hint">Il rosso porta fortuna.</div><button class="btn g small" onclick="lanPlay()">↻ Rivedi</button></div></div>
 </section>
 
 <section class="slide" data-t="Che cosa scrivo dentro?">
@@ -327,9 +364,35 @@ function salva(){const m=tr.findIndex(t=>!t.length);if(m>=0){cur=m;pDraw();cDraw
  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=1200;c.height=1700;c.getContext('2d').drawImage(im,0,0,1200,1700);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='biglietto-auguri.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);$('sF').textContent='🎉 Biglietto salvato!'},'image/png')};
  im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(carta({ink,tr,per:$('per').value.trim(),da:$('da').value.trim()}))}
 
+/* lanterna passo passo */
+const LAN=[['M200 110C290 110 330 160 330 205S290 300 200 300S70 250 70 205S110 110 200 110'],
+ ['M150 84H250V112H150Z','M150 298H250V326H150Z'],
+ ['M176 112C116 150 116 260 176 298','M224 112C284 150 284 260 224 298','M200 112V298'],
+ ['M200 84V44C200 18 232 18 230 42'],
+ ['M160 326V392','M180 326V404','M200 326V410','M220 326V404','M240 326V392'],
+ ['M110 180L290 150L110 205L300 200L110 235L290 250L140 270L260 285']];
+let lRun=0;
+function lanPlay(){const s=slides[idx],v=s.querySelector('.dl');if(!v)return;const r=++lRun,n=+s.dataset.n,fine=!n||n===6;
+ const L=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const vecchi=LAN.slice(0,fine?5:n-1).flat();
+ const col=`<g class="col6"><path d="${LAN[0][0]}" fill="#e0353c"/>${LAN[1].map(d=>`<path d="${d}" fill="#ffc94a"/>`).join('')}</g>`;
+ const frange=fine?`<g class="col6">${LAN[4].map(d=>L(d,'#e0353c')).join('')}</g>`:'';
+ v.innerHTML=(fine?col:'')+vecchi.map(d=>L(d,'#4b1512')).join('')+frange+(n&&n<6?LAN[n-1].map(d=>L(d,'#c81e28')).join(''):'')+(n===6?`<path class="zz" d="${LAN[5][0]}" fill="none"/>`:'')+(n?'<image class="mn" href="../img/biglietto/mano.webp" width="182" height="238"/>':'');
+ if(!n)return;
+ const mn=v.querySelector('.mn'),c6=[...v.querySelectorAll('.col6')],nuovi=n===6?[v.querySelector('.zz')]:[...v.querySelectorAll('path')].slice(-LAN[n-1].length);
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){mn.remove();return}
+ const len=nuovi.map(p=>p.getTotalLength()),tot=len.reduce((a,b)=>a+b),dur=n===6?3200:Math.max(1500,tot*4.2);
+ if(n<6)nuovi.forEach((p,i)=>{p.style.strokeDasharray=len[i]+' '+(len[i]+20);p.style.strokeDashoffset=len[i];p.style.opacity=0});
+ let t0=0;const f=t=>{if(r!==lRun||slides[idx]!==s)return;t0=t0||t;const k=Math.min(1,Math.max(0,(t-t0-400)/dur));let d=k*tot,i=0;
+  while(i<len.length-1&&d>len[i]){d-=len[i];if(n<6){nuovi[i].style.strokeDashoffset=0;nuovi[i].style.opacity=1}i++}
+  if(n<6){nuovi[i].style.strokeDashoffset=len[i]-d;nuovi[i].style.opacity=d>0?1:0}else c6.forEach(g=>g.style.opacity=k);
+  const p=nuovi[i].getPointAtLength(d);mn.setAttribute('transform',`translate(${p.x-5} ${p.y-4})`);
+  if(k<1)requestAnimationFrame(f);else{mn.style.transition='opacity .6s';mn.style.opacity=0}};
+ requestAnimationFrame(f)}
+
 /* navigazione */
 const slides=[...document.querySelectorAll('.slide')];let idx=0;
-function show(){wRun++;slides.forEach((s,i)=>s.classList.toggle('on',i===idx));$('count').textContent=`☰ ${idx+1} / ${slides.length}`;if(slides[idx].dataset.w)wBuild()}
+function show(){wRun++;slides.forEach((s,i)=>s.classList.toggle('on',i===idx));$('count').textContent=`☰ ${idx+1} / ${slides.length}`;if(slides[idx].dataset.w)wBuild();if(slides[idx].dataset.n)lanPlay()}
 function go(d){idx=Math.max(0,Math.min(slides.length-1,idx+d));show()}
 slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=`${i+1} · ${s.dataset.t}`;b.onclick=()=>{idx=i;show()};$('idxB').appendChild(b)});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);if(e.key==='Escape')$('idx').classList.remove('on')});
