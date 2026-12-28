@@ -51,7 +51,7 @@ h1{font-size:clamp(27px,4.2vw,44px);font-weight:700;color:var(--gold);line-heigh
 .word .foto img{object-fit:cover}.word .foto{border-radius:26px;padding:0;overflow:hidden;width:min(46vw,66vh,600px);height:auto;aspect-ratio:4/3}.word .foto.q{aspect-ratio:1;width:min(40vw,58vh,460px)}
 #g4s{align-items:center}#g4s span{overflow:hidden}#g4s img{width:72px;height:72px;display:block}.over .pic img{width:190px;height:190px}
 .word .tx{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:480px}
-@media(max-width:700px){#nOpts .card{width:27vw;padding:4px}#nOpts .zh{font-size:27px}#zod .card{width:86px!important;padding:4px}#zod img{width:62px!important;height:62px!important}.yp img{width:96px!important;height:96px!important}.word{flex-direction:column}.word .pic{width:min(60vw,34vh);height:min(60vw,34vh)}.word .foto{width:min(86vw,44vh)}.word .foto.q{width:min(70vw,34vh)}}
+@media(max-width:700px){.word.st .foto{width:min(88vw,46vh)!important}.tre .card{width:28vw!important;padding:6px}.tre .card img{height:84px!important}.tre .i{font-size:17px}#stG .card{width:27vw!important}#meG .card{width:28vw!important}#nOpts .card{width:27vw;padding:4px}#nOpts .zh{font-size:27px}#zod .card{width:86px!important;padding:4px}#zod img{width:62px!important;height:62px!important}.yp img{width:96px!important;height:96px!important}.word{flex-direction:column}.word .pic{width:min(60vw,34vh);height:min(60vw,34vh)}.word .foto{width:min(86vw,44vh)}.word .foto.q{width:min(70vw,34vh)}}
 .scene{width:min(94vw,900px,calc(48vh*1.78));aspect-ratio:16/9;object-fit:contain;background:var(--cream);border-radius:24px;display:block}
 .flip{transition:transform .8s cubic-bezier(.5,1.5,.5,1)}
 /* nian */
@@ -64,6 +64,10 @@ h1{font-size:clamp(27px,4.2vw,44px);font-weight:700;color:var(--gold);line-heigh
 #vE{height:clamp(84px,17vh,140px);line-height:1.2}#vE img{height:100%;border-radius:20px;display:block}
 .big{font-size:clamp(90px,17vw,170px);line-height:1.1}
 #zod .card{padding:4px 8px 6px}#zod img{width:clamp(62px,13vh,104px);height:clamp(62px,13vh,104px)}.yp{background:var(--cream);border-radius:28px;padding:8px}.yp img{width:clamp(120px,22vh,190px);height:clamp(120px,22vh,190px);display:block}
+.word.st{gap:clamp(14px,4vw,56px)}.word.st .foto{width:min(50vw,calc(58vh*1.333),640px)}.foto.cont{background:var(--cream)}.foto.cont img{object-fit:contain!important}.word.st .tx{min-width:min(30vw,300px)}.rac{max-width:1060px}
+.tre .card{width:clamp(200px,24vw,290px)}.tre .card img{width:100%;height:clamp(110px,25vh,180px);object-fit:contain}
+#stG{gap:8px}#stG .card{padding:4px 6px;width:clamp(84px,10.4vw,132px)}#stG img{width:100%;height:clamp(48px,9.6vh,76px);object-fit:cover;border-radius:12px}#stG .py{font-size:19px}#stG .zh{font-size:28px}
+#meG .card{width:clamp(96px,14vw,165px);height:clamp(92px,22vh,150px);padding:5px;justify-content:center}#meG img{width:100%;height:clamp(78px,19.5vh,132px);object-fit:cover;border-radius:14px}#meG .dietro img{object-fit:contain}#meG .davanti{display:none;flex-direction:column;align-items:center;width:100%}#meG .su .davanti{display:flex}#meG .su .dietro{display:none}#meG .dietro{width:100%}#meG .zh{font-size:44px}#meG .py{font-size:24px}
 .yr{font-size:23px;font-weight:600;padding:9px 17px;border-radius:14px;border:0;background:#ffffff24;cursor:pointer}
 .yr.sel{background:var(--gold);color:var(--ink)}
 .tzg{background:var(--cream);border-radius:18px;width:min(40vw,34vh,270px);height:min(40vw,34vh,270px)}
@@ -257,12 +261,26 @@ const Z=(zh,py,c='')=>`<span class="z ${c}" onclick="say('${zh}')"><span class="
 /* ---------- disegni ---------- */
 const IM=(n,c='')=>`<img class="${c}" src="../img/capodanno/${n}.webp" alt="" draggable="false">`;
 const ART={};['hongbao','denglong','bianpao','jiaozi','fu','yang','rosso','gou','tu','copertina','auguri'].forEach(n=>ART[n]=IM(n));
+/* la storia di Maja: immagine, parola, pinyin, italiano, racconto */
 const STORY=[
- ['这是年。','Zhè shì Nián.','Tanto tempo fa c\'era un mostro di nome Nián.','nian'],
- ['年很大！','Nián hěn dà!','Nián era grandissimo e aveva sempre fame.','nian-grande'],
- ['年来了！','Nián lái le!','Ogni Capodanno arrivava al villaggio e tutti scappavano sulle montagne.','nian-arriva'],
- ['年怕红色！','Nián pà hóngsè!','Un giorno scoprirono il segreto: Nián ha paura (怕 pà) del rosso, della luce e del rumore!','nian-paura'],
- ['年走了！','Nián zǒu le!','Nián scappò via. Per questo a Capodanno tutto è rosso e si fanno i fuochi d\'artificio!','nian-scappa']
+ ['s-hai','海','hǎi','mare','Il mostro Nián viveva negli abissi, in fondo al mare. Dormiva tutto l\'anno!'],
+ ['s-chi','吃','chī','mangiare','Ma l\'ultimo giorno dell\'anno usciva dal mare, andava nel villaggio e mangiava tutto… anche le persone!'],
+ ['s-gao','高','gāo','alto','Nián era altissimo, più di un cammello!'],
+ ['s-kuai','快','kuài','veloce','Ed era velocissimo, più di una lepre!'],
+ ['s-shan','山','shān','montagna','Il suo ruggito si sentiva fino alle montagne.'],
+ ['nian-paura','怕','pà','avere paura','Però anche Nián aveva paura di qualcosa: del caldo! Per questo stava sempre al fresco, in fondo al mare.'],
+ ['s-qu','去','qù','andare','Arrivò l\'ultimo giorno dell\'anno. Gli abitanti presero gli zaini e se ne andarono verso la montagna.'],
+ ['s-nainai','奶奶','nǎinai','nonna','Solo una nonna rimase nel villaggio: voleva affrontare il mostro.'],
+ ['s-yeye','爷爷','yéye','nonno','Toc toc! Era un nonno affamato. La nonna gli diede dei ravioli al vapore: «Poi vai via, arriva Nián!». Ma lui rimase.'],
+ ['rosso','红色','hóngsè','rosso','Il nonno sapeva come affrontare Nián. Chiese alla nonna della stoffa rossa e due pezzi di carta rossa.'],
+ ['s-men','门','mén','porta','Appese la carta rossa ai due lati della porta.'],
+ ['s-zhuzi','竹子','zhúzi','bambù','Con la stoffa rossa si fece un mantello. Poi accese un fuoco con il bambù.'],
+ ['s-ting','听','tīng','sentire, ascoltare','Nián arrivò nel villaggio e sentì il bambù che scoppiettava nel fuoco. Cominciò a spaventarsi…'],
+ ['s-kan','看','kàn','vedere, guardare','Poi vide la carta rossa e il mantello rosso. Per lui il rosso era come il fuoco!'],
+ ['s-ku','哭','kū','piangere','E quel mostro così grande cominciò a piangere!'],
+ ['s-xiaoshi','消失','xiāoshī','sparire','All\'improvviso il nonno sparì nel nulla. Nián, spaventato, scappò via e lasciò stare la nonna.'],
+ ['s-shuo','说','shuō','parlare','Gli abitanti tornarono e la nonna raccontò a tutti la storia di quel nonno misterioso.'],
+ ['s-hao','好','hǎo','buono','Sapete chi era il nonno? Uno spirito buono, mandato dall\'Imperatore per salvare il villaggio!']
 ];
 
 /* ---------- parole ---------- */
@@ -303,7 +321,19 @@ const face=w=>`${ART[w.a]}<span class="py">${w.py}</span><span class="zh">${w.zh
 document.querySelectorAll('[data-z]').forEach(e=>{const[z,p,c]=e.dataset.z.split('|');e.outerHTML=Z(z,p,c||'')});
 document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=ART[e.dataset.art]);
 document.querySelectorAll('.end img').forEach(s=>s.style.cssText='width:min(24vw,22vh);height:min(24vw,22vh);background:#fff4de;border-radius:50%;padding:0;display:block;object-fit:contain');
-$('story').outerHTML=STORY.map((s,i)=>`<section class="slide" data-t="${i?'':'La leggenda di Nián'}">${i?'':'<h1>La leggenda di Nián</h1>'}${IM(s[3],'scene')}${Z(s[0],s[1],'m')}<div class="it">${s[2]}</div></section>`).join('');
+$('story').outerHTML=`<section class="slide" data-t="La storia di Nián"><h1>Il mostro Nián e il Capodanno cinese</h1>${IM('nian','scene')}${Z('年','Nián','m')}<div class="it">Una storia un po' paurosa… Siete pronti?</div></section>`
+ +STORY.map((x,k)=>`<section class="slide" data-t="${({0:'Nián in fondo al mare',7:'La nonna e il nonno',12:'Arriva Nián!',15:'Il nonno sparisce'})[k]||''}"><div class="word st"><div class="pic foto ${x[0][1]==='-'?'':'cont'}" onclick="say('${x[1]}')">${IM(x[0])}</div><div class="tx">${Z(x[1],x[2])}<div class="it"><b>${x[3]}</b></div></div></div><div class="it rac">${x[4]}</div></section>`).join('')
+ +`<section class="slide" data-t="Da allora, ogni anno…"><h1>Da allora, il giorno prima di Capodanno…</h1><div class="grid tre"><div class="card" onclick="say('红色')">${IM('yang')}<span class="i">ci si veste di rosso</span></div><div class="card" onclick="say('门')">${IM('s-men')}<span class="i">si appende la carta rossa ai lati della porta</span></div><div class="card" onclick="say('鞭炮')">${IM('bianpao')}<span class="i">si fanno scoppiare i petardi</span></div></div>${Z('过年','Guònián','m')}<div class="it">Festeggiare il Capodanno: “il passaggio di Nián”</div></section>`
+ +`<section class="slide" data-t="Le parole della storia"><h1>Le parole della storia</h1><div class="grid" id="stG"></div><div class="hint">Clicca e ripeti. Chi sa raccontare la storia con queste parole?</div></section>`
+ +`<section class="slide" data-t="Gioco: memory della storia"><h1>Memory</h1><div class="hint">Trova la scena e la sua parola</div><div class="grid" id="meG"></div><div class="fb" id="meF"></div><button class="btn" onclick="meNew()">Nuove carte ▶</button></section>`;
+STORY.forEach(x=>$('stG').appendChild(card(`${IM(x[0])}<span class="py">${x[2]}</span><span class="zh">${x[1]}</span>`,()=>say(x[1]))));
+let meA=[],meN=0,meT;
+function meNew(){clearTimeout(meT);meA=[];meN=0;$('meF').textContent='';$('meG').innerHTML='';const six=shuffle(STORY).slice(0,6);
+ shuffle([...six.map(x=>[x,0]),...six.map(x=>[x,1])]).forEach(([x,t])=>{const b=card(`<span class="dietro">${IM('fu')}</span><span class="davanti">${t?`<span class="py">${x[2]}</span><span class="zh">${x[1]}</span>`:IM(x[0])}</span>`,()=>{
+  if(b.classList.contains('su')||meA.length>1)return;b.classList.add('su');meA.push([b,x]);if(t)say(x[1]);if(meA.length<2)return;
+  const[[p,u],[q,v]]=meA;if(u===v){[p,q].forEach(c=>c.classList.add('ok'));meA=[];say(u[1]);$('meF').innerHTML='🎉 '+Z(u[1],u[2],'s')+` <span>${u[3]}</span>`;if(++meN===6)$('meF').insertAdjacentHTML('beforeend','<b>Tutte trovate!</b>')}
+  else{$('meF').textContent='Non è la coppia giusta: ricordate dove sono!';meT=setTimeout(()=>{[p,q].forEach(c=>c.classList.remove('su'));meA=[]},1900)}});$('meG').appendChild(b)})}
+meNew();
 $('words').outerHTML=WORDS.map((w,i)=>`<section class="slide" data-t="${i?'':'Le parole della festa'}"><div class="word"><div class="pic" ${w.a==='fu'?'id="fuP"':`onclick="say('${w.zh}')"`}>${ART[w.a]}</div><div class="tx">${Z(w.zh,w.py)}<div class="it"><b>${w.it}</b></div><div class="hint">${w.n}</div>${w.a==='fu'?'<button class="btn" id="fuB">🙃 Giralo!</button>':`<button class="btn" onclick="say('${w.zh}')">🔊 Ascolta</button>`}</div></div>${w.a==='fu'?`<div id="fuT" style="visibility:hidden" class="row">${Z('福到了！','Fú dào le!','m')}<div class="hint" style="max-width:430px">“Capovolto” (倒 dào) e “arrivato” (到 dào) hanno lo stesso suono: la fortuna è arrivata!</div></div>`:''}</section>`).join('');
 let fuOn=false;const fuS=$('fuP').querySelector('img');fuS.classList.add('flip');
 $('fuB').onclick=$('fuP').onclick=()=>{fuOn=!fuOn;fuS.style.transform=fuOn?'rotate(180deg)':'none';$('fuT').style.visibility=fuOn?'visible':'hidden';say(fuOn?'福到了':'福')};
