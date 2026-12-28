@@ -6,7 +6,7 @@
 <title>新年快乐 · Il mio biglietto di auguri</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--red:#14593d;--red2:#0a3524;--gold:#ffc94a;--cream:#fff4de;--ink:#4b1512;--pale:#ffe7b5;--ok:#2f9e63;--no:#e2553f}
+:root{--red:#8c0f1a;--red2:#560710;--gold:#ffc94a;--cream:#fff4de;--ink:#4b1512;--pale:#ffe7b5;--ok:#2f9e63;--no:#e2553f}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
 body{font-family:'Fredoka',system-ui,sans-serif;color:var(--cream);background:linear-gradient(165deg,var(--red),var(--red2));overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -49,7 +49,7 @@ h1{font-size:clamp(27px,4.2vw,44px);font-weight:700;color:var(--gold);line-heigh
 .word .pic{background:var(--cream);border-radius:50%;width:min(40vw,50vh,400px);height:min(40vw,50vh,400px);padding:4%;cursor:pointer;flex:none}
 .word .pic svg{width:100%;height:100%}
 .word .tx{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:480px}
-@media(max-width:700px){#zod .card{width:86px!important;padding:4px}#zod .card span:first-child{font-size:32px!important}.word{flex-direction:column}.word .pic{width:min(60vw,34vh);height:min(60vw,34vh)}}
+@media(max-width:700px){#nOpts .card{width:29vw;padding:4px}#nOpts .zh{font-size:27px}#zod .card{width:86px!important;padding:4px}#zod .card span:first-child{font-size:32px!important}.word{flex-direction:column}.word .pic{width:min(60vw,34vh);height:min(60vw,34vh)}}
 .scene{width:min(94vw,900px,calc(46vh*2.1));border-radius:24px;display:block}
 .flip{transition:transform .8s cubic-bezier(.5,1.5,.5,1)}
 /* nian */
@@ -68,9 +68,9 @@ h1{font-size:clamp(27px,4.2vw,44px);font-weight:700;color:var(--gold);line-heigh
 .kid b{color:var(--gold);min-width:1.2em}
 .kid button{font-size:21px;border:0;border-radius:50%;width:36px;height:36px;cursor:pointer;background:var(--gold);color:var(--ink);font-weight:700}
 .kid button.m{background:#ffffff33;color:var(--cream)}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;z-index:5;padding:12px;background:linear-gradient(transparent,#07281b 45%)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;z-index:5;padding:12px;background:linear-gradient(transparent,#3f040b 45%)}
 #count{border:0;background:none;font-size:18px;color:var(--pale);min-width:104px;cursor:pointer;padding:10px 4px}
-.over{position:fixed;inset:0;background:#041a11e0;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+.over{position:fixed;inset:0;background:#3a040be0;display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
 .over.on{display:flex}
 .over .box{background:var(--cream);color:var(--ink);border-radius:26px;padding:22px 30px;max-height:92vh;overflow:auto;max-width:640px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .over .z .py{color:var(--red)}.over .z .zh{color:var(--ink)}
@@ -197,39 +197,24 @@ const HD={"新":{"strokes":["M 335 790 Q 360 771 385 747 Q 401 735 417 737 Q 429
 const CH=['新','年','快','乐'];
 const glyph=(c,x,y,s,fill,n=99)=>`<g transform="translate(${x} ${y}) scale(${s/1024}) translate(0 900) scale(1 -1)" fill="${fill}">${HD[c].strokes.slice(0,n).map(d=>`<path d="${d}"/>`).join('')}</g>`;
 const lant='<path d="M100 8v26" stroke="#b9791a" stroke-width="5"/><rect x="72" y="32" width="56" height="13" rx="4" fill="#f0ae2b"/><ellipse cx="100" cy="91" rx="70" ry="49" fill="#d8242e"/><g fill="none" stroke="#f2a33a" stroke-width="3.5"><ellipse cx="100" cy="91" rx="44" ry="49"/><ellipse cx="100" cy="91" rx="16" ry="49"/></g><path d="M44 75q10-20 28-26" stroke="#ff8f86" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="72" y="137" width="56" height="13" rx="4" fill="#f0ae2b"/><g stroke="#d8242e" stroke-width="5" stroke-linecap="round"><path d="M84 152v34M95 152v40M106 152v40M117 152v34"/></g>';
-const goat=`<ellipse cx="104" cy="186" rx="62" ry="7" fill="#e9d3ac"/>
-<g stroke="#5b3a2c" stroke-width="10" stroke-linecap="round"><path d="M80 150v30M98 154v27M124 154v27M142 150v30"/></g>
-<g fill="#fff" stroke="#d9bd96" stroke-width="3"><circle cx="152" cy="118" r="21"/><circle cx="140" cy="140" r="22"/><circle cx="112" cy="146" r="23"/><circle cx="82" cy="140" r="22"/><circle cx="130" cy="101" r="23"/></g><ellipse cx="112" cy="124" rx="42" ry="28" fill="#fff"/>
-<path d="M168 104q15-6 15 8q-7 7-17 5z" fill="#fff" stroke="#d9bd96" stroke-width="3"/>
-<path d="M56 48Q42 14 12 27Q30 32 38 60z" fill="#c98a3a"/><path d="M88 48Q102 12 132 25Q114 31 106 60z" fill="#c98a3a"/>
-<path d="M41 69Q16 63 12 81Q27 92 44 84zM103 69Q128 63 132 81Q117 92 100 84z" fill="#f4dcc0" stroke="#d9bd96" stroke-width="2"/>
-<path d="M42 62Q72 32 102 62Q107 98 88 119Q72 131 56 119Q37 98 42 62z" fill="#fff7ea" stroke="#d9bd96" stroke-width="3"/>
-<g fill="#fff" stroke="#d9bd96" stroke-width="2.5"><circle cx="58" cy="52" r="11"/><circle cx="86" cy="52" r="11"/><circle cx="72" cy="46" r="13"/></g>
-<circle cx="57" cy="82" r="6" fill="#3a1d16"/><circle cx="87" cy="82" r="6" fill="#3a1d16"/><circle cx="59" cy="80" r="2" fill="#fff"/><circle cx="89" cy="80" r="2" fill="#fff"/>
-<circle cx="48" cy="96" r="7" fill="#f7a99b"/><circle cx="96" cy="96" r="7" fill="#f7a99b"/>
-<path d="M66 102h12l-6 6zM72 108q-8 9-14 2M72 108q8 9 14 2" fill="#a3594a" stroke="#a3594a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M64 124q8 22 16 0" fill="#f4dcc0"/>
-<path d="M52 131q26 17 56-3l5 11q-34 22-66 3z" fill="#d8242e"/><circle cx="76" cy="150" r="9" fill="#f0ae2b" stroke="#b9791a" stroke-width="2"/>`;
-const hong=`<g transform="rotate(-7 100 100)"><rect x="44" y="18" width="112" height="164" rx="12" fill="#d8242e"/><path d="M44 30q0-12 12-12h88q12 0 12 12v20q-56 46-112 0z" fill="#b5121e"/><circle cx="100" cy="74" r="20" fill="#f0ae2b"/><circle cx="100" cy="74" r="14" fill="none" stroke="#b9791a" stroke-width="3"/><rect x="94" y="68" width="12" height="12" fill="#b5121e"/><path d="M66 150q10-16 20 0t20 0t20 0" fill="none" stroke="#f0ae2b" stroke-width="5" stroke-linecap="round"/><path d="M72 124h56" stroke="#f0ae2b" stroke-width="5" stroke-linecap="round"/></g>`;
+
 const esc=t=>t.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 
 /* ---------- biglietto: opts {tema,guida,ink,tr,per,da,stampa} ---------- */
-const abete=(x,y,s,st)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-9" y="128" width="18" height="24" fill="${st?'#fff':'#8b5a34'}" ${st?'stroke="#444" stroke-width="2"':''}/>${[[0,46,34],[34,92,48],[74,134,62]].map(a=>`<path d="M0 ${a[0]}L${a[2]} ${a[1]}H-${a[2]}z" fill="${st?'#fff':'#2f9e63'}" ${st?'stroke="#444" stroke-width="2.5" stroke-linejoin="round"':''}/>`).join('')}<path d="M0-22l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="${st?'#fff':'#ffc94a'}" ${st?'stroke="#444" stroke-width="2.5"':''}/></g>`;
+const stella=(x,y,k,st)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-22L6-8 21-7 9 3 13 18 0 10-13 18-9 3-21-7-6-8z" fill="${st?'#fff':'#ffc94a'}" ${st?`stroke="#444" stroke-width="${(2.6/k).toFixed(1)}"`:''} stroke-linejoin="round"/>`;
+const lantS=(x,y,k,st)=>`<g transform="translate(${x} ${y}) scale(${k}) translate(-100 -91)">${st?lant.replace(/fill="#[0-9a-f]+"/g,'fill="#fff"').replace(/stroke="#[0-9a-f]+"/g,'stroke="#444"').replace(/<ellipse cx="100" cy="91" rx="70"/,'<ellipse stroke="#444" stroke-width="5" cx="100" cy="91" rx="70"').replace(/<rect /g,'<rect stroke="#444" stroke-width="5" ').replace(/<path d="M44 75[^>]*>/,''):lant.replace(/#d8242e/g,'#ef3f3a')}</g>`;
 function linea(t){if(!t.length)return'';if(t.length===1)return`M${t[0][0]} ${t[0][1]}l.1 0`;let d=`M${t[0][0]} ${t[0][1]}`;for(let i=1;i<t.length-1;i++)d+=`Q${t[i][0]} ${t[i][1]} ${((t[i][0]+t[i+1][0])/2).toFixed(1)} ${((t[i][1]+t[i+1][1])/2).toFixed(1)}`;const l=t[t.length-1];return d+`L${l[0]} ${l[1]}`}
 const tratti=(tr,ink)=>tr.map(t=>`<path d="${linea(t)}" fill="none" stroke="${ink}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
 function carta(o){const N=o.tema==='natale',st=o.stampa,T=st?'#333':'#fff4de',F="font-family=\"'Noto Sans','Segoe UI',Arial,sans-serif\" text-anchor=\"middle\"";
- let b=`<rect width="600" height="850" fill="${st?'#fff':N?'#17694a':'#b81c28'}"/><rect x="18" y="18" width="564" height="814" rx="18" fill="none" stroke="${st?'#444':'#ffc94a'}" stroke-width="4"/>`;
+ let b=`<rect width="600" height="850" fill="${st?'#fff':'#b81c28'}"/><rect x="18" y="18" width="564" height="814" rx="18" fill="none" stroke="${st?'#444':'#ffc94a'}" stroke-width="4"/>`;
  b+=`<text x="300" y="76" ${F} font-size="40" font-weight="700" fill="${st?'#333':'#ffc94a'}">Xīnnián kuàilè!</text><path d="M300 92V640" stroke="${st?'#444':'#ffc94a'}" stroke-width="4"/>`;
- const pts=[[70,120],[130,210],[84,330],[150,420],[520,130],[462,230],[530,320],[470,420],[90,520],[512,510]];
- if(N)b+=pts.map((p,i)=>`<g transform="translate(${p[0]} ${p[1]}) scale(${i%3?1:1.5})" stroke="${st?'#444':'#fff'}" stroke-width="${st?2:3}" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M-13 0H13" transform="rotate(${a})"/>`).join('')}</g>`).join('')+abete(105,555,.95,st)+abete(495,555,.95,st);
- else if(!st)b+=pts.map((p,i)=>`<g transform="translate(${p[0]} ${p[1]})" stroke="${i%2?'#ffc94a':'#ff9d7a'}" stroke-width="4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-8V-${i%3?20:28}" transform="rotate(${a})"/>`).join('')}</g>`).join('')+`<g transform="translate(30 560) scale(.72)">${hong}</g><circle cx="500" cy="630" r="78" fill="#fff4de"/><g transform="translate(428 556) scale(.72)">${goat}</g>`;
- else b+=pts.map((p,i)=>`<g transform="translate(${p[0]} ${p[1]})" stroke="#444" stroke-width="2.5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M0-8V-${i%3?20:28}" transform="rotate(${a})"/>`).join('')}</g>`).join('');
+ [[66,150,1.2],[140,215,.8],[78,470,.9],[160,560,1.2],[534,150,1.2],[460,215,.8],[522,470,.9],[440,560,1.2],[70,610,.8],[530,610,.8],[165,120,.7],[435,120,.7]].forEach(p=>b+=stella(p[0],p[1],p[2],st));
+ b+=lantS(108,345,.72,st)+lantS(492,345,.72,st);
  CH.forEach((c,i)=>{const y=168+i*140;
-  if(N)b+=`<rect x="286" y="${y-80}" width="28" height="16" rx="4" fill="${st?'#fff':'#ffc94a'}" ${st?'stroke="#444" stroke-width="3"':''}/><circle cx="300" cy="${y}" r="65" fill="${st?'#fff':'#fff4de'}" stroke="${st?'#444':i%2?'#ffc94a':'#e23b3b'}" stroke-width="${st?3:9}"/>`;
-  else b+=`<rect x="262" y="${y-73}" width="76" height="13" rx="4" fill="${st?'#fff':'#ffc94a'}" ${st?'stroke="#444" stroke-width="3"':''}/><rect x="262" y="${y+60}" width="76" height="13" rx="4" fill="${st?'#fff':'#ffc94a'}" ${st?'stroke="#444" stroke-width="3"':''}/><ellipse cx="300" cy="${y}" rx="88" ry="62" fill="${st?'#fff':'#fff4de'}" stroke="${st?'#444':'#ffc94a'}" stroke-width="${st?3:7}"/>`;
+  b+=`<rect x="262" y="${y-73}" width="76" height="13" rx="4" fill="${st?'#fff':'#ffc94a'}" ${st?'stroke="#444" stroke-width="3"':''}/><rect x="262" y="${y+60}" width="76" height="13" rx="4" fill="${st?'#fff':'#ffc94a'}" ${st?'stroke="#444" stroke-width="3"':''}/><ellipse cx="300" cy="${y}" rx="88" ry="62" fill="${st?'#fff':'#fff4de'}" stroke="${st?'#444':'#ffc94a'}" stroke-width="${st?3:7}"/>`;
   if(o.guida&&!(o.tr&&o.tr[i].length))b+=glyph(c,248,y-52,104,o.guida);
   if(o.tr)b+=`<g transform="translate(248 ${y-52}) scale(1.04)">${tratti(o.tr[i],o.ink)}</g>`});
- b+=`<text x="300" y="${N?708:716}" ${F} font-size="32" font-weight="700" fill="${T}">${N?'Buon Natale':'Buon Capodanno cinese'}</text><text x="300" y="748" ${F} font-size="32" font-weight="700" fill="${T}">${N?'e felice anno nuovo!':'e felice anno della Capra!'}</text>`;
+ b+=`<text x="300" y="708" ${F} font-size="32" font-weight="700" fill="${T}">${N?'Buon Natale':'Buon Capodanno cinese'}</text><text x="300" y="748" ${F} font-size="32" font-weight="700" fill="${T}">${N?'e felice anno nuovo!':'e felice anno della Capra!'}</text>`;
  const a=esc(o.per||''),z=esc(o.da||'');
  if(a||z)b+=`<text x="300" y="802" ${F} font-size="27" fill="${T}">${[a&&'Per '+a,z&&'da '+z].filter(Boolean).join('  ·  ')}</text>`;
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 850" width="600" height="850">${b}</svg>`}
@@ -284,8 +269,8 @@ $('pad').onpointerdown=e=>{if(live)return;e.preventDefault();$('pad').setPointer
 $('pad').onpointermove=e=>{if(live){live.push(pt(e));$('pad').lastChild.setAttribute('d',linea(live))}};
 $('pad').onpointerup=$('pad').onpointercancel=()=>{if(live){live=null;cDraw()}};
 function undo(){tr[cur].pop();pDraw();cDraw()}function clr(){tr[cur]=[];pDraw();cDraw()}function nextC(){cur=(cur+1)%4;pDraw();cDraw()}
-[['natale','🎄 Natale'],['cny','🏮 Capodanno cinese']].forEach(t=>{const b=document.createElement('button');b.className='yr'+(t[0]===tema?' sel':'');b.textContent=t[1];b.style.fontSize='19px';b.onclick=()=>{tema=t[0];document.querySelectorAll('.yr').forEach(x=>x.classList.toggle('sel',x===b));cDraw()};$('opts').appendChild(b)});
-[['#a8141f','rosso'],['#1d1414','nero'],['#14593d','verde']].forEach(c=>{const b=document.createElement('button');b.className='sw'+(c[0]===ink?' sel':'');b.style.background=c[0];b.setAttribute('aria-label','Colore '+c[1]);b.onclick=()=>{ink=c[0];document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('sel',x===b));pDraw();cDraw()};$('ink').appendChild(b)});
+[['natale','Buon Natale'],['cny','Capodanno cinese']].forEach(t=>{const b=document.createElement('button');b.className='yr'+(t[0]===tema?' sel':'');b.textContent=t[1];b.style.fontSize='19px';b.onclick=()=>{tema=t[0];document.querySelectorAll('.yr').forEach(x=>x.classList.toggle('sel',x===b));cDraw()};$('opts').appendChild(b)});
+[['#a8141f','rosso'],['#1d1414','nero'],['#b9791a','oro']].forEach(c=>{const b=document.createElement('button');b.className='sw'+(c[0]===ink?' sel':'');b.style.background=c[0];b.setAttribute('aria-label','Colore '+c[1]);b.onclick=()=>{ink=c[0];document.querySelectorAll('.sw').forEach(x=>x.classList.toggle('sel',x===b));pDraw();cDraw()};$('ink').appendChild(b)});
 $('per').oninput=$('da').oninput=cDraw;pDraw();cDraw();
 function salva(){const m=tr.findIndex(t=>!t.length);if(m>=0){cur=m;pDraw();cDraw();$('sF').textContent='Manca ancora un carattere: scrivi '+CH[m]+' ('+OC[m][1]+')';return}
  const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=1200;c.height=1700;c.getContext('2d').drawImage(im,0,0,1200,1700);c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='biglietto-auguri.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000);$('sF').textContent='🎉 Biglietto salvato!'},'image/png')};
@@ -297,7 +282,7 @@ const q=[0,1,2,3].map(i=>`<rect x="79" y="${19+i*23}" width="22" height="21" fil
 const gg=f=>CH.map((c,i)=>glyph(c,80,19.5+i*23,20,f)).join('');
 $('steps').innerHTML=[['1. Piega a metà il cartoncino.',sv('<path d="M20 26H90V112H20z" fill="#fff" stroke="#b98" stroke-width="3"/><path d="M90 26L154 12V98L90 112z" fill="#f3e2c4" stroke="#b98" stroke-width="3"/><path d="M146 6Q110-6 74 14m0 0l12-1m-12 1l6-10" stroke="#d8242e" stroke-width="4" fill="none" stroke-linecap="round"/>')],
 ['2. Disegna 4 quadretti a matita.',sv(fg+q)],['3. Scrivi i 4 caratteri a matita, un tratto alla volta.',sv(fg+q+gg('#aaa'))],['4. Ripassa con il pennarello e cancella la matita.',sv(fg+gg('#a8141f'))],
-['5. Decora: stelle, abete, lanterne…',sv('<path d="M52 14H128V116H52z" fill="#17694a" stroke="#b98" stroke-width="3"/><path d="M76 17H104V113H76z" fill="#fff4de"/>'+gg('#a8141f')+abete(64,78,.2)+abete(116,78,.2)+abete(64,34,.2)+abete(116,34,.2))]].map(x=>`<div class="step">${x[1]}${x[0]}</div>`).join('');
+['5. Decora con stelle e lanterne!',sv('<path d="M52 14H128V116H52z" fill="#b81c28" stroke="#b98" stroke-width="3"/><path d="M76 17H104V113H76z" fill="#fff4de"/>'+gg('#a8141f')+stella(64,32,.4)+stella(116,32,.4)+lantS(64,62,.13)+lantS(116,62,.13)+stella(64,96,.4)+stella(116,96,.4))]].map(x=>`<div class="step">${x[1]}${x[0]}</div>`).join('');
 
 /* navigazione */
 const slides=[...document.querySelectorAll('.slide')];let idx=0;
