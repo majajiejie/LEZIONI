@@ -67,6 +67,8 @@ h1{font-size:clamp(27px,4.2vw,44px);font-weight:700;color:var(--gold);line-heigh
 .word.st{gap:clamp(14px,4vw,56px)}.word.st .foto{width:min(50vw,calc(58vh*1.333),640px)}.foto.cont{background:var(--cream)}.foto.cont img{object-fit:contain!important}.word.st .tx{min-width:min(30vw,300px)}.rac{max-width:1060px}
 .tre .card{width:clamp(200px,24vw,290px)}.tre .card img{width:100%;height:clamp(110px,25vh,180px);object-fit:contain}
 #stG{gap:8px}#stG .card{padding:4px 6px;width:clamp(84px,10.4vw,132px)}#stG img{width:100%;height:clamp(48px,9.6vh,76px);object-fit:cover;border-radius:12px}#stG .py{font-size:19px}#stG .zh{font-size:28px}
+#grande .box{max-width:min(94vw,900px);padding:16px 26px;gap:8px;border-radius:30px}#gP img{display:block;width:min(78vw,calc(46vh*1.333));aspect-ratio:4/3;object-fit:cover;border-radius:20px}#gP img.cont{object-fit:contain}
+#grande .z .py{font-size:clamp(28px,6vh,48px)}#grande .z .zh{font-size:clamp(58px,14vh,110px);line-height:1.1}#gI{font-size:clamp(25px,5vh,38px);font-weight:600}
 #meG .card{width:clamp(96px,14vw,165px);height:clamp(92px,22vh,150px);padding:5px;justify-content:center}#meG img{width:100%;height:clamp(78px,19.5vh,132px);object-fit:cover;border-radius:14px}#meG .dietro img{object-fit:contain}#meG .davanti{display:none;flex-direction:column;align-items:center;width:100%}#meG .su .davanti{display:flex}#meG .su .dietro{display:none}#meG .dietro{width:100%}#meG .zh{font-size:44px}#meG .py{font-size:24px}
 .yr{font-size:23px;font-weight:600;padding:9px 17px;border-radius:14px;border:0;background:#ffffff24;cursor:pointer}
 .yr.sel{background:var(--gold);color:var(--ink)}
@@ -248,6 +250,8 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;a
   <button class="btn" onclick="go(1)" aria-label="Avanti">▶</button>
 </nav>
 <div class="over" id="idx" onclick="this.classList.remove('on')"><div class="box" id="idxB"></div></div>
+<div class="over" id="grande" onclick="if(event.target===this)closeG()"><div class="box"><div id="gP"></div><div id="gZ"></div><div id="gI"></div>
+  <div class="row"><button class="btn g" onclick="openG(gK-1)" aria-label="Parola precedente">◀</button><button class="btn" onclick="closeG()">Chiudi</button><button class="btn g" onclick="openG(gK+1)" aria-label="Parola successiva">▶</button></div></div></div>
 <div class="over" id="modal"><div class="box"><div class="pic" id="mP"></div><div id="mZ"></div><div class="it" id="mI"></div>
   <div class="row"><button class="btn" id="mB">👀 Soluzione</button><button class="btn g" onclick="closeM()">Chiudi</button></div></div></div>
 
@@ -324,9 +328,12 @@ document.querySelectorAll('.end img').forEach(s=>s.style.cssText='width:min(24vw
 $('story').outerHTML=`<section class="slide" data-t="La storia di Nián"><h1>Il mostro Nián e il Capodanno cinese</h1>${IM('nian','scene')}${Z('年','Nián','m')}<div class="it">Una storia un po' paurosa… Siete pronti?</div></section>`
  +STORY.map((x,k)=>`<section class="slide" data-t="${({0:'Nián in fondo al mare',7:'La nonna e il nonno',12:'Arriva Nián!',15:'Il nonno sparisce'})[k]||''}"><div class="word st"><div class="pic foto ${x[0][1]==='-'?'':'cont'}" onclick="say('${x[1]}')">${IM(x[0])}</div><div class="tx">${Z(x[1],x[2])}<div class="it"><b>${x[3]}</b></div></div></div><div class="it rac">${x[4]}</div></section>`).join('')
  +`<section class="slide" data-t="Da allora, ogni anno…"><h1>Da allora, il giorno prima di Capodanno…</h1><div class="grid tre"><div class="card" onclick="say('红色')">${IM('yang')}<span class="i">ci si veste di rosso</span></div><div class="card" onclick="say('门')">${IM('s-men')}<span class="i">si appende la carta rossa ai lati della porta</span></div><div class="card" onclick="say('鞭炮')">${IM('bianpao')}<span class="i">si fanno scoppiare i petardi</span></div></div>${Z('过年','Guònián','m')}<div class="it">Festeggiare il Capodanno: “il passaggio di Nián”</div></section>`
- +`<section class="slide" data-t="Le parole della storia"><h1>Le parole della storia</h1><div class="grid" id="stG"></div><div class="hint">Clicca e ripeti. Chi sa raccontare la storia con queste parole?</div></section>`
+ +`<section class="slide" data-t="Le parole della storia"><h1>Le parole della storia</h1><div class="grid" id="stG"></div><div class="hint">Clicca una carta per ingrandirla. Chi sa raccontare la storia con queste parole?</div></section>`
  +`<section class="slide" data-t="Gioco: memory della storia"><h1>Memory</h1><div class="hint">Trova la scena e la sua parola</div><div class="grid" id="meG"></div><div class="fb" id="meF"></div><button class="btn" onclick="meNew()">Nuove carte ▶</button></section>`;
-STORY.forEach(x=>$('stG').appendChild(card(`${IM(x[0])}<span class="py">${x[2]}</span><span class="zh">${x[1]}</span>`,()=>say(x[1]))));
+STORY.forEach((x,k)=>$('stG').appendChild(card(`${IM(x[0])}<span class="py">${x[2]}</span><span class="zh">${x[1]}</span>`,()=>openG(k))));
+let gK=0;
+function openG(k){gK=(k+STORY.length)%STORY.length;const x=STORY[gK];$('gP').innerHTML=IM(x[0],x[0][1]==='-'?'':'cont');$('gZ').innerHTML=Z(x[1],x[2]);$('gI').textContent=x[3];$('grande').classList.add('on');say(x[1])}
+function closeG(){$('grande').classList.remove('on')}
 let meA=[],meN=0,meT;
 function meNew(){clearTimeout(meT);meA=[];meN=0;$('meF').textContent='';$('meG').innerHTML='';const six=shuffle(STORY).slice(0,6);
  shuffle([...six.map(x=>[x,0]),...six.map(x=>[x,1])]).forEach(([x,t])=>{const b=card(`<span class="dietro">${IM('fu')}</span><span class="davanti">${t?`<span class="py">${x[2]}</span><span class="zh">${x[1]}</span>`:IM(x[0])}</span>`,()=>{
@@ -435,9 +442,9 @@ KIDS.forEach(k=>{const b=document.createElement('button');b.className='yr sel';b
 /* navigazione */
 const slides=[...document.querySelectorAll('.slide')];let idx=0;
 function show(){slides.forEach((s,i)=>s.classList.toggle('on',i===idx));$('count').textContent=`☰ ${idx+1} / ${slides.length}`;if($('wr').closest('.slide')===slides[idx])wBuild()}
-function go(d){idx=Math.max(0,Math.min(slides.length-1,idx+d));closeM();show()}
+function go(d){if($('grande').classList.contains('on')){openG(gK+d);return}idx=Math.max(0,Math.min(slides.length-1,idx+d));closeM();show()}
 slides.forEach((s,i)=>{if(!s.dataset.t)return;const b=document.createElement('button');b.textContent=`${i+1} · ${s.dataset.t}`;b.onclick=()=>{idx=i;show()};$('idxB').appendChild(b)});
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);if(e.key==='Escape'){closeM();$('idx').classList.remove('on')}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);if(e.key==='Escape'){closeM();closeG();$('idx').classList.remove('on')}});
 show();
 
 (async()=>{const prova=u=>new Promise(r=>{const a=new Audio();a.setAttribute('referrerpolicy','no-referrer');let d=0;const f=x=>{if(!d){d=1;r(x)}};a.oncanplaythrough=()=>f(true);a.onerror=()=>f(false);setTimeout(()=>f(false),7000);a.src=u;a.load()});
