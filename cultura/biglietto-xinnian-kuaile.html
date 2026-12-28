@@ -111,6 +111,22 @@ input{font:inherit;font-size:20px;border:2px solid #e3cdb0;border-radius:12px;pa
 @media(max-width:700px),(max-aspect-ratio:1/1){.due{flex-direction:column;gap:10px}.due img{height:min(46vh,92vw)}.num{width:52px;height:52px;font-size:30px}.car .z .zh{font-size:clamp(90px,26vw,150px)}.mini img{height:11vh}}
 .dl{height:min(72vh,46vw,600px);width:auto;max-width:92vw;display:block;flex:none;overflow:visible}
 @media(max-width:700px),(max-aspect-ratio:1/1){.dl{height:min(46vh,92vw)}}
+.tre{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3.6vw,56px);width:100%}
+.tre>img{height:min(50vh,30vw,430px);width:auto;display:block}
+.tre .tx{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tre .z .py{font-size:clamp(30px,4.2vw,54px)}.tre .z .zh{font-size:clamp(80px,12vw,160px)}
+.tre .it{font-size:clamp(26px,3.4vw,42px)}
+.str{display:flex;flex-direction:column;align-items:center;gap:4px}
+.st{width:min(44vh,27vw,380px);height:min(44vh,27vw,380px);background:var(--cream);border:3px solid #e3cdb0;border-radius:18px;display:block}
+.cnt{font-size:20px;color:#6b4a45;min-height:1.4em}
+.strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:1080px}
+.strip button{border:2px solid #e3cdb0;background:#fff;border-radius:10px;padding:0;width:clamp(42px,5vw,64px);height:clamp(42px,5vw,64px);cursor:pointer}
+.strip button.on{border-color:#c81e28;background:var(--cream)}.strip svg{width:100%;height:100%;display:block}
+.vel{display:inline-flex;background:#f3e6d8;border-radius:999px;padding:4px}
+.vel button{border:0;background:none;border-radius:999px;font-size:18px;font-weight:600;padding:8px 14px;cursor:pointer}
+.vel button.sel{background:#c81e28;color:#fff}
+.pl{min-width:200px}
+@media(max-width:700px),(max-aspect-ratio:1/1){.car{gap:8px}.tre{flex-wrap:wrap;gap:4px 18px}.tre>img{height:min(23vh,44vw)}.str{width:100%}.st{width:min(30vh,70vw);height:min(30vh,70vw)}.tre .z .zh{font-size:clamp(70px,20vw,130px)}.tre .z .py{font-size:28px}.tre .it{font-size:25px}.cnt{font-size:17px}.strip{gap:4px}.strip button{width:38px;height:38px}.ctl{gap:7px}.vel button{font-size:16px;padding:7px 10px}.ctl .btn{font-size:16px;padding:8px 13px;min-width:0}}
 </style>
 </head>
 <body>
@@ -128,24 +144,40 @@ input{font:inherit;font-size:20px;border:2px solid #e3cdb0;border-radius:12px;pa
   <a class="btn" href="../materiali/biglietto-xinnian-kuaile.pdf" target="_blank">🖨️ Apri i fogli da stampare</a>
 </section>
 
-<section class="slide car" data-t="新 · nuovo">
-  <div class="due"><img src="../img/biglietto/xin.webp" alt="una bicicletta nuova con il fiocco" onclick="say('新')">
-  <div class="tx"><span data-z="新|xīn"></span><div class="it">nuovo</div></div></div>
+<section class="slide car" data-c="新" data-t="新 · nuovo">
+  <div class="tre"><img src="../img/biglietto/xin.webp" alt="una bicicletta nuova con il fiocco" onclick="say('新')">
+  <div class="tx"><span data-z="新|xīn"></span><div class="it">nuovo</div></div>
+  <div class="str"><svg class="st" viewBox="0 0 1024 1024" role="img" aria-label="ordine dei tratti di 新"></svg><div class="cnt"></div></div></div>
+  <div class="strip"></div>
+  <div class="row ctl"><button class="btn small pl" onclick="sPlay()">▶ Guarda i tratti</button><button class="btn g small" onclick="sStep()">Un tratto alla volta</button>
+  <span class="vel" role="group" aria-label="Velocità"><button data-v="4.5" onclick="sVel(4.5)">🐢 Molto lento</button><button data-v="2.2" onclick="sVel(2.2)">Lento</button><button data-v="1" onclick="sVel(1)">Normale</button></span></div>
 </section>
 
-<section class="slide car" data-t="年 · anno">
-  <div class="due"><img src="../img/biglietto/nian.webp" alt="un albero nelle quattro stagioni" onclick="say('年')">
-  <div class="tx"><span data-z="年|nián"></span><div class="it">anno</div></div></div>
+<section class="slide car" data-c="年" data-t="年 · anno">
+  <div class="tre"><img src="../img/biglietto/nian.webp" alt="un albero nelle quattro stagioni" onclick="say('年')">
+  <div class="tx"><span data-z="年|nián"></span><div class="it">anno</div></div>
+  <div class="str"><svg class="st" viewBox="0 0 1024 1024" role="img" aria-label="ordine dei tratti di 年"></svg><div class="cnt"></div></div></div>
+  <div class="strip"></div>
+  <div class="row ctl"><button class="btn small pl" onclick="sPlay()">▶ Guarda i tratti</button><button class="btn g small" onclick="sStep()">Un tratto alla volta</button>
+  <span class="vel" role="group" aria-label="Velocità"><button data-v="4.5" onclick="sVel(4.5)">🐢 Molto lento</button><button data-v="2.2" onclick="sVel(2.2)">Lento</button><button data-v="1" onclick="sVel(1)">Normale</button></span></div>
 </section>
 
-<section class="slide car" data-t="快 · veloce">
-  <div class="due"><img src="../img/biglietto/kuai.webp" alt="una lepre che corre veloce" onclick="say('快')">
-  <div class="tx"><span data-z="快|kuài"></span><div class="it">veloce</div></div></div>
+<section class="slide car" data-c="快" data-t="快 · veloce">
+  <div class="tre"><img src="../img/biglietto/kuai.webp" alt="una lepre che corre veloce" onclick="say('快')">
+  <div class="tx"><span data-z="快|kuài"></span><div class="it">veloce</div></div>
+  <div class="str"><svg class="st" viewBox="0 0 1024 1024" role="img" aria-label="ordine dei tratti di 快"></svg><div class="cnt"></div></div></div>
+  <div class="strip"></div>
+  <div class="row ctl"><button class="btn small pl" onclick="sPlay()">▶ Guarda i tratti</button><button class="btn g small" onclick="sStep()">Un tratto alla volta</button>
+  <span class="vel" role="group" aria-label="Velocità"><button data-v="4.5" onclick="sVel(4.5)">🐢 Molto lento</button><button data-v="2.2" onclick="sVel(2.2)">Lento</button><button data-v="1" onclick="sVel(1)">Normale</button></span></div>
 </section>
 
-<section class="slide car" data-t="乐 · gioia">
-  <div class="due"><img src="../img/biglietto/le.webp" alt="una bambina che salta di gioia" onclick="say('乐')">
-  <div class="tx"><span data-z="乐|lè"></span><div class="it">gioia</div></div></div>
+<section class="slide car" data-c="乐" data-t="乐 · gioia">
+  <div class="tre"><img src="../img/biglietto/le.webp" alt="una bambina che salta di gioia" onclick="say('乐')">
+  <div class="tx"><span data-z="乐|lè"></span><div class="it">gioia</div></div>
+  <div class="str"><svg class="st" viewBox="0 0 1024 1024" role="img" aria-label="ordine dei tratti di 乐"></svg><div class="cnt"></div></div></div>
+  <div class="strip"></div>
+  <div class="row ctl"><button class="btn small pl" onclick="sPlay()">▶ Guarda i tratti</button><button class="btn g small" onclick="sStep()">Un tratto alla volta</button>
+  <span class="vel" role="group" aria-label="Velocità"><button data-v="4.5" onclick="sVel(4.5)">🐢 Molto lento</button><button data-v="2.2" onclick="sVel(2.2)">Lento</button><button data-v="1" onclick="sVel(1)">Normale</button></span></div>
 </section>
 
 <section class="slide" data-t="Che cosa vuol dire">
@@ -390,9 +422,36 @@ function lanPlay(){const s=slides[idx],v=s.querySelector('.dl');if(!v)return;con
   if(k<1)requestAnimationFrame(f);else{mn.style.transition='opacity .6s';mn.style.opacity=0}};
  requestAnimationFrame(f)}
 
+/* ordine dei tratti nelle pagine dei caratteri */
+let sN=0,sK=0,sOn=false,sOne=false,sWait=0,sV=2.2,sLast=0,sLoop=0;
+const Tg='translate(0 900) scale(1 -1)';
+const sH=()=>HD[slides[idx].dataset.c];
+function sDraw(){const s=slides[idx],h=sH(),tot=h.strokes.length,v=s.querySelector('.st'),fine=sN>=tot;
+ v.innerHTML='<path d="M512 20V1004M20 512H1004" stroke="#d9bd96" stroke-width="5" stroke-dasharray="22 18"/><g transform="'+Tg+'"><clipPath id="sc'+idx+'">'+(fine?'':`<path d="${h.strokes[sN]}"/>`)+'</clipPath>'
+  +h.strokes.map((d,i)=>`<path d="${d}" fill="${i<sN?(i===sN-1&&!fine&&!sK?'#c81e28':'#4b1512'):'#ead6b8'}"/>`).join('')
+  +(fine||!sK?'':`<g clip-path="url(#sc${idx})"><path class="md" d="M${h.medians[sN].map(p=>p.join(' ')).join('L')}" fill="none" stroke="#c81e28" stroke-width="200" stroke-linecap="round" stroke-linejoin="round"/></g>`)+'</g>';
+ const m=v.querySelector('.md');if(m){const l=m.getTotalLength();m.style.strokeDasharray=l+' '+(l+400);m.style.strokeDashoffset=l*(1-sK)}
+ const n=Math.min(tot,sN+(sK?1:0));s.querySelector('.cnt').textContent=n&&!(fine&&!sOn&&!sTouched)?`tratto ${n} di ${tot}`:`${tot} tratti`;
+ [...s.querySelector('.strip').children].forEach((b,i)=>b.classList.toggle('on',sTouched&&i===n-1));
+ s.querySelector('.pl').textContent=sOn&&!sOne?'⏸ Pausa':(sTouched&&!fine?'▶ Continua':sTouched?'↻ Rivedi':'▶ Guarda i tratti')}
+let sTouched=false;
+function sInit(){sLoop++;const s=slides[idx],h=sH();sN=h.strokes.length;sK=0;sOn=sOne=sTouched=false;
+ s.querySelector('.strip').innerHTML=h.strokes.map((_,i)=>`<button aria-label="tratto ${i+1}" onclick="sGo(${i+1})"><svg viewBox="0 0 1024 1024"><g transform="${Tg}">${h.strokes.slice(0,i+1).map((d,j)=>`<path d="${d}" fill="${j===i?'#c81e28':'#4b1512'}"/>`).join('')}</g></svg></button>`).join('');
+ sVel(sV);sDraw()}
+function sVel(v){sV=v;document.querySelectorAll('.vel button').forEach(b=>b.classList.toggle('sel',+b.dataset.v===v))}
+function sGo(n){sLoop++;sOn=sOne=false;sTouched=true;sN=n;sK=0;sDraw()}
+function sRun(){const r=++sLoop;sLast=0;sWait=0;sOn=sTouched=true;const f=t=>{if(r!==sLoop)return;const dt=Math.min(60,sLast?t-sLast:0);sLast=t;
+  if(sWait>0)sWait-=dt/sV;else{const p=sH().medians[sN];let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);
+   sK+=dt/((l+500)/1.6*sV);if(sK<=0)sK=.001;
+   if(sK>=1){sK=0;sN++;sWait=300;if(sOne||sN>=sH().strokes.length){sOn=sOne=false;sDraw();return}}sDraw()}
+  requestAnimationFrame(f)};requestAnimationFrame(f)}
+function sPlay(){if(sOn&&!sOne){sLoop++;sOn=false;sDraw();return}
+ if(sN>=sH().strokes.length){sN=0;sK=0;say(slides[idx].dataset.c)}sOne=false;sRun()}
+function sStep(){if(sOn&&sOne)return;if(sN>=sH().strokes.length){sN=0;sK=0}sOne=true;sRun()}
+
 /* navigazione */
 const slides=[...document.querySelectorAll('.slide')];let idx=0;
-function show(){wRun++;slides.forEach((s,i)=>s.classList.toggle('on',i===idx));$('count').textContent=`☰ ${idx+1} / ${slides.length}`;if(slides[idx].dataset.w)wBuild();if(slides[idx].dataset.n)lanPlay()}
+function show(){wRun++;slides.forEach((s,i)=>s.classList.toggle('on',i===idx));$('count').textContent=`☰ ${idx+1} / ${slides.length}`;if(slides[idx].dataset.w)wBuild();if(slides[idx].dataset.n)lanPlay();sLoop++;if(slides[idx].dataset.c)sInit()}
 function go(d){idx=Math.max(0,Math.min(slides.length-1,idx+d));show()}
 slides.forEach((s,i)=>{const b=document.createElement('button');b.textContent=`${i+1} · ${s.dataset.t}`;b.onclick=()=>{idx=i;show()};$('idxB').appendChild(b)});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);if(e.key==='Escape')$('idx').classList.remove('on')});
