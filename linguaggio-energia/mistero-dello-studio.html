@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Il mistero dello studio Qì</title>
+<style>
+:root{--muro:#dfe9e2;--lacca:#6b1f1a;--lacca2:#8d2d25;--rosso:#c9302c;--ottone:#d9a441;--carta:#fffdf8;--ink:#2b2320;--py:#8a5a06;--ok:#2c7a4b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans","Segoe UI",system-ui,sans-serif;background:var(--muro);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif;font-weight:700;line-height:1.3}
+.py{color:var(--py);line-height:1.35}.nopy .py{visibility:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+button:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 22px}
+h1{font-size:1.25rem}
+.b{padding:9px 18px;border-radius:10px;background:var(--carta);font-weight:700;border:2px solid var(--lacca)}
+.b.p{background:var(--rosso);border-color:var(--rosso);color:#fff;font-size:1.1rem;padding:12px 24px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+main{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:4px 16px 26px;display:flex;flex-direction:column;justify-content:center}
+.intro{text-align:center;font-size:1.15rem;line-height:1.5;margin:0 auto 18px;max-width:44em}
+.mob{background:var(--lacca);border-radius:14px;padding:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;box-shadow:0 14px 0 -4px #4a1310}
+.cas{background:var(--lacca2);border:3px solid #4a1310;border-radius:8px;padding:14px 8px 18px;color:#fff;min-height:250px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.cas:hover{background:#a2382f}
+.targa{background:var(--ottone);color:var(--ink);font-weight:700;border-radius:4px;padding:4px 10px;font-size:.95rem}
+.cas .n{font-size:1.1rem;font-weight:700}
+.pom{width:34px;height:34px;border-radius:50%;background:var(--ottone);border:3px solid #8a641c}
+.cas.ap{background:var(--carta);color:var(--ink)}
+.cas.ap .car{font-size:4.6rem;color:var(--rosso)}
+.fin{margin-top:26px;text-align:center}
+.st{background:var(--carta);border-radius:14px;padding:22px 26px 26px;border:3px solid var(--lacca);min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;text-align:center}
+.luc{display:flex;gap:10px}.luc i{width:18px;height:18px;border-radius:50%;border:3px solid var(--lacca)}.luc i.on{background:var(--ottone)}
+.dom{font-size:1.3rem;font-weight:600;line-height:1.4;max-width:34em}
+.big .zh{font-size:clamp(2rem,5.4vw,3.6rem)}.big .py{font-size:clamp(1.05rem,2.3vw,1.6rem)}
+.t{border:2px solid var(--lacca);background:#fff;border-radius:10px;padding:10px 18px;min-width:84px}
+.t .zh{font-size:clamp(1.4rem,3vw,2rem)}.t .py{font-size:1.05rem}.t .it{font-size:1.2rem;font-weight:600}
+.t.sel{background:var(--ottone)}.t.ok{background:#d8efdf;border-color:var(--ok)}.t.no{background:#f7d9d6;border-color:var(--rosso)}
+.t.via{visibility:hidden}
+.riga{min-height:92px;min-width:70%;border-bottom:3px dashed var(--lacca);padding-bottom:8px}
+.col{flex-direction:column;align-items:stretch}
+.cop{display:grid;grid-template-columns:1fr 1fr;gap:12px 60px}
+.tas{display:grid;grid-template-columns:repeat(5,64px);gap:10px;justify-content:center}
+.tas button{height:56px;border-radius:10px;border:2px solid var(--lacca);background:#fff;font-size:1.5rem;font-weight:700}
+.dis{font-size:3rem;font-weight:800;letter-spacing:.3em;padding-left:.3em;min-height:1.3em;color:var(--rosso);font-variant-numeric:tabular-nums}
+.msg{min-height:1.6em;font-size:1.15rem;font-weight:700}
+.car1{font-size:clamp(7rem,22vw,11rem)!important;color:var(--rosso);line-height:1.1!important}
+@media(max-width:760px){.mob{grid-template-columns:repeat(2,1fr)}.cas{min-height:170px}.cop{gap:10px}.st{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.cas,.t{transition:background .2s}}
+</style>
+</head>
+<body>
+<header><h1>Il mistero dello studio <span class="zh">气</span></h1><div class="row"><button class="b" id="casa">L'armadio</button><button class="b" id="bpy">Pinyin sì / no</button><button class="b" id="zero">Ricomincia</button></div></header>
+<main id="m"></main>
+<script src="../voce.js"></script>
+<script>
+const $=id=>document.getElementById(id),M=$('m');
+const mix=a=>{const o=[...a];let g=0;do{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}}while(a.length>1&&a.every((x,i)=>x===o[i])&&g++<20);return a};
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+const f=(z,p)=>`<div class="py">${p}</div><div class="zh">${z}</div>`;
+let ap=[];try{ap=JSON.parse(localStorage.getItem('studioqi')||'[]')}catch(e){}
+const salva=()=>{try{localStorage.setItem('studioqi',JSON.stringify(ap))}catch(e){}};
+const PAG=[6,8,10,14,16,17];
+/* tipi: sc=scegli, or=ordina, ab=abbina, co=codice */
+const ST=[
+{n:'La porta',l:'Lezione 1',c:['年','nián','anno'],p:[
+ {t:'sc',d:'Il citofono dice una sola parola: è quella scritta sulla targa dello studio. Quale tono senti?',voce:'气',o:[['气','qì'],['七','qī'],['骑','qí'],['起','qǐ']],h:'È il 4° tono: netto, scende. Significa “energia”.'},
+ {t:'ab',d:'La porta si apre solo a chi è educato. Abbina ogni frase alla sua risposta.',c:[[['谢谢！','Xièxie!'],['不客气！','Bú kèqi!']],[['对不起！','Duìbuqǐ!'],['没关系！','Méi guānxi!']],[['老师好！','Lǎoshī hǎo!'],['你们好！','Nǐmen hǎo!']],[['再见！','Zàijiàn!'],['再见！','Zàijiàn!']]],h:'Grazie → prego. Scusa → non importa.'},
+ {t:'co',d:'Sul campanello c’è un codice. Digita le cifre.',z:['三八五九','sān bā wǔ jiǔ'],r:'3859',h:'三 è 3, 八 è 8…'},
+ {t:'sc',d:'Entra un’anziana paziente. Come la saluti con rispetto?',o:[['您好！','Nín hǎo!'],['你好！','Nǐ hǎo!'],['再见！','Zàijiàn!'],['谢谢！','Xièxie!']],h:'Cerca il carattere con il cuore 心 sotto.'}]},
+{n:'La sala d’attesa',l:'Lezione 2',c:['好','hǎo','bene, buono'],p:[
+ {t:'or',d:'Un signore viene scambiato per il medico. Ricostruisci la sua risposta: “Non sono medico.”',o:[['我','wǒ'],['不','bú'],['是','shì'],['大夫','dàifu']],f:'。',h:'不 va prima del verbo.'},
+ {t:'sc',d:'Completa: “Io sono studente, anche lei è studentessa.”',z:['我是学生，她 ___ 是学生。','Wǒ shì xuésheng, tā ___ shì xuésheng.'],o:[['也','yě'],['不','bú'],['吗','ma'],['很','hěn']],h:'La parola per “anche”.',s:'我是学生，她也是学生。'},
+ {t:'sc',d:'Come chiedi “Sei insegnante?”',o:[['你是老师吗？','Nǐ shì lǎoshī ma?'],['你老师是吗？','Nǐ lǎoshī shì ma?'],['吗你是老师？','Ma nǐ shì lǎoshī?'],['你吗老师是？','Nǐ ma lǎoshī shì?']],h:'吗 sta sempre in fondo.'},
+ {t:'sc',d:'Su una sedia c’è una borsa. È della signora Zhang: quale etichetta è giusta?',o:[['张太太','Zhāng tàitai'],['太太张','tàitai Zhāng'],['张先生','Zhāng xiānsheng'],['张大夫','Zhāng dàifu']],h:'Prima il cognome, poi il titolo.'}]},
+{n:'L’agenda',l:'Lezione 3',c:['大','dà','grande'],p:[
+ {t:'sc',d:'Sull’agenda una parola è cancellata: “Il dottor Li è impegnato.”',z:['李大夫 ___ 忙。','Lǐ dàifu ___ máng.'],o:[['很','hěn'],['是','shì'],['吗','ma'],['呢','ne']],h:'Con gli aggettivi non si usa 是.',s:'李大夫很忙。'},
+ {t:'co',d:'L’agenda ha un lucchetto a quattro cifre. Digita i due numeri, uno dopo l’altro.',z:['四十二 · 十六','sìshí’èr · shíliù'],r:'4216',h:'四十二 = 4 × 10 + 2.'},
+ {t:'or',d:'Un biglietto strappato: “Loro stanno tutte bene.”',o:[['她们','tāmen'],['都','dōu'],['很','hěn'],['好','hǎo']],f:'。',h:'都 sta dopo il soggetto.'},
+ {t:'or',col:1,d:'Le battute della telefonata sono in disordine. Rimettile a posto.',o:[['你忙不忙？','Nǐ máng bu máng?'],['我不忙，你呢？','Wǒ bù máng, nǐ ne?'],['我很忙。再见！','Wǒ hěn máng. Zàijiàn!'],['再见！','Zàijiàn!']],f:'',h:'Si comincia con una domanda.'}]},
+{n:'La biblioteca',l:'Lezione 4',c:['新','xīn','nuovo'],p:[
+ {t:'ab',d:'I libri sono caduti dagli scaffali. Abbina ogni titolo alla sua materia.',c:[[['汉语','Hànyǔ'],'lingua cinese'],[['意大利语','Yìdàlìyǔ'],'lingua italiana'],[['中医','zhōngyī'],'medicina cinese'],[['针灸','zhēnjiǔ'],'agopuntura']],h:'语 vuol dire “lingua”.'},
+ {t:'sc',d:'Trova l’intruso: una di queste parole non è una persona.',o:[['汉语','Hànyǔ'],['学生','xuésheng'],['兽医','shòuyī'],['大夫','dàifu']],h:'Le altre tre possono entrare dalla porta.'},
+ {t:'co',d:'Il libro che cerchi ha questo numero. Digitalo.',z:['五百零七','wǔbǎi líng qī'],r:'507',h:'零 è lo zero in mezzo.'},
+ {t:'or',d:'La dedica sulla prima pagina: “Anche il prof. Wang insegna italiano.”',o:[['王老师','Wáng lǎoshī'],['也','yě'],['教','jiāo'],['意大利语','Yìdàlìyǔ']],f:'。',h:'Soggetto, poi 也, poi il verbo.'}]},
+{n:'L’ambulatorio',l:'Lezione 5',c:['家','jiā','famiglia, casa'],p:[
+ {t:'sc',d:'Devi fare una domanda a una persona che non conosci. Come cominci?',o:[['请问，……','Qǐngwèn, …'],['再见，……','Zàijiàn, …'],['不客气，……','Bú kèqi, …'],['没关系，……','Méi guānxi, …']],h:'“Per favore” + “chiedere”.'},
+ {t:'ab',d:'Rimetti in ordine le cartelle.',c:[[['病人','bìngrén'],'paziente'],[['动物','dòngwù'],'animale'],[['推拿','tuīná'],'massaggio cinese'],[['秘书','mìshū'],'segretaria/o']],h:'人 è la persona.'},
+ {t:'sc',d:'Leggi gli indizi: chi lavora in segreteria?',z:['安娜是兽医。保拉是大夫。<br>马可不是兽医，也不是大夫。','Ānnà shì shòuyī. Bǎolā shì dàifu.<br>Mǎkě bú shì shòuyī, yě bú shì dàifu.'],o:[['马可','Mǎkě'],['安娜','Ānnà'],['保拉','Bǎolā']],h:'Escludi chi ha già un altro lavoro.'},
+ {t:'or',d:'L’ultima domanda: “Mi scusi, lei è italiano?”',o:[['请问，','qǐngwèn,'],['你','nǐ'],['是','shì'],['意大利人','Yìdàlìrén'],['吗','ma']],f:'？',h:'Prima la formula gentile, in fondo 吗.'}]}];
+const FINE={n:'Il messaggio',p:[{t:'or',d:'Cinque cassetti, cinque caratteri. Che cosa ci ha scritto il dottor Li?',o:[['大','dà'],['家','jiā'],['新','xīn'],['年','nián'],['好','hǎo']],f:'！',h:'大家 vuol dire “tutti”, 新年 “anno nuovo”.'}]};
+
+function armadio(){const tutti=[0,1,2,3,4].every(x=>ap.includes(x));
+ M.innerHTML=`<p class="intro">Il dottor Li è partito e ci ha lasciato un messaggio di cinque caratteri, chiuso nel suo armadio dei cento cassetti, <b class="zh">百子柜</b> <span class="py">bǎizǐguì</span>. Risolvete gli enigmi di ogni stanza per aprirli.</p>
+ <div class="mob">${ST.map((s,k)=>ap.includes(k)?`<button class="cas ap" data-k="${k}"><span class="targa">${s.l}</span><span><span class="py">${s.c[1]}</span><br><span class="zh car">${s.c[0]}</span></span><span>${s.c[2]}</span></button>`:`<button class="cas" data-k="${k}"><span class="targa">${s.l}</span><span class="n">${s.n}</span><span class="pom"></span></button>`).join('')}</div>
+ <div class="fin">${tutti?'<button class="b p" id="ult">Leggi il messaggio</button>':`<b>Cassetti aperti: ${ap.length} su 5</b>`}</div>`;
+ M.querySelectorAll('.cas').forEach(b=>b.onclick=()=>stanza(+b.dataset.k));if(tutti)$('ult').onclick=()=>stanza(5)}
+function stanza(k,i=0){const s=k==5?FINE:ST[k],q=s.p[i],T=x=>Array.isArray(x)?f(x[0],x[1]):`<div class="it">${x}</div>`;
+ M.innerHTML=`<div class="st"><div class="row"><b>${k==5?'':s.l+' · '}${s.n}</b><div class="luc" aria-label="Enigma ${i+1} di ${s.p.length}">${s.p.map((_,n)=>`<i class="${n<i?'on':''}"></i>`).join('')}</div></div><div class="dom">${q.d}</div><div id="z" class="big">${q.z?`<button>${f(q.z[0],q.z[1])}</button>`:q.voce?'<button class="b p">Ascolta</button>':''}</div><div id="g" style="width:100%"></div><div class="msg" id="msg" role="status"></div><div class="row"><button class="b" id="ind">Indizio</button><button class="b p" id="av" style="display:none">Avanti</button></div></div>`;
+ const g=$('g'),msg=(t,ok)=>{$('msg').innerHTML=t;$('msg').style.color=ok?'var(--ok)':'var(--rosso)'};
+ const z=$('z').querySelector('button');if(z)z.onclick=()=>say(q.voce||q.z[0].replace(/<br>|·|___/g,'，'));
+ $('ind').onclick=()=>msg(q.h,1);
+ const vinto=t=>{if(t)say(t);msg('<span class="zh">很好！</span> Giusto!',1);$('ind').style.display='none';$('av').style.display='';$('av').focus();
+  $('av').onclick=()=>{if(i<s.p.length-1)return stanza(k,i+1);if(k==5)return auguri();if(!ap.includes(k)){ap.push(k);salva()}cassetto(k)}};
+ if(q.t=='sc'){const o=mix([...q.o]);g.innerHTML=`<div class="row">${o.map(x=>`<button class="t">${T(x)}</button>`).join('')}</div>`;let fatto=0;
+  g.querySelectorAll('.t').forEach((b,n)=>b.onclick=()=>{if(fatto)return;if(o[n]===q.o[0]){fatto=1;b.classList.add('ok');vinto(q.s||q.voce||o[n][0])}else{b.classList.add('no');msg('Non è questa. Riprova!')}})}
+ if(q.t=='or'){const m=mix([...q.o]);let sc=[];(function d(){const pieno=sc.length==q.o.length,ok=pieno&&sc.every((x,n)=>x===q.o[n]),c=q.col?'col':'';
+  g.innerHTML=`<div class="row"><div class="row riga ${c}">${sc.map(x=>`<button class="t su ${ok?'ok':''}">${T(x)}</button>`).join('')}</div></div><div class="row" style="margin-top:14px">${m.map(x=>`<button class="t giu ${sc.includes(x)?'via':''}">${T(x)}</button>`).join('')}</div>`;
+  if(ok){vinto(q.o.map(x=>x[0]).join('')+q.f);return}
+  if(pieno)msg('Quasi! Tocca una parola in alto per toglierla.');else if(sc.length)msg('');
+  g.querySelectorAll('.su').forEach((b,n)=>b.onclick=()=>{sc.splice(n,1);d()});g.querySelectorAll('.giu').forEach((b,n)=>b.onclick=()=>{sc.push(m[n]);d()})})()}
+ if(q.t=='ab'){const a=mix(q.c.map((x,n)=>n)),b=mix(q.c.map((x,n)=>n));let s1=null,s2=null,n=0;
+  g.innerHTML=`<div class="row"><div class="cop">${a.map((x,r)=>`<button class="t" data-a="${x}">${T(q.c[x][0])}</button><button class="t" data-b="${b[r]}">${T(q.c[b[r]][1])}</button>`).join('')}</div></div>`;
+  g.querySelectorAll('.t').forEach(e=>e.onclick=()=>{if(e.classList.contains('ok'))return;const A='a'in e.dataset,v=A?s1:s2;if(v)v.classList.remove('sel');e.classList.add('sel');if(A){s1=e;say(q.c[e.dataset.a][0][0])}else s2=e;
+   if(s1&&s2){const ok=s1.dataset.a==s2.dataset.b;[s1,s2].forEach(x=>{x.classList.remove('sel');if(ok)x.classList.add('ok')});if(ok){msg('');if(++n==q.c.length)vinto()}else msg('Questi due non vanno insieme.');s1=s2=null}})}
+ if(q.t=='co'){let v='';g.innerHTML=`<div class="dis" id="dis">${'·'.repeat(q.r.length)}</div><div class="tas">${[1,2,3,4,5,6,7,8,9,0].map(x=>`<button>${x}</button>`).join('')}</div>`;
+  g.querySelectorAll('.tas button').forEach(b=>b.onclick=()=>{if(v.length>=q.r.length)return;v+=b.textContent;$('dis').textContent=v.padEnd(q.r.length,'·');if(v.length==q.r.length){if(v==q.r)vinto(q.z[0].replace('·','，'));else{msg('Codice sbagliato, riprova.');setTimeout(()=>{v='';if($('dis'))$('dis').textContent='·'.repeat(q.r.length)},700)}}})}}
+function cassetto(k){const c=ST[k].c;say(c[0]);M.innerHTML=`<div class="st"><div class="dom">Il cassetto si apre! Dentro c’è un carattere: segnatelo.</div><div class="big">${`<div class="py">${c[1]}</div><div class="zh car1">${c[0]}</div>`}<div class="dom">${c[2]}</div></div><div class="msg">Torniamo alla presentazione, pagina ${PAG[k]}</div><button class="b p" id="t">Guarda l’armadio</button></div>`;$('t').onclick=armadio}
+function auguri(){say('大家新年好！');M.innerHTML=`<div class="st"><div class="dom">Mistero risolto!</div><div class="big"><div class="py" style="font-size:1.8rem">Dàjiā xīnnián hǎo!</div><div class="zh" style="font-size:clamp(3rem,10vw,6.4rem);color:var(--rosso)">大家新年好！</div><div class="dom">Buon anno a tutti!</div></div><div class="msg">Torniamo alla presentazione, pagina ${PAG[5]}</div><button class="b" id="t">Guarda l’armadio</button></div>`;$('t').onclick=armadio}
+$('casa').onclick=armadio;$('bpy').onclick=()=>document.body.classList.toggle('nopy');$('zero').onclick=()=>{ap=[];salva();armadio()};
+const vai=()=>{const k=+location.hash.slice(1);if(k>=1&&k<=5)stanza(k-1);else armadio()};window.addEventListener('hashchange',vai);vai();
+</script>
+</body>
+</html>
