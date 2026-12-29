@@ -160,11 +160,24 @@ a.mat:after{content:"→";color:var(--rosso)}
 /*DATI-INIZIO*/
 const DATI_APERTI = {
  "nome": "Filippo",
- "rimanenti": 10,
+ "rimanenti": 9,
  "aggiornata": "29 dicembre 2026",
- "compiti": null,
- "storico": [],
- "materiali": [],
+ "compiti": {
+  "data": "29/12/2026",
+  "testo": "Per martedì 5/1: allenati nella scrittura dei caratteri della lezione 7A. Puoi aiutarti con la presentazione interattiva che trovi qui sotto nei Materiali, nella sezione \"Scrivi i caratteri\"."
+ },
+ "storico": [
+  {
+   "data": "29/12/2026",
+   "fatto": "Lezione fatta: ripasso delle parole nuove della lezione 7A (feste, calendario, 把) con la presentazione interattiva."
+  }
+ ],
+ "materiali": [
+  {
+   "titolo": "Lezione 7A: ripasso delle parole nuove (presentazione interattiva)",
+   "url": "https://majajiejie.github.io/LEZIONI/lessico/ripasso-feste.html"
+  }
+ ],
  "contatti": {
   "whatsapp": "393398768166"
  },
@@ -188,7 +201,8 @@ const DATI_APERTI = {
   {
    "n": 1,
    "quando": "martedì 29 dicembre 2026",
-   "ora": "18:30"
+   "ora": "18:30",
+   "fatta": true
   },
   {
    "n": 2,
@@ -281,7 +295,7 @@ $("compiti").innerHTML = DATI.compiti_fisso
   ? '<div class="compito">' + (cp.data ? '<small>Dalla lezione del ' + esc(cp.data) + '</small>' : '') + esc(cp.testo) + '</div>'
   : '<div class="vuoto">Nessun compito per ora 🎉</div>';
 link($("mandacompiti"), C.gruppo_compiti || wa("Ciao Maja! Ecco i compiti di " + DATI.nome + (cp && cp.data ? " (lezione del " + cp.data + ")" : "") + " 📷"));
-if (!C.gruppo_compiti && (!(cp && cp.testo) || DATI.compiti_fisso)) $("mandacompiti").hidden = true;
+$("mandacompiti").hidden = true;
 if (DATI.meet) { $("meet").href = DATI.meet; $("meet").hidden = false; }
 if (DATI.classroom) { $("classroom").href = DATI.classroom; $("classroom").hidden = false; }
 const st = DATI.storico || [];
