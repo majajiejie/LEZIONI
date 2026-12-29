@@ -88,6 +88,7 @@ a.mat:after{content:"→";color:var(--rosso)}
 .cal li.fatta{opacity:.55}
 .cal li.fatta .n{background:var(--verde)}
 .cal li.fatta .q:after{content:" ✓ fatta";color:var(--verde);font-weight:700;font-size:13px}
+.corso{margin:-12px 0 16px;font-weight:700;font-size:15px;opacity:.95}
 </style>
 </head>
 <body>
@@ -104,6 +105,7 @@ a.mat:after{content:"→";color:var(--rosso)}
   <div class="card">
     <div class="scuola">Chinese Academy · Maja Jiejie</div>
     <div class="nome" id="nome"></div>
+    <div class="corso" id="corso" hidden></div>
     <div class="cuore">
       <div class="label">Lezioni rimanenti</div>
       <div class="num" id="num"></div>
@@ -241,6 +243,7 @@ const $ = id => document.getElementById(id);
 function mostra(DATI){
 const r = DATI.rimanenti;
 $("nome").textContent = DATI.nome;
+if (DATI.corso) { $("corso").textContent = DATI.corso; $("corso").hidden = false; }
 $("num").textContent = r;
 $("sub").textContent = (r === 1 ? "lezione" : "lezioni") + (DATI.durata ? " da " + DATI.durata + " minuti" : "");
 $("lanterne").innerHTML = "<span></span>".repeat(Math.max(0, Math.min(r, 20)));
