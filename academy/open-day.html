@@ -48,9 +48,11 @@ h2{font:600 24px/1.2 Fredoka,Arial,sans-serif;margin:0 0 10px;color:#c4161c}
 <label class="op"><input type="radio" name="st" value="No, mai">No, mai</label>
 <label class="op"><input type="radio" name="st" value="Sì, un po'">Sì, un po'</label>
 <label class="op"><input type="radio" name="st" value="Sì, da più di un anno">Sì, da più di un anno</label></fieldset>
-<fieldset class="campo"><legend>A quale Open Day partecipate?</legend>
-<label class="op"><input type="radio" name="gg" value="lunedì 18 gennaio">Lunedì 18 gennaio</label>
-<label class="op"><input type="radio" name="gg" value="lunedì 25 gennaio">Lunedì 25 gennaio</label></fieldset>
+<fieldset class="campo"><legend>Quale data e orario scegli?</legend>
+<label class="op"><input type="radio" name="gg" value="lunedì 18 gennaio, ore 17:00">Lunedì 18 gennaio, ore 17:00</label>
+<label class="op"><input type="radio" name="gg" value="lunedì 25 gennaio, ore 15:00">Lunedì 25 gennaio, ore 15:00</label>
+<label class="op"><input type="radio" name="gg" value="lunedì 25 gennaio, ore 16:00">Lunedì 25 gennaio, ore 16:00</label>
+<label class="op"><input type="radio" name="gg" value="lunedì 25 gennaio, ore 17:00">Lunedì 25 gennaio, ore 17:00</label></fieldset>
 <p class="err" id="err" role="alert" hidden></p>
 <button type="submit">Iscriviti con WhatsApp</button>
 <button type="button" class="alt" id="mail">Preferisco l'email</button>
@@ -59,7 +61,7 @@ h2{font:600 24px/1.2 Fredoka,Arial,sans-serif;margin:0 0 10px;color:#c4161c}
 
 <div id="fatto" hidden tabindex="-1">
 <h2>Hai premuto Invia?</h2>
-<p>L'iscrizione è completa quando il messaggio è partito. Maja ti risponderà con l'orario e il link per collegarti.</p>
+<p>L'iscrizione è completa quando il messaggio è partito. Maja ti risponderà con il link per collegarti.</p>
 <a class="btn" id="riapri" href="#">Riapri il messaggio</a>
 <button type="button" class="alt" id="altro">Iscrivi un altro bambino</button>
 </div>
@@ -71,7 +73,7 @@ $('eta').add(new Option('Più di 14 anni','più di 14 anni'));
 const r=n=>(f.querySelector('input[name='+n+']:checked')||{}).value||'';
 function invia(tipo){
   const nome=$('nome').value.trim(),eta=$('eta').value,st=r('st'),gg=r('gg');
-  const m=[[!nome,'il nome','nome'],[!eta,"l'età",'eta'],[!st,'se ha già studiato cinese',0],[!gg,'la data',0]].filter(x=>x[0]);
+  const m=[[!nome,'il nome','nome'],[!eta,"l'età",'eta'],[!st,'se ha già studiato cinese',0],[!gg,'la data e l\'orario',0]].filter(x=>x[0]);
   $('err').hidden=!m.length;
   if(m.length){$('err').textContent='Manca ancora: '+m.map(x=>x[1]).join(', ')+'.';if(m[0][2])$(m[0][2]).focus();return}
   const t='Ciao Maja! Vorrei iscrivere mio figlio/a all\'Open Day della Chinese Academy.\n\nNome: '+nome+'\nEtà: '+eta+'\nHa già studiato cinese: '+st+'\nOpen Day: '+gg;
