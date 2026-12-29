@@ -48,11 +48,12 @@ h2{font:600 24px/1.2 Fredoka,Arial,sans-serif;margin:0 0 10px;color:#c4161c}
 <label class="op"><input type="radio" name="st" value="No, mai">No, mai</label>
 <label class="op"><input type="radio" name="st" value="Sì, un po'">Sì, un po'</label>
 <label class="op"><input type="radio" name="st" value="Sì, da più di un anno">Sì, da più di un anno</label></fieldset>
-<fieldset class="campo"><legend>Quale data e orario scegli?</legend>
-<label class="op"><input type="radio" name="gg" value="lunedì 18 gennaio, ore 17:00">Lunedì 18 gennaio, ore 17:00</label>
-<label class="op"><input type="radio" name="gg" value="lunedì 25 gennaio, ore 15:00">Lunedì 25 gennaio, ore 15:00</label>
-<label class="op"><input type="radio" name="gg" value="lunedì 25 gennaio, ore 16:00">Lunedì 25 gennaio, ore 16:00</label>
-<label class="op"><input type="radio" name="gg" value="lunedì 25 gennaio, ore 17:00">Lunedì 25 gennaio, ore 17:00</label></fieldset>
+<fieldset class="campo"><legend>A quali appuntamenti vuoi partecipare?</legend>
+<p class="nota" style="margin:0 0 10px">Puoi sceglierne anche più di uno.</p>
+<label class="op"><input type="checkbox" name="gg" value="lunedì 18 gennaio, ore 17:00">Lunedì 18 gennaio, ore 17:00</label>
+<label class="op"><input type="checkbox" name="gg" value="lunedì 25 gennaio, ore 15:00">Lunedì 25 gennaio, ore 15:00</label>
+<label class="op"><input type="checkbox" name="gg" value="lunedì 25 gennaio, ore 16:00">Lunedì 25 gennaio, ore 16:00</label>
+<label class="op"><input type="checkbox" name="gg" value="lunedì 25 gennaio, ore 17:00">Lunedì 25 gennaio, ore 17:00</label></fieldset>
 <p class="err" id="err" role="alert" hidden></p>
 <button type="submit">Iscriviti con WhatsApp</button>
 <button type="button" class="alt" id="mail">Preferisco l'email</button>
@@ -72,11 +73,11 @@ for(let a=6;a<=14;a++)$('eta').add(new Option(a+' anni',a+' anni'));
 $('eta').add(new Option('Più di 14 anni','più di 14 anni'));
 const r=n=>(f.querySelector('input[name='+n+']:checked')||{}).value||'';
 function invia(tipo){
-  const nome=$('nome').value.trim(),eta=$('eta').value,st=r('st'),gg=r('gg');
-  const m=[[!nome,'il nome','nome'],[!eta,"l'età",'eta'],[!st,'se ha già studiato cinese',0],[!gg,'la data e l\'orario',0]].filter(x=>x[0]);
+  const nome=$('nome').value.trim(),eta=$('eta').value,st=r('st'),gg=[...f.querySelectorAll('input[name=gg]:checked')].map(x=>x.value);
+  const m=[[!nome,'il nome','nome'],[!eta,"l'età",'eta'],[!st,'se ha già studiato cinese',0],[!gg.length,'almeno un appuntamento',0]].filter(x=>x[0]);
   $('err').hidden=!m.length;
   if(m.length){$('err').textContent='Manca ancora: '+m.map(x=>x[1]).join(', ')+'.';if(m[0][2])$(m[0][2]).focus();return}
-  const t='Ciao Maja! Vorrei iscrivere mio figlio/a all\'Open Day della Chinese Academy.\n\nNome: '+nome+'\nEtà: '+eta+'\nHa già studiato cinese: '+st+'\nOpen Day: '+gg;
+  const t='Ciao Maja! Vorrei iscrivere mio figlio/a all\'Open Day della Chinese Academy.\n\nNome: '+nome+'\nEtà: '+eta+'\nHa già studiato cinese: '+st+'\nOpen Day: '+(gg.length>1?'\n- '+gg.join('\n- '):gg[0]);
   const u=tipo==='wa'?'https://wa.me/393398768166?text='+encodeURIComponent(t):'mailto:info@majajiejie.it?subject='+encodeURIComponent('Iscrizione Open Day Chinese Academy')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));
   $('riapri').href=u;f.hidden=true;$('fatto').hidden=false;$('fatto').focus();
   location.href=u;
