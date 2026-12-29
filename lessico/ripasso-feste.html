@@ -132,6 +132,9 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
 #qQ .c{font-size:4rem;font-weight:700;color:var(--bordeaux)}
 .audio.xl{width:84px;height:84px;font-size:2.2rem}
 #qOpts{grid-template-columns:1fr 1fr}@media(max-width:520px){#qOpts{grid-template-columns:1fr}.boxes>div{width:140px;height:140px}header h1{font-size:2rem}.stars{top:6px;right:6px;font-size:.85rem}}
+.q textarea{width:100%;margin-top:10px;border:2px solid #e3cfb5;border-radius:12px;padding:10px;font:inherit;font-size:1.15rem;min-height:52px;resize:vertical;background:#fffdf9;color:#222}
+.q .dom{font-size:1.2rem;font-weight:700;color:var(--blu-scuro);line-height:1.5}
+.aiuto{display:none;margin-top:8px;color:var(--bordeaux);font-weight:700;font-size:1.15rem}.aiuto.vis{display:block}.ans .py{display:block}
 </style>
 </head>
 <body>
@@ -149,6 +152,7 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
   <button data-s="s5">📐 把 e 初</button>
   <button data-s="s6">🔤 Completa le frasi</button>
   <button data-s="s7">🧩 Metti in ordine</button>
+  <button data-s="s9">🌍 Traduci</button>
   <button data-s="s8">🗣️ Parliamo</button>
 </nav>
 <section id="s1" class="on">
@@ -200,6 +204,12 @@ footer{text-align:center;color:#fff;padding:0 0 30px;font-size:.9rem;opacity:.9}
   <div class="prog" id="ordProg"></div>
   <div class="ord"><div class="hint" id="ordHint"></div><div class="line cn" id="ordLine"></div><div class="bank cn" id="ordBank"></div>
   <button class="btn" onclick="checkOrd()">Controlla</button><button class="btn light" onclick="solOrd()">Soluzione</button><button class="btn light" onclick="nextOrd()">Avanti ➜</button><div class="spieg" id="ordFb"></div></div>
+</section>
+<section id="s9">
+  <h2>翻译 · Traduci le frasi</h2>
+  <p class="istr">Scrivi la frase sul quaderno o qui sotto, poi controlla con la soluzione. Sono possibili anche altre traduzioni giuste.</p>
+  <div class="tabs" id="tabsT"><button class="on" data-t="tIt">Italiano → cinese</button><button data-t="tZh">Cinese → italiano</button></div>
+  <div id="tIt"></div><div id="tZh" style="display:none"></div>
 </section>
 <section id="s8">
   <h2>Parliamo!</h2>
@@ -390,6 +400,104 @@ function qDraw(parla){const w=PAROLE[qOrd[qi]];qFirst=true;$("qProg").textConten
 $("qNext").onclick=()=>{qi++;if(qi>=qOrd.length){qOrd=shuffle(qOrd);qi=0}qDraw(true)};
 document.querySelectorAll("#tabsQ button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabsQ button").forEach(x=>x.classList.remove("on"));b.classList.add("on");qm=b.dataset.m;qStart()});
 qStart();
+/* traduci */
+const TR={
+"it": [
+[
+"Qual è la festa più importante della Cina?",
+"中国最重要的节日是什么？",
+"Zhōngguó zuì zhòngyào de jiérì shì shénme?",
+"最重要的 · 节日"
+],
+[
+"La Festa di Primavera è il primo giorno del primo mese del calendario agricolo.",
+"春节是农历正月初一。",
+"Chūnjié shì nónglì zhēngyuè chūyī.",
+"农历 · 正月 · 初"
+],
+[
+"Quest'anno passo il Capodanno a casa dei nonni.",
+"今年我在爷爷奶奶家过新年。",
+"Jīnnián wǒ zài yéye nǎinai jiā guò xīnnián.",
+"过 · 新年"
+],
+[
+"Il mio compleanno è il 3 maggio del calendario solare.",
+"我的生日是阳历五月三号。",
+"Wǒ de shēngrì shì yánglì wǔ yuè sān hào.",
+"阳历 · 生日"
+],
+[
+"Per favore, sposta la televisione in camera mia.",
+"请把电视搬到我的房间里。",
+"Qǐng bǎ diànshì bāndào wǒ de fángjiān li.",
+"把 · 电视 · 搬到"
+],
+[
+"Ti sei lavato bene le mani?",
+"你把手洗干净了吗？",
+"Nǐ bǎ shǒu xǐ gānjìng le ma?",
+"把 · 手 · 洗干净"
+],
+[
+"Ieri in stazione ho incontrato un vecchio amico.",
+"昨天我在火车站遇到了一个老朋友。",
+"Zuótiān wǒ zài huǒchēzhàn yùdàole yí ge lǎo péngyou.",
+"遇到 · 火车站"
+],
+[
+"Non ha portato via il tavolo.",
+"他没把桌子搬走。",
+"Tā méi bǎ zhuōzi bānzǒu.",
+"没 · 把 · 搬走"
+]
+],
+"zh": [
+[
+"过年的时候，中国人都回家过节。",
+"Guònián de shíhou, Zhōngguórén dōu huí jiā guòjié.",
+"A Capodanno i cinesi tornano tutti a casa per la festa."
+],
+[
+"我奶奶过阴历生日，我过阳历生日。",
+"Wǒ nǎinai guò yīnlì shēngrì, wǒ guò yánglì shēngrì.",
+"Mia nonna festeggia il compleanno secondo il calendario lunare, io secondo quello solare."
+],
+[
+"正月初二，我们去姥姥家吃饭。",
+"Zhēngyuè chū'èr, wǒmen qù lǎolao jiā chīfàn.",
+"Il secondo giorno del primo mese andiamo a mangiare dalla nonna materna."
+],
+[
+"新年以前，妈妈把房间打扫干净了。",
+"Xīnnián yǐqián, māma bǎ fángjiān dǎsǎo gānjìng le.",
+"Prima di Capodanno la mamma ha pulito bene la stanza."
+],
+[
+"吃饭以前，先把手洗干净。",
+"Chīfàn yǐqián, xiān bǎ shǒu xǐ gānjìng.",
+"Prima di mangiare, lavati bene le mani."
+],
+[
+"别看电视了，来帮我搬桌子！",
+"Bié kàn diànshì le, lái bāng wǒ bān zhuōzi!",
+"Smetti di guardare la televisione, vieni ad aiutarmi a spostare il tavolo!"
+],
+[
+"他搬家以后，我们没再遇到过他。",
+"Tā bānjiā yǐhòu, wǒmen méi zài yùdàoguo tā.",
+"Da quando ha traslocato, non l'abbiamo più incontrato."
+],
+[
+"中国的节日很多，你过过哪些？",
+"Zhōngguó de jiérì hěn duō, nǐ guòguo nǎxiē?",
+"Le feste cinesi sono tante: quali hai festeggiato?"
+]
+]
+};
+$("tIt").innerHTML=TR.it.map((q,i)=>`<div class="q"><div class="dom"><span class="num">${i+1}</span>${q[0]}</div><textarea class="cn" rows="1" aria-label="La tua traduzione" placeholder="你的翻译……"></textarea><div class="aiuto cn">${q[3]}</div><div class="ans"><div class="zh cn">${q[1]} <button class="audio" onclick="say(TR.it[${i}][1])">🔊</button></div><div class="py">${q[2]}</div></div><div class="tools"><button onclick="tg(this,'.aiuto')">💡 Parole utili</button><button onclick="tg(this,'.ans')">✅ Soluzione</button></div></div>`).join("");
+$("tZh").innerHTML=TR.zh.map((q,i)=>`<div class="q"><div class="zh cn"><span class="num">${i+1}</span>${q[0]} <button class="audio" onclick="say(TR.zh[${i}][0])">🔊</button></div><div class="aiuto">${q[1]}</div><textarea rows="1" aria-label="La tua traduzione" placeholder="La tua traduzione…"></textarea><div class="ans"><div class="it">${q[2]}</div></div><div class="tools"><button onclick="tg(this,'.aiuto')">Pinyin</button><button onclick="tg(this,'.ans')">✅ Soluzione</button></div></div>`).join("");
+document.querySelectorAll("#tabsT button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabsT button").forEach(x=>x.classList.toggle("on",x===b));["tIt","tZh"].forEach(k=>$(k).style.display=k===b.dataset.t?"":"none")});
 /* regole */
 const RULES=[
 [
