@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Il Linguaggio dell'Energia · Esercizi lezioni 1–5</title>
+<style>
+:root{--rosso:#c23a30;--verde:#2a7d72;--oro:#8f5f08;--crema:#fdf1dc;--testo:#3a2a1e;--linea:#ecd9b8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:80px}
+body{font-family:"Noto Sans","Segoe UI",system-ui,sans-serif;background:var(--crema);color:var(--testo);line-height:1.5;font-size:1.05rem}
+.zh{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Heiti SC",sans-serif;font-weight:700;line-height:1.35;font-size:1.5rem}
+.py{color:var(--oro);line-height:1.35}.nopy .py{display:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.barra{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--rosso)}
+.barra div{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#bpy{border:2px solid var(--verde);background:#fff;color:var(--verde);font-weight:700;border-radius:24px;padding:9px 18px;min-height:44px}
+#bpy[aria-pressed=true]{background:var(--verde);color:#fff}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.2;margin-bottom:10px;text-wrap:balance}
+.intro{max-width:38em;margin-bottom:26px}
+section{background:#fff;border:2px solid var(--linea);border-radius:20px;padding:22px 20px;margin-bottom:22px}
+h2{font-size:1.35rem;line-height:1.25;color:var(--rosso)}
+.cons{margin:4px 0 6px}
+.q{padding:18px 0;border-top:1px solid var(--linea)}.cons+.q{border-top:0}
+.dom{margin-bottom:12px}
+.aud{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.aud button{border:0;border-radius:26px;min-height:48px;font-weight:700;padding:10px 20px}
+.asc{background:var(--rosso);color:#fff}.pia{background:var(--crema)}
+.asc.on{background:#8f251d}
+.ops{display:flex;flex-wrap:wrap;gap:10px}
+.op,.tile{border:2px solid var(--linea);background:var(--crema);border-radius:14px;padding:9px 16px;min-height:48px;min-width:64px;text-align:center}
+.op[disabled]{cursor:default;opacity:1;color:var(--testo)}
+.op.ok{background:#d9efdf;border-color:#2f8f4e}.op.no{background:#f9dcd8;border-color:var(--rosso)}
+.slot{min-height:76px;border-bottom:3px dashed var(--oro);padding:6px 0;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+.tile.via{visibility:hidden}
+.fb{margin-top:12px;font-weight:600}.fb .zh{font-size:1.35rem}.fb.si b{color:#1f7a3c}.fb.ko b{color:var(--rosso)}
+.fb .it{font-weight:400}
+.num{display:flex;gap:10px;flex-wrap:wrap}
+input{border:2px solid var(--linea);border-radius:12px;padding:10px 14px;min-height:48px;background:#fff;font-size:1.1rem}
+.num input{width:8em}
+.ctl{border:0;border-radius:24px;background:var(--verde);color:#fff;font-weight:700;padding:10px 20px;min-height:48px}
+.ctl[disabled]{opacity:.45}
+.fr{display:grid;grid-template-columns:minmax(7.5em,auto) 1fr auto;gap:6px 12px;align-items:center;padding:12px 0}
+.fr input{width:100%;min-width:0}
+.tr{margin-top:14px;padding:14px 16px;background:var(--crema);border-radius:14px}.tr p{margin-top:8px}.tr .zh{font-size:1.25rem}
+.fine label{display:block;font-weight:700;margin:14px 0 6px}.fine input{width:100%}
+#manda{display:block;text-align:center;text-decoration:none;background:#1a7f45;color:#fff;font-weight:800;font-size:1.2rem;border-radius:30px;padding:16px 20px;margin:18px 0 10px}
+#avv{min-height:1.5em;font-weight:600;color:var(--rosso)}
+.sec{background:none;border:0;text-decoration:underline;min-height:44px;padding:6px 0;margin-right:22px}
+@media(max-width:480px){.fr{grid-template-columns:1fr auto}.fr>:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="barra"><div><b id="cnt" aria-live="polite"></b><button id="bpy" aria-pressed="true">Pinyin: sì</button></div></div>
+<main>
+<h1>Ripassiamo insieme <span class="zh" style="font-size:inherit">复习</span></h1>
+<p class="intro">Esercizi sulle lezioni 1–5, da fare con calma prima del 12 gennaio. Puoi fermarti e riprendere quando vuoi: le risposte restano salvate su questo dispositivo. In alto puoi mostrare o nascondere il pinyin. Alla fine manda tutto a Maja con un tocco.</p>
+<div id="es"></div>
+<section class="fine"><h2>Manda i compiti</h2>
+<label for="nome">Il tuo nome</label><input id="nome" autocomplete="given-name">
+<a id="manda" href="#" target="_blank" rel="noopener">Manda i compiti a Maja</a>
+<p id="avv" role="status"></p>
+<p>Si apre WhatsApp con il messaggio già scritto: devi solo premere invio.</p>
+<button class="sec" id="copia">Copia il messaggio</button><button class="sec" id="zero">Ricomincia da capo</button>
+</section>
+</main>
+<script>
+const WA='393398768166',DIR='audio-esercizi/';
+const AUD={"ma1": "ma1.mp3", "ma3": "ma3.mp3", "ma4": "ma4.mp3", "qi1": "qi1.mp3", "qi4": "qi4.mp3", "qi2": "qi2.mp3", "谢谢！": "07.mp3", "对不起！": "08.mp3", "你好吗？": "09.mp3", "你忙不忙？": "10.mp3", "你是大夫吗？": "11.mp3", "学生": "12.mp3", "大夫": "13.mp3", "兽医": "14.mp3", "汉语": "16.mp3", "学习": "17.mp3", "病人": "18.mp3", "推拿": "19.mp3", "十四": "20.mp3", "四十": "21.mp3", "六十八": "22.mp3", "一百零五": "23.mp3", "三百四十五": "24.mp3", "两千": "25.mp3", "我是学生。": "26.mp3", "我很忙。": "27.mp3", "你是老师吗？": "28.mp3", "我很好，你呢？": "29.mp3", "我们都是意大利人。": "30.mp3", "她也学习汉语。": "31.mp3", "我不是大夫，我是兽医。": "32.mp3", "你叫什么？": "33.mp3", "她是谁？": "34.mp3", "他是哪国人？": "35.mp3", "你多大？": "36.mp3", "他们学习什么？": "37.mp3", "他们都是老师。": "38.mp3", "我也学习中医。": "39.mp3", "你是哪国人？": "40.mp3", "王老师不教意大利语。": "41.mp3", "我妈妈六十八岁。": "42.mp3", "dialogo": "dialogo.mp3", "针灸": "15.mp3"};
+const ES=[
+{t:'Che tono senti?',b:'Toni',d:'Ascolta la sillaba e scegli il tono giusto.',fisso:1,k:'sc',q:[
+ {a:'ma1',o:['mā','má','mǎ','mà'],r:0,s:['妈','mā','mamma · 1° tono']},
+ {a:'ma3',o:['mā','má','mǎ','mà'],r:2,s:['马','mǎ','cavallo · 3° tono']},
+ {a:'ma4',o:['mā','má','mǎ','mà'],r:3,s:['骂','mà','sgridare · 4° tono']},
+ {a:'qi1',o:['qī','qí','qǐ','qì'],r:0,s:['七','qī','sette · 1° tono']},
+ {a:'qi4',o:['qī','qí','qǐ','qì'],r:3,s:['气','qì','energia, soffio vitale · 4° tono']},
+ {a:'qi2',o:['qī','qí','qǐ','qì'],r:1,s:['骑','qí','cavalcare · 2° tono']}]},
+{t:'Come rispondi?',b:'Saluti',d:'Ascolta la frase e scegli la risposta adatta.',k:'sc',q:[
+ {a:'谢谢！',o:[['不客气！','Bú kèqi!'],['没关系！','Méi guānxi!'],['你好！','Nǐ hǎo!']],s:['谢谢！','Xièxie!','Grazie! → 不客气！ Prego!']},
+ {a:'对不起！',o:[['没关系！','Méi guānxi!'],['谢谢！','Xièxie!'],['老师好！','Lǎoshī hǎo!']],s:['对不起！','Duìbuqǐ!','Scusa! → 没关系！ Non fa niente!']},
+ {a:'你好吗？',o:[['我很好，谢谢！','Wǒ hěn hǎo, xièxie!'],['不客气！','Bú kèqi!'],['再见！','Zàijiàn!']],s:['你好吗？','Nǐ hǎo ma?','Come stai? → Sto bene, grazie!']},
+ {a:'你忙不忙？',o:[['我不忙。','Wǒ bù máng.'],['没关系！','Méi guānxi!'],['我是老师。','Wǒ shì lǎoshī.']],s:['你忙不忙？','Nǐ máng bu máng?','Sei impegnato? → Non sono impegnato.']},
+ {a:'你是大夫吗？',o:[['我不是大夫，我是学生。','Wǒ bú shì dàifu, wǒ shì xuésheng.'],['我很好，谢谢！','Wǒ hěn hǎo, xièxie!'],['我很忙。','Wǒ hěn máng.']],s:['你是大夫吗？','Nǐ shì dàifu ma?','Sei medico? → Non sono medico, sono studente.']}]},
+{t:'Che parola è?',b:'Parole',d:'Ascolta la parola e scegli il significato.',k:'sc',q:[
+ {a:'学生',o:['studente','insegnante','paziente'],s:['学生','xuésheng','studente']},
+ {a:'大夫',o:['medico','veterinario','signore'],s:['大夫','dàifu','medico']},
+ {a:'兽医',o:['veterinario','medicina cinese','animale'],s:['兽医','shòuyī','veterinario']},
+ {a:'针灸',o:['agopuntura','massaggio cinese','medicina cinese'],s:['针灸','zhēnjiǔ','agopuntura']},
+ {a:'汉语',o:['lingua cinese','lingua italiana','cinese (persona)'],s:['汉语','Hànyǔ','lingua cinese']},
+ {a:'学习',o:['studiare','insegnare','chiamarsi'],s:['学习','xuéxí','studiare']},
+ {a:'病人',o:['paziente','persona','segretaria'],s:['病人','bìngrén','paziente']},
+ {a:'推拿',o:['massaggio cinese','agopuntura','impegnato'],s:['推拿','tuīná','massaggio cinese']}]},
+{t:'Scrivi il numero',b:'Numeri',d:'Ascolta e scrivi il numero in cifre, per esempio 25.',k:'num',q:[
+ {a:'十四',r:14,s:['十四','shísì','14']},{a:'四十',r:40,s:['四十','sìshí','40']},{a:'六十八',r:68,s:['六十八','liùshíbā','68']},
+ {a:'一百零五',r:105,s:['一百零五','yìbǎi líng wǔ','105']},{a:'三百四十五',r:345,s:['三百四十五','sānbǎi sìshíwǔ','345']},{a:'两千',r:2000,s:['两千','liǎngqiān','2000']}]},
+{t:'Completa la frase',b:'Completa la frase',d:'Scegli la parola che manca.',k:'sc',q:[
+ {z:'我 ＿＿ 学生。',p:'Wǒ ＿＿ xuésheng.',i:'Sono studente.',o:[['是','shì'],['很','hěn'],['吗','ma']],s:['我是学生。','Wǒ shì xuésheng.','Davanti a un nome si usa 是.']},
+ {z:'我 ＿＿ 忙。',p:'Wǒ ＿＿ máng.',i:'Sono impegnato.',o:[['很','hěn'],['是','shì'],['呢','ne']],s:['我很忙。','Wǒ hěn máng.','Davanti a un aggettivo si usa 很, non 是.']},
+ {z:'你是老师 ＿＿？',p:'Nǐ shì lǎoshī ＿＿?',i:'Sei insegnante?',o:[['吗','ma'],['呢','ne'],['也','yě']],s:['你是老师吗？','Nǐ shì lǎoshī ma?','吗 a fine frase forma la domanda.']},
+ {z:'我很好，你 ＿＿？',p:'Wǒ hěn hǎo, nǐ ＿＿?',i:'Io sto bene, e tu?',o:[['呢','ne'],['吗','ma'],['都','dōu']],s:['我很好，你呢？','Wǒ hěn hǎo, nǐ ne?','呢 rimanda la domanda all’altro.']},
+ {z:'我们 ＿＿ 是意大利人。',p:'Wǒmen ＿＿ shì Yìdàlìrén.',i:'Siamo tutti italiani.',o:[['都','dōu'],['也','yě'],['很','hěn']],s:['我们都是意大利人。','Wǒmen dōu shì Yìdàlìrén.','都 “tutti” sta prima del verbo.']},
+ {z:'她 ＿＿ 学习汉语。',p:'Tā ＿＿ xuéxí Hànyǔ.',i:'Anche lei studia cinese.',o:[['也','yě'],['不','bù'],['都','dōu']],s:['她也学习汉语。','Tā yě xuéxí Hànyǔ.','也 “anche” sta dopo il soggetto.']},
+ {z:'我 ＿＿ 是大夫，我是兽医。',p:'Wǒ ＿＿ shì dàifu, wǒ shì shòuyī.',i:'Non sono medico, sono veterinario.',o:[['不','bú'],['也','yě'],['吗','ma']],s:['我不是大夫，我是兽医。','Wǒ bú shì dàifu, wǒ shì shòuyī.','不 davanti a un 4° tono si legge bú.']}]},
+{t:'Che domanda è?',b:'Le domande',d:'Leggi la risposta e completa la domanda.',k:'sc',fissi:1,q:[
+ {z:'你叫 ＿＿？ – 我叫法比奥。',p:'Nǐ jiào ＿＿? – Wǒ jiào Fǎbǐ’ào.',r:0,s:['你叫什么？','Nǐ jiào shénme?','Come ti chiami?']},
+ {z:'她是 ＿＿？ – 她是秘书。',p:'Tā shì ＿＿? – Tā shì mìshū.',r:1,s:['她是谁？','Tā shì shéi?','Chi è lei?']},
+ {z:'他是 ＿＿ 国人？ – 他是中国人。',p:'Tā shì ＿＿ guó rén? – Tā shì Zhōngguórén.',r:2,s:['他是哪国人？','Tā shì nǎ guó rén?','Di che paese è?']},
+ {z:'你 ＿＿？ – 我四十岁。',p:'Nǐ ＿＿? – Wǒ sìshí suì.',r:3,s:['你多大？','Nǐ duō dà?','Quanti anni hai?']},
+ {z:'他们学习 ＿＿？ – 他们学习中医。',p:'Tāmen xuéxí ＿＿? – Tāmen xuéxí zhōngyī.',r:0,s:['他们学习什么？','Tāmen xuéxí shénme?','Che cosa studiano?']}]},
+{t:'Metti in ordine',b:'Metti in ordine',d:'Tocca le parole nell’ordine giusto. Per togliere una parola, toccala di nuovo.',k:'or',q:[
+ {i:'Sono tutti insegnanti.',w:[['他们','tāmen'],['都','dōu'],['是','shì'],['老师','lǎoshī']],s:['他们都是老师。','Tāmen dōu shì lǎoshī.','']},
+ {i:'Anch’io studio medicina cinese.',w:[['我','wǒ'],['也','yě'],['学习','xuéxí'],['中医','zhōngyī']],s:['我也学习中医。','Wǒ yě xuéxí zhōngyī.','']},
+ {i:'Di che paese sei?',w:[['你','nǐ'],['是','shì'],['哪','nǎ'],['国','guó'],['人','rén']],s:['你是哪国人？','Nǐ shì nǎ guó rén?','']},
+ {i:'Il professor Wang non insegna italiano.',w:[['王老师','Wáng lǎoshī'],['不','bù'],['教','jiāo'],['意大利语','Yìdàlìyǔ']],s:['王老师不教意大利语。','Wáng lǎoshī bù jiāo Yìdàlìyǔ.','']},
+ {i:'Mia mamma ha sessantotto anni.',w:[['我','wǒ'],['妈妈','māma'],['六十八','liùshíbā'],['岁','suì']],s:['我妈妈六十八岁。','Wǒ māma liùshíbā suì.','Con l’età non si usa 是.']}]},
+{t:'Ascolta il dialogo',b:'Dialogo',d:'Paola incontra Marco. Ascolta tutto il dialogo, anche più volte, poi scegli vero o falso. Alla fine compare il testo.',k:'sc',vf:1,a:'dialogo',q:[
+ {i:'Marco è medico.',r:1,s:['','','Marco è veterinario.']},{i:'La donna si chiama Paola.',r:0,s:['','','']},{i:'Marco è italiano.',r:0,s:['','','']},
+ {i:'Marco studia cinese e agopuntura.',r:0,s:['','','']},{i:'Marco è impegnato.',r:1,s:['','','Marco non è impegnato, Paola sì.']}],
+ testo:[['A','你好！请问，你是大夫吗？','Nǐ hǎo! Qǐngwèn, nǐ shì dàifu ma?'],['B','你好！我不是大夫，我是兽医。','Nǐ hǎo! Wǒ bú shì dàifu, wǒ shì shòuyī.'],['A','你叫什么？','Nǐ jiào shénme?'],['B','我叫马可。','Wǒ jiào Mǎkě.'],['A','我叫保拉。你是哪国人？','Wǒ jiào Bǎolā. Nǐ shì nǎ guó rén?'],['B','我是意大利人。','Wǒ shì Yìdàlìrén.'],['A','你学习什么？','Nǐ xuéxí shénme?'],['B','我学习汉语，也学习针灸。','Wǒ xuéxí Hànyǔ, yě xuéxí zhēnjiǔ.'],['A','你忙不忙？','Nǐ máng bu máng?'],['B','我不忙，你呢？','Wǒ bù máng, nǐ ne?'],['A','我很忙，再见！','Wǒ hěn máng, zàijiàn!']]},
+{t:'Adesso presentati tu',b:'La mia presentazione',d:'Completa le frasi in caratteri o in pinyin, come preferisci. Maja le legge e le corregge.',k:'te',q:[
+ ['我叫','Wǒ jiào','','mi chiamo…'],['我是','Wǒ shì','人。 rén','la nazionalità'],['我是','Wǒ shì','','il lavoro, o studente'],['我学习','Wǒ xuéxí','','che cosa studi'],['我不是','Wǒ bú shì','','qualcosa che non sei']]}
+];
+const VF=['Vero','Falso'],INT=[['什么','shénme'],['谁','shéi'],['哪','nǎ'],['多大','duō dà']];
+const $=i=>document.getElementById(i),h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.innerHTML=x;return e};
+const f=(z,p)=>`<div class="py">${p}</div><div class="zh">${z}</div>`,op=o=>Array.isArray(o)?f(o[0],o[1]):o,txt=o=>Array.isArray(o)?o[0]:String(o);
+const KEY='energia-esercizi-1-5';let S={r:{},t:{},n:'',py:true};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}conta()};
+const TOT=ES.reduce((n,e)=>n+(e.k=='te'?0:e.q.length),0);
+function conta(){$('cnt').textContent=`${Object.keys(S.r).length} risposte su ${TOT}`}
+/* ordine mescolato ma sempre uguale per la stessa domanda */
+function mix(a,s){a=a.map((x,i)=>[x,i]);let n=s*7919+13;for(let i=a.length-1;i>0;i--){n=(n*1103515245+12345)%2147483648;const j=Math.floor(n/65536)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const P=new Audio();let bt=null;const spegni=()=>{if(bt)bt.classList.remove('on');bt=null};P.onended=P.onpause=spegni;
+function suona(k,lento,b){spegni();P.src=DIR+AUD[k];P.preservesPitch=P.webkitPreservesPitch=true;P.defaultPlaybackRate=P.playbackRate=lento?.7:1;bt=b;b.classList.add('on');P.play().catch(()=>{spegni()})}
+function audio(k,nome='Ascolta'){const d=h('div','aud'),a=h('button','asc','▶ '+nome),p=h('button','pia','Più piano');a.onclick=()=>suona(k,0,a);p.onclick=()=>suona(k,1,a);d.append(a,p);return d}
+function esito(box,ok,s){const e=h('div','fb '+(ok?'si':'ko'),`<b>${ok?'Giusto!':'Non proprio.'}</b>${s[0]?f(s[0],s[1]):''}${s[2]?`<div class="it">${s[2]}</div>`:''}`);
+ if(s[0]&&AUD[s[0]]){const a=audio(s[0],'Riascolta');a.style.margin='10px 0 0';e.append(a)}box.append(e)}
+function sezione(e,n){const s=h('section');s.append(h('h2','',e.t),h('p','cons',e.d));if(e.a)s.append(audio(e.a));
+ const testo=()=>{if(e.testo&&e.q.every((_,m)=>S.r[n+'.'+m])&&!s.querySelector('.tr'))s.append(h('div','tr',e.testo.map(r=>`<p><b>${r[0]=='A'?'Paola':'Marco'}</b>${f(r[1],r[2])}</p>`).join('')))};
+ e.q.forEach((q,m)=>{const id=n+'.'+m,b=h('div','q');s.append(b);
+  if(e.k=='te'){b.className='fr';const l=h('label','',f(q[0],q[1]));l.htmlFor='t'+m;const i=h('input');i.id='t'+m;i.placeholder=q[3];i.lang='zh';i.autocapitalize='off';i.value=S.t[m]||'';i.oninput=()=>{S.t[m]=i.value;salva()};b.append(l,i,h('span','',q[2]?'<div class="py">rén.</div><div class="zh">人。</div>':''));return}
+  if(q.z||q.i)b.append(h('div','dom',(q.z?f(q.z,q.p):'')+(q.i?`<div>${q.i}</div>`:'')));
+  if(q.a)b.append(audio(q.a));
+  const segna=(v,ok)=>{S.r[id]={v,ok};salva();testo()};
+  if(e.k=='sc'){const base=e.vf?VF:e.fissi?INT:q.o,giusta=q.r||0,oo=e.vf||e.fissi||e.fisso?base.map((x,i)=>[x,i]):mix(base,n*10+m+1),d=h('div','ops');
+   const mostra=(v)=>{[...d.children].forEach((x,i)=>{x.disabled=true;if(oo[i][1]==giusta)x.classList.add('ok');else if(oo[i][1]==v)x.classList.add('no')});esito(b,v==giusta,q.s)};
+   oo.forEach(([o,i])=>{const x=h('button','op',op(o));x.onclick=()=>{segna(i,i==giusta);mostra(i)};d.append(x)});b.append(d);if(S.r[id])mostra(S.r[id].v)}
+  if(e.k=='num'){const d=h('form','num'),i=h('input'),c=h('button','ctl','Controlla');i.inputMode='numeric';i.setAttribute('aria-label','Numero in cifre');d.append(i,c);b.append(d);
+   const mostra=r=>{i.value=r.v;i.disabled=true;c.hidden=true;esito(b,r.ok,q.s)};
+   d.onsubmit=v=>{v.preventDefault();const t=i.value.replace(/[\s.]/g,'');if(!/^\d+$/.test(t))return i.focus();segna(t,+t==q.r);mostra(S.r[id])};if(S.r[id])mostra(S.r[id])}
+  if(e.k=='or'){const sl=h('div','slot'),d=h('div','ops'),c=h('button','ctl','Controlla');c.style.marginTop='14px';let g=[];const mm=mix(q.w,n*10+m+1);if(mm.every((x,i)=>x[1]==i))mm.reverse();b.append(sl,d,c);
+   const dis=(fine)=>{sl.innerHTML='';d.innerHTML='';g.forEach((i,k)=>{const x=h('button','tile',op(q.w[i]));x.disabled=fine;x.onclick=()=>{g.splice(k,1);dis()};sl.append(x)});
+    if(!fine)mm.forEach(([w,i])=>{const x=h('button','tile'+(g.includes(i)?' via':''),op(w));x.onclick=()=>{g.push(i);dis()};d.append(x)});c.disabled=g.length<q.w.length;c.hidden=fine};
+   const mostra=r=>{g=r.g||[];dis(true);esito(b,r.ok,q.s)};
+   c.onclick=()=>{const ok=g.every((x,i)=>x==i);S.r[id]={v:g.map(i=>q.w[i][0]).join(''),ok,g:[...g]};salva();mostra(S.r[id])};S.r[id]?mostra(S.r[id]):dis()}
+ });testo();return s}
+function disegna(){$('es').replaceChildren(...ES.map(sezione));$('nome').value=S.n;pin();conta()}
+function pin(){document.body.classList.toggle('nopy',!S.py);$('bpy').textContent='Pinyin: '+(S.py?'sì':'no');$('bpy').setAttribute('aria-pressed',S.py)}
+$('bpy').onclick=()=>{S.py=!S.py;salva();pin()};
+$('nome').oninput=e=>{S.n=e.target.value;salva()};
+function messaggio(){let m=`Ciao Maja! Ecco i miei compiti di ripasso (lezioni 1–5).\n*${S.n.trim()}*\n`,err='';
+ ES.forEach((e,n)=>{if(e.k=='te')return;const rr=e.q.map((_,q)=>S.r[n+'.'+q]),fatte=rr.filter(Boolean);
+  m+=`\n${e.b}: ${fatte.length?fatte.filter(r=>r.ok).length+' giuste su '+e.q.length+(fatte.length<e.q.length?` (fatte ${fatte.length})`:''):'non fatto'}`;
+  e.q.forEach((q,k)=>{const r=rr[k];if(!r||r.ok)return;const base=e.vf?VF:e.fissi?INT:q.o,mia=e.k=='sc'?txt(base[r.v]):r.v,g=e.k=='sc'?txt(base[q.r||0]):e.k=='num'?q.r:q.s[0];
+   err+=`\n- ${e.b}, ${e.vf?q.i+' ':q.z?q.s[0]+' ':e.k=='sc'&&!e.fisso?q.a+' ':''}ho risposto ${mia} (giusto: ${g})`})});
+ if(err)m+='\n\n*Da rivedere*'+err;
+ const te=ES.find(e=>e.k=='te').q.map((q,i)=>(S.t[i]||'').trim()?`\n${q[0]} ${S.t[i].trim()}${q[2]?' 人':''}`:'').join('');
+ return m+(te?'\n\n*La mia presentazione*'+te:'')}
+function pronto(ev){if(!S.n.trim()){if(ev)ev.preventDefault();$('avv').textContent='Scrivi il tuo nome, così Maja sa chi sei.';$('nome').focus();return false}
+ const man=TOT-Object.keys(S.r).length;$('avv').textContent=man?`Mancano ancora ${man} risposte: puoi completarle e mandare di nuovo.`:'';return true}
+$('manda').onclick=ev=>{if(pronto(ev))ev.currentTarget.href=`https://wa.me/${WA}?text=${encodeURIComponent(messaggio())}`};
+$('copia').onclick=()=>{if(!pronto())return;navigator.clipboard.writeText(messaggio()).then(()=>$('avv').textContent='Messaggio copiato.').catch(()=>$('avv').textContent='Non riesco a copiare: usa il pulsante verde.')};
+$('zero').onclick=()=>{if(confirm('Vuoi cancellare tutte le risposte e ricominciare?')){S={r:{},t:{},n:S.n,py:S.py};salva();disegna();scrollTo(0,0)}};
+disegna();
+</script>
+</body>
+</html>
